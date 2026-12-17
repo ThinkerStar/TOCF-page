@@ -1,0 +1,7 @@
+# Build intermediates and large unoptimized masters
+work/
+exports/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

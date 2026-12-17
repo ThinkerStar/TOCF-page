@@ -1,0 +1,72 @@
+/* ==========================================================================
+   GuardCompile Design System Tokens
+   Harmonized directly with IEEE RA-L paper figures (fig1 / fig3 / fig9)
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-page: #ffffff;
+  --bg-alt: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-dark: #0b1120;
+  --bg-dark-card: #111827;
+  --bg-dark-elev: #1e293b;
+
+  /* Ink */
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --ink-inverse: #f8fafc;
+  --ink-inverse-muted: #cbd5e1;
+
+  /* Borders */
+  --border-light: #e2e8f0;
+  --border-mid: #cbd5e1;
+  --border-dark: rgba(255, 255, 255, 0.12);
+
+  /* Paper Semantic Palette */
+  --blue: #245fa0;
+  --blue-bright: #2563eb;
+  --blue-soft: #eef5fd;
+  --green: #228652;
+  --green-bright: #16a34a;
+  --green-soft: #ecf9f1;
+  --amber: #cc6618;
+  --amber-bright: #d97706;
+  --amber-soft: #fef4e8;
+  --red: #bc3434;
+  --red-bright: #dc2626;
+  --red-soft: #fdefef;
+  --violet: #6a3ea5;
+  --violet-soft: #f5f0fd;
+  --teal: #167c8a;
+  --teal-soft: #ebf8fa;
+
+  /* Typography */
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono",
+    "DejaVu Sans Mono", monospace;
+
+  /* Geometry & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.14);
+
+  /* Containers */
+  --max-w-narrow: 920px;
+  --max-w-main: 1180px;
+  --max-w-wide: 1320px;
+  --nav-h: 62px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

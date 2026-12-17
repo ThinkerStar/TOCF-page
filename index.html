@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teach Once, Compile Forever (GuardCompile) · IEEE RA-L Project Page</title>
+  <meta name="description" content="GuardCompile: Compiling LLM Supervision of VLA Policies into Executable Guards and Bounded Correction Skills. 100%/80% real-robot SR, 5.6x–10.9x speedup, -85% to -96% LLM calls." />
+  <meta property="og:title" content="Teach Once, Compile Forever · GuardCompile" />
+  <meta property="og:description" content="Compiling LLM supervision of frozen VLA policies into sub-millisecond Python guards and bounded correction skills." />
+  <meta property="og:image" content="./media/figures/fig1_teaser_overview.webp" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/layout.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="nav-brand-dot"></span>
+        <span>GuardCompile</span>
+      </a>
+      <nav class="nav-links" aria-label="Section Navigation">
+        <a class="nav-link" href="#abstract" data-i18n="nav_overview">Overview</a>
+        <a class="nav-link" href="#method" data-i18n="nav_method">Method</a>
+        <a class="nav-link" href="#speed-race" data-i18n="nav_race">10.9× Race</a>
+        <a class="nav-link" href="#real-robot" data-i18n="nav_real">Real Robot</a>
+        <a class="nav-link" href="#trace-explorer" data-i18n="nav_trace">Trace Player</a>
+        <a class="nav-link" href="#simulation" data-i18n="nav_sim">Simulation</a>
+        <a class="nav-link" href="#compiler-audit" data-i18n="nav_code">Compiled Code</a>
+        <a class="nav-link" href="#results" data-i18n="nav_results">Results</a>
+        <a class="nav-link" href="#bibtex" data-i18n="nav_bibtex">BibTeX</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="venue-pill">
+          <span class="venue-dot"></span>
+          <span id="venue-text">IEEE RA-L 2026 · Project Companion Page</span>
+        </div>
+        <h1 id="hero-title" class="hero-title">
+          Teach Once, <span class="hero-title-accent">Compile Forever</span>
+        </h1>
+        <p id="hero-subtitle" class="hero-subtitle">
+          Compiling LLM Supervision of VLA Policies into Executable Guards and Bounded Correction Skills
+        </p>
+        <div id="hero-authors" class="hero-authors"></div>
+        <div id="hero-affils" class="hero-affils"></div>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" data-open-overview>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span data-i18n="btn_video">Watch 2-Min Overview</span>
+          </button>
+          <a class="btn btn-accent" href="#speed-race">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span data-i18n="btn_race">10.9× Speed Race</span>
+          </a>
+          <a class="btn" href="#compiler-audit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-i18n="btn_code">Compiled Library</span>
+          </a>
+          <a class="btn" href="#bibtex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="btn_paper">Paper (PDF Soon)</span>
+          </a>
+          <a class="btn" href="#bibtex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-i18n="btn_bibtex">BibTeX</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4-Stat Headline Strip -->
+      <div id="stats-strip" class="grid-4 stats-strip"></div>
+
+      <!-- Autoplay Hero Teaser -->
+      <div class="teaser-frame">
+        <video id="hero-teaser-video" autoplay muted loop playsinline preload="metadata" data-auto></video>
+        <div class="teaser-controls">
+          <button class="glass-btn" id="teaser-speed-btn" title="Playback Speed">1×</button>
+          <button class="glass-btn" id="teaser-pause-btn" title="Pause / Play">❚❚</button>
+          <button class="glass-btn" data-open-overview style="background:rgba(36,95,160,0.92);border-color:#93c5fd;">
+            ▶ <span data-i18n="teaser_watch_full">Watch Full 2-Min Overview</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABSTRACT & PARADIGM -->
+  <section id="abstract" class="section">
+    <div class="container">
+      <div class="container-narrow" style="padding:0;">
+        <div class="tldr-box">
+          <div class="tldr-label" data-i18n="tldr_label">TL;DR</div>
+          <div data-i18n="tldr_body"></div>
+        </div>
+        <h2 class="section-title" style="text-align:center;" data-i18n="abstract_title">Abstract &amp; Motivation</h2>
+        <p class="abstract-text" data-i18n="abstract_body"></p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="card">
+          <span class="badge badge-red" style="margin-bottom:10px;" data-i18n="paradigm_1_sub">e.g., GPT-as-Policy</span>
+          <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;" data-i18n="paradigm_1_title">Per-Chunk LLM Supervision</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-secondary);" data-i18n="paradigm_1_desc"></p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber" style="margin-bottom:10px;" data-i18n="paradigm_2_sub">e.g., RAX / CaP-X</span>
+          <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;" data-i18n="paradigm_2_title">Full-Policy Code Compilation</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-secondary);" data-i18n="paradigm_2_desc"></p>
+        </div>
+        <div class="card card-highlight">
+          <span class="badge badge-blue" style="margin-bottom:10px;" data-i18n="paradigm_3_sub">Supervision Compilation · Frozen VLA</span>
+          <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:var(--blue);" data-i18n="paradigm_3_title">GuardCompile (Ours)</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-secondary);" data-i18n="paradigm_3_desc"></p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px;text-align:center;">
+        <img id="fig1-overview-img" src="./media/figures/fig1_teaser_overview.webp" alt="GuardCompile Overview Figure 1" style="width:100%;border-radius:10px;cursor:zoom-in;" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE METHOD -->
+  <section id="method" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="method_kicker">Interactive Method</div>
+        <h2 class="section-title" data-i18n="method_title">Three-Tier Online Loop &amp; Five-Gate Offline Compiler</h2>
+        <p class="section-desc" data-i18n="method_desc"></p>
+      </div>
+      <div id="method-sandbox-root"></div>
+    </div>
+  </section>
+
+  <!-- 4. SIGNATURE 10.9x WALL-CLOCK RACE & QUAD -->
+  <section id="speed-race" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="race_kicker">Wall-Clock Speedup</div>
+        <h2 class="section-title" data-i18n="race_title">10.9× Faster on Hardware · Zero Paired Losses</h2>
+        <p class="section-desc" data-i18n="race_desc"></p>
+      </div>
+
+      <div class="teaser-frame" style="margin-bottom:46px;border-color:rgba(255,255,255,0.16);">
+        <video id="race-video" controls muted loop playsinline preload="metadata" data-auto></video>
+      </div>
+
+      <div style="text-align:center;max-width:820px;margin:0 auto 22px;">
+        <h3 style="margin:0 0 8px;font-size:23px;font-weight:800;color:#ffffff;" data-i18n="quad_title"></h3>
+        <p style="margin:0;font-size:15px;color:#cbd5e1;" data-i18n="quad_desc"></p>
+      </div>
+      <div style="text-align:center;">
+        <div id="quad-tabs" class="tab-bar"></div>
+      </div>
+      <div class="teaser-frame" style="border-color:rgba(255,255,255,0.16);">
+        <video id="quad-video" controls muted loop playsinline preload="metadata" data-auto></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. REAL-ROBOT DUAL-ARM AGILEX PIPER X -->
+  <section id="real-robot" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="real_kicker">Physical Dual-Arm AgileX PiPER X</div>
+        <h2 class="section-title" data-i18n="real_title">176 Paired Blind Trials · 0 Human Interventions</h2>
+        <p class="section-desc" data-i18n="real_desc"></p>
+      </div>
+
+      <!-- Task R1 -->
+      <div style="margin-bottom:44px;">
+        <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;" data-i18n="r1_block_title"></h3>
+        <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;" data-i18n="r1_block_desc"></p>
+        <div id="r1-showcase" class="grid-2"></div>
+      </div>
+
+      <!-- Task R2 -->
+      <div style="margin-bottom:44px;">
+        <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;" data-i18n="r2_block_title"></h3>
+        <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;" data-i18n="r2_block_desc"></p>
+        <div id="r2-rules-grid" class="grid-3" style="margin-bottom:22px;"></div>
+        <div id="r2-extra-grid" class="grid-2"></div>
+      </div>
+
+      <!-- Zero-Shot Sim-to-Real -->
+      <div>
+        <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;" data-i18n="s2r_block_title"></h3>
+        <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;" data-i18n="s2r_block_desc"></p>
+        <div id="s2r-grid" class="grid-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE MULTI-VIEW TRACE PLAYER -->
+  <section id="trace-explorer" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="trace_kicker">Interactive Multi-View Replay</div>
+        <h2 class="section-title" data-i18n="trace_title">Inspect Real Per-Segment Decision Records</h2>
+        <p class="section-desc" data-i18n="trace_desc"></p>
+      </div>
+      <div id="trace-player-root"></div>
+    </div>
+  </section>
+
+  <!-- 7. ROBODOJO SIMULATION -->
+  <section id="simulation" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="sim_kicker">909 Live RoboDojo Episodes</div>
+        <h2 class="section-title" data-i18n="sim_title">Five Bimanual Benchmarks Across Physical &amp; Semantic Regimes</h2>
+        <p class="section-desc" data-i18n="sim_desc"></p>
+      </div>
+      <div style="text-align:center;">
+        <div id="sim-filter-bar" class="tab-bar"></div>
+      </div>
+      <div id="sim-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- 8. TRANSPARENT COMPILED CODE & 5-GATE AUDIT -->
+  <section id="compiler-audit" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="code_kicker">Transparent Compilation · Zero Black Box</div>
+        <h2 class="section-title" data-i18n="code_title">Inspect Actual Compiled Python Guards, Skills &amp; 5-Gate Audit</h2>
+        <p class="section-desc" data-i18n="code_desc"></p>
+      </div>
+      <div id="code-explorer-root"></div>
+    </div>
+  </section>
+
+  <!-- 9. QUANTITATIVE RESULTS -->
+  <section id="results" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="results_kicker">Quantitative Evaluation</div>
+        <h2 class="section-title" data-i18n="results_title">Main Results, Continual Write-Back &amp; Latency Breakdown</h2>
+        <p class="section-desc" data-i18n="results_desc"></p>
+      </div>
+      <div id="results-root"></div>
+    </div>
+  </section>
+
+  <!-- 10. LIMITATIONS & BIBTEX -->
+  <section id="limitations" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="lim_kicker">Honest Scope &amp; Boundaries</div>
+        <h2 class="section-title" data-i18n="lim_title">Limitations &amp; Failure Modes</h2>
+        <p class="section-desc" data-i18n="lim_desc"></p>
+      </div>
+      <div id="limitations-grid" class="grid-4"></div>
+    </div>
+  </section>
+
+  <section id="bibtex" class="section section-alt">
+    <div class="container-narrow">
+      <div class="section-header" style="margin-bottom:24px;">
+        <div class="section-kicker" data-i18n="bib_kicker">Citation &amp; Resources</div>
+        <h2 class="section-title" data-i18n="bib_title">BibTeX &amp; Reproducibility</h2>
+      </div>
+      <div class="bibtex-box">
+        <button id="copy-bibtex-btn" class="copy-btn" data-i18n="bib_copy">Copy BibTeX</button>
+        <pre style="margin:0;white-space:pre-wrap;"><code id="bibtex-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0;" data-i18n="footer_note"></p>
+    </div>
+  </footer>
+
+  <!-- Full 2-Minute Overview Video Modal -->
+  <div id="overview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Full Overview Video">
+    <div class="modal-content">
+      <button id="overview-close" class="modal-close" aria-label="Close">×</button>
+      <video id="overview-modal-video" controls playsinline style="width:100%;max-height:86vh;display:block;background:#000;"></video>
+    </div>
+  </div>
+
+  <!-- High-Res Figure Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Figure Lightbox">
+    <div class="modal-content" style="background:#ffffff;max-width:1240px;">
+      <button id="lightbox-close" class="modal-close" aria-label="Close">×</button>
+      <div style="padding:18px;overflow:auto;max-height:84vh;text-align:center;">
+        <img id="lightbox-img" src="" alt="Zoomed Figure" style="max-width:100%;margin:0 auto;" />
+      </div>
+      <div id="lightbox-cap" style="padding:12px 20px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:13.5px;font-weight:700;color:#334155;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>
