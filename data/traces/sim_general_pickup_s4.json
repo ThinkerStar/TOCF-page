@@ -1,0 +1,425 @@
+{
+  "id": "sim_general_pickup_s4",
+  "domain": "sim",
+  "meta": {
+    "task_en": "RoboDojo Sim · General Pickup Open-Vocab (seed 4 · L4 Listing 1)",
+    "task_zh": "RoboDojo 仿真 · 开放词表目标抓取（seed 4 · L4 Listing 1）",
+    "instruction_en": "Ground the open-vocabulary target phrase, steer into the pre-grasp basin, and lift cleanly by 10 cm.",
+    "instruction_zh": "解析开放词表目标短语，引导夹爪进入预抓取盆地并垂直抬升 10 cm。",
+    "highlight_en": "10× local pre-grasp & vertical-lift skills from Listing 1 resolve open-vocab grounding with just 1 LLM call (53.3% vs. 20.0% Pure π0.5).",
+    "highlight_zh": "论文 Listing 1 编译包触发 10 次本地预抓取与垂直抬升，仅 1 次 LLM 调用即成功（53.3% vs 纯 π0.5 20.0%）。"
+  },
+  "total_segments": 16,
+  "success": true,
+  "wall_clock_s": 5.5,
+  "total_llm_calls": 1,
+  "total_skill_uses": 10,
+  "ribbon": [
+    {
+      "seg": 0,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 1,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 2,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 3,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 4,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 5,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 6,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 7,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 8,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 9,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 10,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 11,
+      "tier": "tier3_ok",
+      "skill": null
+    },
+    {
+      "seg": 12,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 13,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 14,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    },
+    {
+      "seg": 15,
+      "tier": "tier2",
+      "skill": "sk_cl_v12_general_pickup_open_vocab_pregrasp"
+    }
+  ],
+  "segments": [
+    {
+      "seg": 0,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.43,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 0,
+      "skill_cum": 1,
+      "head": "./media/traces/sim_general_pickup_s4/seg_000_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_000_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_000_rw.webp"
+    },
+    {
+      "seg": 1,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 0.98,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 0,
+      "skill_cum": 2,
+      "head": "./media/traces/sim_general_pickup_s4/seg_001_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_001_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_001_rw.webp"
+    },
+    {
+      "seg": 2,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.09,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 0,
+      "skill_cum": 3,
+      "head": "./media/traces/sim_general_pickup_s4/seg_002_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_002_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_002_rw.webp"
+    },
+    {
+      "seg": 3,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.1,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 0,
+      "skill_cum": 3,
+      "head": "./media/traces/sim_general_pickup_s4/seg_003_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_003_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_003_rw.webp"
+    },
+    {
+      "seg": 4,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.16,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 0,
+      "skill_cum": 4,
+      "head": "./media/traces/sim_general_pickup_s4/seg_004_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_004_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_004_rw.webp"
+    },
+    {
+      "seg": 5,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 0.63,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 0,
+      "skill_cum": 5,
+      "head": "./media/traces/sim_general_pickup_s4/seg_005_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_005_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_005_rw.webp"
+    },
+    {
+      "seg": 6,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.32,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 0,
+      "skill_cum": 5,
+      "head": "./media/traces/sim_general_pickup_s4/seg_006_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_006_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_006_rw.webp"
+    },
+    {
+      "seg": 7,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.39,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 0,
+      "skill_cum": 5,
+      "head": "./media/traces/sim_general_pickup_s4/seg_007_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_007_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_007_rw.webp"
+    },
+    {
+      "seg": 8,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.3,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 0,
+      "skill_cum": 6,
+      "head": "./media/traces/sim_general_pickup_s4/seg_008_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_008_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_008_rw.webp"
+    },
+    {
+      "seg": 9,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.87,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 0,
+      "skill_cum": 7,
+      "head": "./media/traces/sim_general_pickup_s4/seg_009_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_009_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_009_rw.webp"
+    },
+    {
+      "seg": 10,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.74,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 0,
+      "skill_cum": 7,
+      "head": "./media/traces/sim_general_pickup_s4/seg_010_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_010_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_010_rw.webp"
+    },
+    {
+      "seg": 11,
+      "tier": "tier3_ok",
+      "tier_label": "Tier-3 Heartbeat / Verify (OK)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.96,
+      "trigger_reason": "guard_unsure",
+      "teacher_called": true,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 1,
+      "skill_cum": 7,
+      "head": "./media/traces/sim_general_pickup_s4/seg_011_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_011_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_011_rw.webp"
+    },
+    {
+      "seg": 12,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 0.83,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 1,
+      "skill_cum": 7,
+      "head": "./media/traces/sim_general_pickup_s4/seg_012_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_012_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_012_rw.webp"
+    },
+    {
+      "seg": 13,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.56,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 8,
+      "head": "./media/traces/sim_general_pickup_s4/seg_013_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_013_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_013_rw.webp"
+    },
+    {
+      "seg": 14,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.68,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 9,
+      "head": "./media/traces/sim_general_pickup_s4/seg_014_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_014_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_014_rw.webp"
+    },
+    {
+      "seg": 15,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v12_general_pickup_open_vocab_pregrasp)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 0.8,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 1,
+      "skill_id": "sk_cl_v12_general_pickup_open_vocab_pregrasp",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 10,
+      "head": "./media/traces/sim_general_pickup_s4/seg_015_head.webp",
+      "lw": "./media/traces/sim_general_pickup_s4/seg_015_lw.webp",
+      "rw": "./media/traces/sim_general_pickup_s4/seg_015_rw.webp"
+    }
+  ]
+}

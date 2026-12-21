@@ -2,13 +2,12 @@
   "id": "sim_bottles_s2",
   "domain": "sim",
   "meta": {
-    "task_en": "RoboDojo Sim · Put Bottles into Dustbin (seed 2)",
-    "task_zh": "RoboDojo 仿真 · 高筒投瓶（seed 2）",
+    "task_en": "RoboDojo Sim · Put Bottles into Dustbin (seed 2 · 100% Task SR)",
+    "task_zh": "RoboDojo 仿真 · 高筒投瓶（seed 2 · 任务 100% 成功）",
     "instruction_en": "Pick up both bottles and drop them cleanly into the blue dustbin.",
     "instruction_zh": "双臂抓取两个瓶子并稳妥投入蓝色垃圾桶。",
-    "highlight_en": "4× local Tier-2 rim-clearance lifts (+2.5 cm) resolve low-rim crossings with only 5 total LLM calls (vs. 61 for Oracle B).",
-    "highlight_zh": "4 次本地 Tier-2 桶沿抬升（+2.5 cm）零 LLM 化解撞沿风险，全局仅 5 次 LLM 调用（Oracle B 需 61 次）。",
-    "rim_z_m": 0.975
+    "highlight_en": "4× local Tier-2 rim-clearance lifts (+2.5 cm) preserve 100% (15/15) task success with zero over-supervision.",
+    "highlight_zh": "4 次本地 Tier-2 桶沿抬升（+2.5 cm）保持 100%（15/15）成功率且零过度微操。"
   },
   "total_segments": 34,
   "success": true,
@@ -203,8 +202,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_000_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_000_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_000_rw.webp"
@@ -224,8 +221,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_001_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_001_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_001_rw.webp"
@@ -247,8 +242,6 @@
       },
       "llm_cum": 0,
       "skill_cum": 1,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_002_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_002_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_002_rw.webp"
@@ -270,8 +263,6 @@
       },
       "llm_cum": 0,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_003_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_003_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_003_rw.webp"
@@ -291,8 +282,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_004_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_004_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_004_rw.webp"
@@ -312,8 +301,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_005_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_005_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_005_rw.webp"
@@ -333,8 +320,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_006_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_006_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_006_rw.webp"
@@ -354,8 +339,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_007_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_007_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_007_rw.webp"
@@ -375,8 +358,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_008_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_008_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_008_rw.webp"
@@ -396,8 +377,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_009_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_009_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_009_rw.webp"
@@ -417,8 +396,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_010_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_010_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_010_rw.webp"
@@ -438,8 +415,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_011_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_011_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_011_rw.webp"
@@ -459,8 +434,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_012_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_012_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_012_rw.webp"
@@ -480,8 +453,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_013_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_013_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_013_rw.webp"
@@ -501,8 +472,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_014_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_014_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_014_rw.webp"
@@ -522,8 +491,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_015_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_015_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_015_rw.webp"
@@ -543,8 +510,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_016_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_016_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_016_rw.webp"
@@ -564,8 +529,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_017_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_017_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_017_rw.webp"
@@ -585,8 +548,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_018_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_018_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_018_rw.webp"
@@ -606,8 +567,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_019_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_019_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_019_rw.webp"
@@ -627,8 +586,6 @@
       "skill_params": {},
       "llm_cum": 4,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_020_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_020_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_020_rw.webp"
@@ -648,8 +605,6 @@
       "skill_params": {},
       "llm_cum": 4,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_021_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_021_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_021_rw.webp"
@@ -669,8 +624,6 @@
       "skill_params": {},
       "llm_cum": 4,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_022_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_022_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_022_rw.webp"
@@ -690,8 +643,6 @@
       "skill_params": {},
       "llm_cum": 4,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_023_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_023_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_023_rw.webp"
@@ -711,8 +662,6 @@
       "skill_params": {},
       "llm_cum": 4,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_024_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_024_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_024_rw.webp"
@@ -734,8 +683,6 @@
       },
       "llm_cum": 4,
       "skill_cum": 3,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_031_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_031_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_031_rw.webp"
@@ -757,8 +704,6 @@
       },
       "llm_cum": 4,
       "skill_cum": 4,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_032_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_032_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_032_rw.webp"
@@ -778,8 +723,6 @@
       "skill_params": {},
       "llm_cum": 5,
       "skill_cum": 4,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/sim_bottles_s2/seg_033_head.webp",
       "lw": "./media/traces/sim_bottles_s2/seg_033_lw.webp",
       "rw": "./media/traces/sim_bottles_s2/seg_033_rw.webp"

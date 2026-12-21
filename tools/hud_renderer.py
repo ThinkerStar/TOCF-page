@@ -249,28 +249,37 @@ def make_title_card(
         draw.rounded_rectangle([kx, ky, kx + kw, ky + kh], radius=24, fill=(30, 41, 59, 220), outline=accent, width=3)
         draw.text((kx + 28, ky + 12 - kb[1]), kicker, font=fk, fill=accent)
 
-    # Main title (multi-line supported via \n)
-    ft = get_font("bold", 78)
+    # Main title (multi-line supported via \n; auto-fit font so long titles never clip)
     lines = title.split("\n")
+    t_size = 78
+    ft = get_font("bold", t_size)
+    while t_size > 46 and any((draw.textbbox((0, 0), ln, font=ft)[2] - draw.textbbox((0, 0), ln, font=ft)[0]) > (W - 140) for ln in lines):
+        t_size -= 4
+        ft = get_font("bold", t_size)
     ty = H // 2 - 110 if len(lines) == 1 else H // 2 - 145
     for line in lines:
         tb = draw.textbbox((0, 0), line, font=ft)
         tw = tb[2] - tb[0]
         draw.text(((W - tw) // 2, ty), line, font=ft, fill=PALETTE["white"])
-        ty += 98
+        ty += int(t_size * 1.26)
 
     # Divider accent
     draw.rounded_rectangle([W // 2 - 90, ty + 14, W // 2 + 90, ty + 22], radius=4, fill=accent)
 
-    # Subtitle
+    # Subtitle (auto-fit font so lines never clip)
     if subtitle:
-        fs = get_font("reg", 36)
+        slines = subtitle.split("\n")
+        s_size = 36
+        fs = get_font("reg", s_size)
+        while s_size > 24 and any((draw.textbbox((0, 0), ln, font=fs)[2] - draw.textbbox((0, 0), ln, font=fs)[0]) > (W - 140) for ln in slines):
+            s_size -= 2
+            fs = get_font("reg", s_size)
         sub_y = ty + 48
-        for sline in subtitle.split("\n"):
+        for sline in slines:
             sb = draw.textbbox((0, 0), sline, font=fs)
             sw = sb[2] - sb[0]
             draw.text(((W - sw) // 2, sub_y), sline, font=fs, fill=PALETTE["muted"])
-            sub_y += 50
+            sub_y += int(s_size * 1.38)
         ty = sub_y
     else:
         ty += 48
@@ -306,15 +315,35 @@ def draw_stamp(
     success: bool = True,
     align_right: bool = False,
     font_size: int = 20,
+    center: bool = False,
+    max_width: int | None = None,
 ) -> None:
     draw = ImageDraw.Draw(canvas)
     bg = (20, 83, 45, 240) if success else (127, 29, 29, 240)
     border = PALETTE["green"] if success else PALETTE["red"]
     dot = PALETTE["green"] if success else PALETTE["red"]
     prefix = "[PASS] " if success else "[FAIL] "
+    full_txt = prefix + text
+    fs = font_size
+    pad_x = 16
+    if max_width is not None:
+        while fs > 13:
+            font = get_font("bold", fs)
+            tw = draw.textbbox((0, 0), full_txt, font=font)[2]
+            dot_w = fs // 2 + 10
+            if tw + pad_x * 2 + dot_w <= max_width:
+                break
+            fs -= 1
+    if center:
+        font = get_font("bold", fs)
+        tw = draw.textbbox((0, 0), full_txt, font=font)[2]
+        dot_w = fs // 2 + 10
+        pill_w = tw + pad_x * 2 + dot_w
+        x = int(x - pill_w // 2)
+        align_right = False
     draw_pill(
-        draw, x, y, prefix + text,
-        font_style="bold", font_size=font_size,
+        draw, x, y, full_txt,
+        font_style="bold", font_size=fs,
         bg=bg, fg=PALETTE["white"], dot_color=dot, border_color=border,
-        pad_x=16, pad_y=9, radius=11, align_right=align_right,
+        pad_x=pad_x, pad_y=9, radius=11, align_right=align_right,
     )

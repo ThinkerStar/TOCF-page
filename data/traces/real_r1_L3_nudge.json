@@ -2,13 +2,12 @@
   "id": "real_r1_L3_nudge",
   "domain": "real",
   "meta": {
-    "task_en": "Real Task R1 · Geometric Bin-Drop (Layout L3)",
-    "task_zh": "真机任务 R1 · 高筒投瓶（布局 L3）",
+    "task_en": "Real Task R1 · Geometric Bin-Drop (Layout L3 · L_r3)",
+    "task_zh": "真机任务 R1 · 高筒投瓶（布局 L3 · L_r3）",
     "instruction_en": "Place both bottles cleanly into the 16 cm-rim bin using dual arms.",
     "instruction_zh": "双臂将两个瓶子稳妥投入 16 cm 高筒垃圾桶。",
-    "highlight_en": "All 3 baselines (A/G/E) fail on L3; GuardCompile fires sk_nudge_into_bin twice locally (0 LLM) to achieve 100%.",
-    "highlight_zh": "A/G/E 三个基线在 L3 全败；GuardCompile 本地触发两次 sk_nudge_into_bin（0 LLM）实现 100% 救回。",
-    "rim_z_m": 0.16
+    "highlight_en": "All 3 baselines (A/G/E) fail on L3; GuardCompile fires sk_nudge_into_bin twice locally (0 LLM, 0.59 ms) for 100%.",
+    "highlight_zh": "A/G/E 三基线在 L3 全败；GuardCompile 以 0.59 ms 本地触发两次 sk_nudge_into_bin 实现 100% 救回。"
   },
   "total_segments": 33,
   "success": true,
@@ -198,8 +197,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_000_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_000_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_000_rw.webp"
@@ -219,8 +216,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_001_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_001_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_001_rw.webp"
@@ -240,8 +235,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_002_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_002_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_002_rw.webp"
@@ -261,8 +254,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_003_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_003_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_003_rw.webp"
@@ -282,8 +273,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_004_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_004_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_004_rw.webp"
@@ -303,8 +292,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_005_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_005_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_005_rw.webp"
@@ -324,8 +311,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_006_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_006_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_006_rw.webp"
@@ -345,8 +330,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_007_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_007_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_007_rw.webp"
@@ -366,8 +349,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_008_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_008_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_008_rw.webp"
@@ -387,8 +368,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_009_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_009_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_009_rw.webp"
@@ -408,8 +387,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_010_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_010_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_010_rw.webp"
@@ -429,8 +406,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_011_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_011_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_011_rw.webp"
@@ -450,8 +425,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_012_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_012_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_012_rw.webp"
@@ -471,8 +444,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_013_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_013_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_013_rw.webp"
@@ -492,8 +463,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_014_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_014_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_014_rw.webp"
@@ -513,8 +482,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_015_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_015_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_015_rw.webp"
@@ -534,8 +501,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_016_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_016_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_016_rw.webp"
@@ -555,8 +520,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_017_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_017_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_017_rw.webp"
@@ -576,8 +539,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_018_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_018_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_018_rw.webp"
@@ -597,8 +558,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_019_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_019_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_019_rw.webp"
@@ -618,8 +577,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_020_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_020_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_020_rw.webp"
@@ -639,8 +596,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_021_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_021_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_021_rw.webp"
@@ -660,8 +615,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_022_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_022_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_022_rw.webp"
@@ -681,8 +634,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_023_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_023_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_023_rw.webp"
@@ -702,8 +653,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 1,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_024_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_024_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_024_rw.webp"
@@ -723,8 +672,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_025_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_025_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_025_rw.webp"
@@ -744,8 +691,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_026_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_026_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_026_rw.webp"
@@ -765,8 +710,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_027_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_027_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_027_rw.webp"
@@ -786,8 +729,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_028_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_028_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_028_rw.webp"
@@ -807,8 +748,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_029_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_029_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_029_rw.webp"
@@ -828,8 +767,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_030_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_030_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_030_rw.webp"
@@ -849,8 +786,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r1_L3_nudge/seg_031_head.webp",
       "lw": "./media/traces/real_r1_L3_nudge/seg_031_lw.webp",
       "rw": "./media/traces/real_r1_L3_nudge/seg_031_rw.webp"
@@ -870,8 +805,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": null,
       "lw": null,
       "rw": null

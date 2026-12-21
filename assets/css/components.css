@@ -773,6 +773,79 @@ table.pub-table tr.row-rejected {
   background: var(--red-soft);
 }
 
+table.pub-table tr.row-pending {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f8fafc,
+    #f8fafc 8px,
+    #f1f5f9 8px,
+    #f1f5f9 16px
+  );
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Reserved Real-Robot Mode C Placeholder Cards */
+.slot-card {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 2px dashed #94a3b8;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.slot-video-placeholder {
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(14, 165, 233, 0.12), transparent 65%),
+    repeating-linear-gradient(
+      -45deg,
+      #0f172a,
+      #0f172a 14px,
+      #131f37 14px,
+      #131f37 28px
+    );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #cbd5e1;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.slot-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.slot-kpi {
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-mid);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.slot-kpi-lbl {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.slot-kpi-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0284c7;
+  margin-top: 2px;
+}
+
 table.pub-table td.num,
 table.pub-table th.num {
   text-align: right;

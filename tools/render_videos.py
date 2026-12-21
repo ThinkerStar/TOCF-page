@@ -381,24 +381,26 @@ def render_side_by_side_race(spec: dict[str, Any]) -> tuple[str, float]:
             # Subtle green tint veil on finished left panel
             veil = Image.new("RGBA", (panel_w, panel_h), (16, 185, 129, 32))
             canvas.alpha_composite(veil, (10, header_h))
-            draw_stamp(canvas, 10 + 75, header_h + panel_h // 2 - 26, spec["left"].get("done_text", f"DONE IN {format_mmss(l_dur)} · {l_calls} CALLS"), success=True, font_size=20)
+            draw_stamp(canvas, 10 + panel_w // 2, header_h + panel_h // 2 - 26, spec["left"].get("done_text", f"DONE IN {format_mmss(l_dur)} · {l_calls} CALLS"), success=True, font_size=19, center=True, max_width=panel_w - 32)
         if not r_done and l_done:
             draw_pill(
                 draw, 30 + panel_w, header_h + panel_h - 54,
                 spec["right"].get("waiting_text", f"STILL WAITING ON PER-CHUNK VLM API (#{r_cur_calls}/{r_calls})..."),
-                font_style="mono", font_size=15,
+                font_style="mono", font_size=14,
                 bg=(153, 27, 27, 230), fg=PALETTE["white"], border_color=PALETTE["red"],
             )
         elif r_done:
             r_ok = bool(spec["right"].get("success", True))
-            draw_stamp(canvas, 18 + panel_w + 70, header_h + panel_h // 2 - 26, spec["right"].get("done_text", f"DONE IN {format_mmss(r_dur)} · {r_calls} CALLS"), success=r_ok, font_size=20)
+            draw_stamp(canvas, 18 + panel_w + panel_w // 2, header_h + panel_h // 2 - 26, spec["right"].get("done_text", f"DONE IN {format_mmss(r_dur)} · {r_calls} CALLS"), success=r_ok, font_size=19, center=True, max_width=panel_w - 32)
 
-        # Footer progress bars
+        # Footer progress bars (auto-offset bx0 so label text never overlaps bars)
         fy = H - footer_h + 16
         f_lbl = get_font("bold", 15)
         draw.text((20, fy), spec["left"]["short"], font=f_lbl, fill=PALETTE["green"])
         draw.text((20, fy + 32), spec["right"]["short"], font=f_lbl, fill=PALETTE["red"])
-        bx0, bx1 = 225, W - 24
+        lw_lbl = draw.textbbox((0, 0), spec["left"]["short"], font=f_lbl)[2]
+        rw_lbl = draw.textbbox((0, 0), spec["right"]["short"], font=f_lbl)[2]
+        bx0, bx1 = max(230, int(max(lw_lbl, rw_lbl)) + 40), W - 24
         bw = bx1 - bx0
         # Left bar (scaled to max_real!)
         draw.rounded_rectangle([bx0, fy + 2, bx1, fy + 20], radius=6, fill=(30, 41, 59, 255))
@@ -498,11 +500,12 @@ def render_sim_recompose(spec: dict[str, Any]) -> tuple[str, float]:
     """Recompose 1920x360 RoboDojo 3-view sensors.mp4 into 1280x720 with real records.jsonl HUD."""
     vid_id = spec["id"]
     ep_dir = Path(spec["ep_dir"])
-    mp4 = ep_dir / "robodojo_native/sensors.mp4"
+    mp4 = Path(spec["mp4_override"]) if spec.get("mp4_override") else (ep_dir / "robodojo_native/sensors.mp4")
     rp = ep_dir / "records.jsonl"
     reader = FastSequentialReader(mp4)
     recs = [json.loads(l) for l in open(rp, encoding="utf-8") if l.strip()] if rp.exists() else []
     n_segs = max(1, len(recs))
+    guard_ms_lbl = spec.get("guard_ms_lbl", "1.36 ms")
 
     # Pre-classify segments for the live ribbon
     seg_info = []
@@ -520,16 +523,17 @@ def render_sim_recompose(spec: dict[str, Any]) -> tuple[str, float]:
             sk_cum += 1
         if sk:
             tier, tcol = "tier2", PALETTE["blue"]
-            status = f"TIER-2 LOCAL SKILL: {sk} (0 LLM)"
+            sk_short = sk if len(sk) <= 34 else (sk[:33] + "…")
+            status = f"TIER-2 SKILL: {sk_short} (0 LLM)"
         elif called and mode in ("edit", "eef"):
             tier, tcol = "tier3_edit", PALETTE["red"]
-            status = f"TIER-3 LLM TEACHER: bounded {mode} ({fd.get('steps', 1)} steps)"
+            status = f"SYSTEM 2 TIER-3 VLM: bounded {mode} ({fd.get('steps', 1)} steps)"
         elif called:
             tier, tcol = "tier3_ok", PALETTE["amber"]
-            status = "TIER-3 HEARTBEAT AUDIT: nominal (approved)"
+            status = "SYSTEM 2 HEARTBEAT / CHECK: nominal (approved)"
         else:
             tier, tcol = "fast", PALETTE["green"]
-            status = "TIER-1 GUARD PASS (0.64 ms) · FAST PATH (0 LLM)"
+            status = f"SYSTEM 0 GUARD PASS ({guard_ms_lbl}) · FAST PATH (0 LLM)"
         seg_info.append({"idx": idx, "tier": tier, "color": tcol, "status": status, "llm": llm_cum, "skills": sk_cum})
 
     speed = float(spec.get("speed", 3.2))
@@ -553,12 +557,12 @@ def render_sim_recompose(spec: dict[str, Any]) -> tuple[str, float]:
         draw = ImageDraw.Draw(canvas)
 
         # Top header bar (64 px)
-        draw_pill(draw, 20, 14, spec["title"], font_size=18, dot_color=PALETTE["blue"], border_color=PALETTE["blue"])
+        draw_pill(draw, 20, 14, spec["title"], font_size=17, dot_color=PALETTE["blue"], border_color=PALETTE["blue"])
         si = seg_info[min(n_segs - 1, int(prog * n_segs))] if seg_info else {"idx": 0, "color": PALETTE["green"], "status": "Fast Path", "llm": 0, "skills": 0}
         b1 = draw_pill(draw, W - 20, 14, f"{speed:.1f}×", font_style="mono", font_size=15, bg=(30, 41, 59, 230), align_right=True)
         b2 = draw_pill(draw, b1[0] - 8, 14, f"SKILLS: {si['skills']}", font_style="mono", font_size=15, dot_color=PALETTE["blue"], align_right=True)
         b3 = draw_pill(draw, b2[0] - 8, 14, f"LLM: {si['llm']}", font_style="mono", font_size=15, dot_color=PALETTE["amber"], align_right=True)
-        draw_pill(draw, b3[0] - 8, 14, "GUARD 0.64 ms · 0 SIM GT", font_style="mono", font_size=14, dot_color=PALETTE["green"], align_right=True)
+        draw_pill(draw, b3[0] - 8, 14, f"LOGIC {guard_ms_lbl} · 0 GT", font_style="mono", font_size=14, dot_color=PALETTE["green"], align_right=True)
 
         # Main Head View (856 x 482)
         hx, hy, hw, hh = 20, 70, 856, 482
@@ -588,8 +592,22 @@ def render_sim_recompose(spec: dict[str, Any]) -> tuple[str, float]:
             bg=(30, 41, 59, 255), dot_color=si["color"], border_color=si["color"],
             pad_x=12, pad_y=6, radius=9,
         )
-        # Legend on right of dock
-        draw.text((W - 430, dy + 19), "■ Fast   ■ Tier-2 Skill   ■ Heartbeat   ■ Tier-3 Edit", font=get_font("reg", 14), fill=PALETTE["muted"])
+        # Color-coded legend flush-right inside dock (zero overlap with status pill)
+        f_leg = get_font("reg", 13)
+        leg_items = [
+            (PALETTE["green"], "Fast"),
+            (PALETTE["blue"], "Tier-2 Skill"),
+            (PALETTE["amber"], "Heartbeat"),
+            (PALETTE["red"], "Tier-3 Edit"),
+        ]
+        lx = W - 36
+        for lcol, ltxt in reversed(leg_items):
+            tw = draw.textbbox((0, 0), ltxt, font=f_leg)[2]
+            lx -= tw
+            draw.text((lx, dy + 19), ltxt, font=f_leg, fill=PALETTE["muted"])
+            lx -= 15
+            draw.rounded_rectangle([lx, dy + 22, lx + 10, dy + 32], radius=2, fill=lcol)
+            lx -= 16
 
         # Per-segment colored ribbon
         rx0, rx1, ry0, ry1 = 36, W - 36, dy + 62, dy + 94
@@ -608,8 +626,8 @@ def render_sim_recompose(spec: dict[str, Any]) -> tuple[str, float]:
 
         enc.write_pil(canvas, is_poster=(fi == poster_idx))
 
-    # Final stamp hold
-    draw_stamp(canvas, 20 + 280, 70 + 210, spec.get("done_text", "NATIVE SUCCESS (100%)"), success=True, font_size=22)
+    # Final stamp hold (centered inside Head Camera view)
+    draw_stamp(canvas, 20 + 856 // 2, 70 + 482 // 2 - 22, spec.get("done_text", "NATIVE SUCCESS (100%)"), success=True, font_size=21, center=True, max_width=810)
     end_rgb = np.asarray(canvas.convert("RGB"))
     for _ in range(int(1.4 * FPS)):
         enc.write_rgb(end_rgb)
@@ -658,40 +676,31 @@ def write_crossfaded_segments(enc: VideoEncoder, segments: list[list[np.ndarray]
 
 
 def render_hero_teaser() -> tuple[str, float]:
-    """20-second high-energy muted autoplay Hero Teaser reel (~4.5 MB)."""
+    """22-second high-energy muted autoplay Hero Teaser reel (~3 MB)."""
     vid_id = "hero_teaser"
     segments: list[list[np.ndarray]] = []
 
-    # 1. Opening impact card (2.2 s)
     c1 = make_title_card(
         W, H,
-        kicker="IEEE RA-L 2026  ·  GUARDCOMPILE",
+        kicker="IEEE RA-L 2026  ·  GUARDCOMPILE (SYSTEM 2 · 1 · 0)",
         title="Teach Once, Compile Forever",
-        subtitle="Sub-Millisecond Compiled Guards & Bounded Skills for Frozen VLA Policies",
-        pills=[("100% / 80% Real SR", "green"), ("-96% LLM Calls", "blue"), ("10.9x Speedup", "amber")],
+        subtitle="Compiling LLM Supervision of Frozen VLA Policies into Executable Guards & Bounded Skills",
+        pills=[("58.3% Sim (n=60)", "blue"), ("100% / 80% Real", "green"), ("-85.5% to -96.3% LLM", "amber")],
         accent_name="blue",
     )
     segments.append([c1] * int(2.2 * FPS))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_race_F_vs_B.mp4", 2.0, 4.0, speed=1.35))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_spotlight_F.mp4", 4.5, 3.6, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleB.mp4", 3.5, 3.6, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "sim_cover_blocks.mp4", 2.0, 3.4, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "sim_general_pickup.mp4", 1.5, 3.2, speed=1.15))
 
-    # 2. Real R1 10.1x Speed Race (4.2 s — highlights F finishing while B still waits)
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_race_F_vs_B.mp4", 2.0, 4.2, speed=1.35))
-
-    # 3. Real R1 Spotlight with freeze-frame callout & wrist PiP (3.8 s)
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_spotlight_F.mp4", 4.5, 3.8, speed=1.15))
-
-    # 4. Real R2 Rule B Semantic Reroute (3.8 s)
-    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleB.mp4", 3.5, 3.8, speed=1.15))
-
-    # 5. Simulation Multi-View Recomposition (3.5 s)
-    segments.append(stream_clip_frames(OUT_VID / "sim_classify_objects.mp4", 2.5, 3.5, speed=1.2))
-
-    # 6. Closing summary card (2.2 s)
     c_end = make_title_card(
         W, H,
-        kicker="ZERO HUMAN INTERVENTIONS  ·  ZERO PAIRED PHYSICAL LOSSES",
-        title="0.59 ms Guard  ->  Bounded Local Repair",
-        subtitle="176 Paired Blind Trials (AgileX PiPER X)  ·  909 Live RoboDojo Episodes",
-        pills=[("19-0 vs Pure pi0.5", "green"), ("12-0 vs Periodic", "amber"), ("11-0 vs VLA-Corrector", "violet")],
+        kicker="ZERO SIM MANUAL EDITS  ·  ZERO PAIRED PHYSICAL LOSSES",
+        title="System 0 Guards (1.36 ms)  ->  Local Repair",
+        subtitle="4 Rigid-Body Sim Tasks (n=60, 14.9x Less Wait)  ·  176 PiPER X Blind Trials (2-3 Ep Break-Even)",
+        pills=[("+23.3 pp vs pi0.5", "blue"), ("19-0 Real vs pi0.5", "green"), ("OOD Pack Box +77% Sc", "teal")],
         accent_name="emerald",
     )
     segments.append([c_end] * int(2.2 * FPS))
@@ -703,7 +712,7 @@ def render_hero_teaser() -> tuple[str, float]:
 
 
 def render_overview_full() -> tuple[str, float]:
-    """~115-second complete paper story video (<=19 MB, also exported for IEEE RA-L submission)."""
+    """~125-second complete paper story video (<=19 MB, also exported for IEEE RA-L submission)."""
     vid_id = "overview_full"
     segments: list[list[np.ndarray]] = []
 
@@ -711,89 +720,86 @@ def render_overview_full() -> tuple[str, float]:
         fr = make_title_card(W, H, kicker, title, subtitle, pills, accent)
         segments.append([fr] * int(sec * FPS))
 
-    # Title
     card(
         "IEEE ROBOTICS AND AUTOMATION LETTERS (RA-L)",
         "Teach Once, Compile Forever",
-        "Compiling LLM Supervision of VLA Policies into Executable Guards\nand Bounded Correction Skills",
-        [("Dual-Arm PiPER X", "blue"), ("Frozen pi0.5 VLA", "emerald"), ("5-Gate Compiler", "violet")],
+        "Decoupled System 2 / 1 / 0 Coordination: Compiling LLM Supervision\ninto Executable Python Guards and Bounded Correction Skills",
+        [("4 Sim Tasks (n=60)", "blue"), ("176 Real Trials", "emerald"), ("5-Gate L0->L4", "violet")],
         "blue", 3.2,
     )
 
-    # Chapter 1: Problem & Motivation (Speed Race)
+    # Ch 1: Motivation & Speed Race
     card(
         "01  ·  MOTIVATION",
         "Per-Chunk VLM Review Is 100x Too Slow",
-        "Over 85% of online LLM calls merely confirm nominal VLA execution,\nspending up to 20.9 minutes per episode waiting on API replies.",
+        "75.9% of continuous-review calls merely approve the frozen VLA,\nspending 17.7 min (sim) and up to 20.9 min (hardware) waiting on APIs.",
         [("pi0.5: 0.17 s/chunk", "green"), ("VLM: 14-20 s/call", "red")],
         "red", 3.0,
     )
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_race_F_vs_B.mp4", 0.0, 13.5, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_race_F_vs_B.mp4", 0.0, 12.5, speed=1.2))
 
-    # Chapter 2: Method (fig3 overview card)
+    # Ch 2: Architecture (updated Fig. 2 = fig3_system_architecture.webp)
     fig3_p = SITE_ROOT / "media/figures/fig3_system_architecture.webp"
     if fig3_p.exists():
         fig_im = Image.open(fig3_p).convert("RGB")
-        # Fit nicely onto clean white editorial frame with header banner
         bg = Image.new("RGBA", (W, H), (248, 250, 252, 255))
         scale = min((W - 60) / fig_im.width, (H - 130) / fig_im.height)
         nw, nh = int(fig_im.width * scale), int(fig_im.height * scale)
         bg.paste(fig_im.resize((nw, nh), Image.LANCZOS).convert("RGBA"), ((W - nw) // 2, 74 + (H - 130 - nh) // 2))
         d = ImageDraw.Draw(bg)
-        draw_pill(d, 24, 18, "02 · METHOD: THREE-TIER ONLINE LOOP + FIVE-GATE OFFLINE COMPILER", font_size=17, dot_color=PALETTE["blue"])
-        draw_pill(d, W - 24, 18, "0.59-0.94 ms Guard  |  <=5 cm Bounded Repair", font_style="mono", font_size=15, align_right=True)
+        draw_pill(d, 24, 18, "02 · OFFLINE FIVE-GATE COMPILER & SYSTEM 2/1/0 LOOP", font_size=17, dot_color=PALETTE["blue"])
+        draw_pill(d, W - 24, 18, "L4: 11 pkgs · 3,829 LOC · 0 Sim Manual Edits", font_style="mono", font_size=14, align_right=True)
         segments.append([np.asarray(bg.convert("RGB"))] * int(4.5 * FPS))
 
-    # Chapter 3: Task R1 Real Robot
+    # Ch 3: 4-Task RoboDojo & Zero-Shot OOD
     card(
-        "03  ·  REAL ROBOT TASK R1 (GEOMETRIC BIN-DROP)",
-        "100.0% Unattended Success (20 / 20)",
-        "Dual-Arm AgileX PiPER X (0.29 mm Calibration) · 18/18 Anomalies Fixed Locally",
-        [("vs 50% Pure pi0.5", "slate"), ("vs 75% Periodic", "amber"), ("vs 80% VLA-Corrector", "violet")],
+        "03  ·  FOUR-TASK ROBODOJO BENCHMARK (n = 60 / METHOD)",
+        "58.3% Success · +13.3 to +23.3 pp Over All Baselines",
+        "14.9x Less Wait & -85.5% Calls vs. Oracle B · Removing Tier-2 Skills Drops -20.0 pp (p=0.0018)",
+        [("Bottles 100%", "green"), ("Cover 53% (vs 0% D)", "violet"), ("Pickup 53% (Listing 1)", "amber")],
+        "blue", 3.2,
+    )
+    segments.append(stream_clip_frames(OUT_VID / "sim_cover_blocks.mp4", 0.0, 9.5, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "sim_compare_cover_F_vs_D.mp4", 0.0, 9.5, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "sim_general_pickup.mp4", 0.0, 8.5, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "sim_ood_pack_box.mp4", 0.0, 9.0, speed=1.25))
+
+    # Ch 4: Real Robot R1
+    card(
+        "04  ·  PHYSICAL AGILEX PIPER X — TASK R1 (BIN-DROP)",
+        "100.0% Unattended Success (20 / 20) · 2-Ep Break-Even",
+        "0.29 mm Calibration · 0.59 ms Guard Logic · 18/18 Anomalies Resolved Locally (0.4% Steps)",
+        [("vs 50% Pure pi0.5", "slate"), ("vs 75% Periodic", "amber"), ("10.9x Faster vs B", "green")],
         "green", 2.8,
     )
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_spotlight_F.mp4", 0.0, 12.5, speed=1.2))
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_quad_L3.mp4", 0.0, 11.5, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_spotlight_F.mp4", 0.0, 11.5, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_quad_L3.mp4", 0.0, 10.5, speed=1.2))
 
-    # Chapter 4: Task R2 Semantic Sorting
+    # Ch 5: Real Robot R2 & Zero-Shot S2R
     card(
-        "04  ·  REAL ROBOT TASK R2 (3-RULE SEMANTIC SORT)",
-        "Closing the Semantic Blind Spot",
-        "Wrong-basket slips look kinematically smooth: Visual Monitors & Zero-Shot S2R\ncollapse to 33.3% (0/5 Rule C). GuardCompile reaches 80.0% with 98.5% local repair.",
+        "05  ·  PHYSICAL AGILEX PIPER X — TASK R2 (3-RULE SORT)",
+        "Closing the Semantic Blind Spot (80.0% vs 33.3%)",
+        "VLA-Corrector fires on only 2/661 smooth habit slips (0.3%).\nGuardCompile resolves 130/132 (98.5%) locally & amortizes exploration in 3 episodes.",
         [("Rule A: 5/5", "green"), ("Rule B: 3/5", "blue"), ("Rule C: 4/5 (vs 0/5 all)", "amber")],
         "amber", 3.2,
     )
-    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleB.mp4", 0.0, 11.0, speed=1.25))
-    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleC.mp4", 0.0, 11.0, speed=1.25))
-
-    # Chapter 5: Zero-Shot Sim-to-Real & RoboDojo Simulation
-    card(
-        "05  ·  SIM-TO-REAL & 909 ROBODOJO EPISODES",
-        "Shared Sensor-Only Contract Across Embodiments",
-        "Simulation library transfers zero-shot to PiPER X (+30 pp on R1)\nand matches Per-Chunk Oracle across 5 bimanual benchmarks at -85.2% LLM calls.",
-        [("5 RoboDojo Tasks", "blue"), ("-85.2% Calls", "green"), ("-88.3% Wait", "amber")],
-        "teal", 3.0,
-    )
-    segments.append(stream_clip_frames(OUT_VID / "real_s2r_L0.mp4", 0.0, 7.5, speed=1.3))
-    segments.append(stream_clip_frames(OUT_VID / "sim_put_bottles.mp4", 0.0, 8.0, speed=1.25))
-    segments.append(stream_clip_frames(OUT_VID / "sim_classify_objects.mp4", 0.0, 8.5, speed=1.25))
-    segments.append(stream_clip_frames(OUT_VID / "sim_compare_F_vs_Gplus.mp4", 0.0, 9.0, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleB.mp4", 0.0, 10.0, speed=1.3))
+    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleC.mp4", 0.0, 10.0, speed=1.3))
+    segments.append(stream_clip_frames(OUT_VID / "real_s2r_L0.mp4", 0.0, 6.5, speed=1.35))
 
     # Closing card
     card(
         "GUARDCOMPILE  ·  TEACH ONCE, COMPILE FOREVER",
-        "Fast, Auditable, Rollback-Ready Supervision",
-        "176 Paired Blind Physical Trials (0 Human Interventions, 0 Paired Losses)\n909 Live RoboDojo Episodes · Full Code, Guards & Logs on Project Page",
-        [("100% R1 · 80% R2", "green"), ("-85% to -96% LLM", "blue"), ("5.6x-10.9x Faster", "amber")],
-        "emerald", 3.6,
+        "Fast, Auditable, Decoupled System 2 / 1 / 0 Control",
+        "58.3% Sim (n=60, -85.5% calls, 14.9x less wait) · 100% R1 / 80% R2 (0 paired losses)\nFull Compiled Libraries, Traces & Audit Logs on Project Companion Page",
+        [("L4: 11 pkgs / 3,829 LOC", "violet"), ("0 Sim Manual Edits", "blue"), ("2-3 Ep Real Break-Even", "emerald")],
+        "emerald", 3.5,
     )
 
-    # Encode strictly under 19 MB (at ~112s, 1250 kbps maxrate -> ~16-17.5 MB!)
-    enc = VideoEncoder(OUT_VID / f"{vid_id}.mp4", crf=25, maxrate="1250k", threads=8)
+    enc = VideoEncoder(OUT_VID / f"{vid_id}.mp4", crf=25, maxrate="1200k", threads=8)
     write_crossfaded_segments(enc, segments, xfade_frames=10, poster_seg_idx=0)
     mb = enc.close(OUT_POSTER / f"{vid_id}.jpg")
 
-    # Also copy to exports/ral_supplementary_video.mp4
     OUT_EXPORT.mkdir(parents=True, exist_ok=True)
     import shutil
     shutil.copy2(OUT_VID / f"{vid_id}.mp4", OUT_EXPORT / "ral_supplementary_video.mp4")
@@ -1068,74 +1074,124 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             ],
         }),
 
-        # 13-17. 5 RoboDojo Simulation Tasks (1920x360 -> 1280x720 recomposed with real records.jsonl HUD!)
+        # 13-16. Final 4 Rigid-Body RoboDojo Tasks (L4, n=60/method)
         ("sim", {
             "id": "sim_put_bottles",
             "ep_dir": str(ALGO_EXP / "paper_full_20261206/02_main_9groups_v4/shard_F_v4_pb/F/put_bottles_into_dustbin/seed_2"),
-            "title": "RoboDojo Sim · Put Bottles into Dustbin (seed 2)",
-            "caption": "4× local Tier-2 rim lifts (+2.5 cm, 0 LLM) resolve low bin-rim crossings · 100% SR (5 calls vs. 61 Oracle B)",
-            "done_text": "100% SUCCESS · 5 CALLS · 4 SKILLS",
+            "title": "RoboDojo Sim · 1. Put Bottles into Dustbin (100% Task SR)",
+            "caption": "4× local Tier-2 rim lifts (+2.5 cm, 0 LLM) preserve 100% (15/15) success with zero over-supervision",
+            "done_text": "100% (15/15) · 4 LOCAL RIM SKILLS",
             "speed": 2.2,
         }),
         ("sim", {
             "id": "sim_classify_objects",
             "ep_dir": str(ALGO_EXP / "paper_phase2_semantic_20261208/02_main_9groups_F_k3_backup/F/classify_objects/seed_4"),
-            "title": "RoboDojo Sim · Classify Objects into 3 Baskets (seed 4)",
-            "caption": "Fig. 4 rollout · 2× local Tier-2 rim lifts (0 LLM) · 74% fast path · Matches Oracle B (50% SR) at 5.4× fewer calls",
-            "done_text": "SUCCESS (=ORACLE B) · 15 CALLS · 2 SKILLS",
+            "title": "RoboDojo Sim · 2. Classify Objects into 3 Baskets",
+            "caption": "Long-horizon cluttered sorting · Local Tier-2 rim & reroute skills run at 0 API cost atop frozen pi0.5",
+            "done_text": "SUCCESS · LOCAL TIER-2 SKILLS",
             "speed": 3.0,
         }),
         ("sim", {
-            "id": "sim_fold_clothes",
-            "ep_dir": str(ALGO_EXP / "paper_full_20261206/02_main_9groups_v4/shard_F_v4_fc/F/fold_clothes/seed_0"),
-            "title": "RoboDojo Sim · Fold Clothes Neatly (seed 0)",
-            "caption": "Deformable bimanual manipulation · Only 2 sparse LLM heartbeat checks needed (vs. 52 calls for Oracle B)",
-            "done_text": "SUCCESS (67% TASK SR) · ONLY 2 CALLS",
-            "speed": 1.8,
+            "id": "sim_cover_blocks",
+            "ep_dir": str(ALGO_EXP / "v8_4task_63_20261220/03_eval_n60_robodojo.v8_m4/F/cover_blocks/seed_4"),
+            "mp4_override": str(SITE_ROOT / "work/sim_replays/cover_blocks_F_s4/sensors.mp4"),
+            "title": "RoboDojo Sim · 3. Cover Blocks (Working Memory · L4)",
+            "caption": "16× local working-memory skills track block colors from seg 0 · 53% F (8/15) vs 7% A & 0% D (p=0.0078)",
+            "done_text": "SUCCESS (53% TASK SR) · 4 CALLS · 16 SKILLS",
+            "speed": 2.2,
         }),
         ("sim", {
-            "id": "sim_build_tower",
-            "ep_dir": str(ALGO_EXP / "paper_full_20261206/02_main_9groups_v4/shard_F_v4_bt/F/build_tower/seed_4"),
-            "title": "RoboDojo Sim · Build a Tower (seed 4)",
-            "caption": "Precision bimanual plank stacking · Compiled grasp & freeze guards verify upper-plank seating (5 calls)",
-            "done_text": "SUCCESS · 5 CALLS (vs 70 ORACLE B)",
-            "speed": 2.6,
-        }),
-        ("sim", {
-            "id": "sim_swap_blocks",
-            "ep_dir": str(ALGO_EXP / "paper_phase2_semantic_20261208/02_main_9groups_F_v7_event_release_backup/F/swap_blocks/seed_4"),
-            "title": "RoboDojo Sim · Swap Blocks Across Mats (seed 4)",
-            "caption": "Proprioceptive pre-release phase-boundary audit prevents premature drops · 9 calls vs. 67.5 Oracle B",
-            "done_text": "SUCCESS · 9 CALLS (-86% vs ORACLE B)",
-            "speed": 2.5,
+            "id": "sim_general_pickup",
+            "ep_dir": str(ALGO_EXP / "v8_4task_63_20261220/03_eval_n60_robodojo.L4/F/general_pickup/seed_4"),
+            "mp4_override": str(SITE_ROOT / "work/sim_replays/general_pickup_F_s4/sensors.mp4"),
+            "title": "RoboDojo Sim · 4. General Pickup (Open-Vocab · Listing 1)",
+            "caption": "10× local pre-grasp basin & 10 cm lift skills (Listing 1) · 53% F (8/15) vs 20% Pure pi0.5 (5-0, 1 call here)",
+            "done_text": "SUCCESS (53% TASK SR) · 1 CALL · 10 SKILLS",
+            "speed": 0.9,
         }),
 
-        # 18. Sim Paired Side-by-Side Compare: Classify Objects seed 5 (F WIN 10 calls vs G+ FAIL 27 calls!)
+        # 17. Zero-Shot OOD Transfer: Pack Objects into Box (Random) — Mode C ($0) WIN vs Pure pi0.5 FAIL
         ("race", {
-            "id": "sim_compare_F_vs_Gplus",
+            "id": "sim_ood_pack_box",
             "is_sim": True,
             "color_grade": False,
             "left": {
-                "source": str(ALGO_EXP / "paper_phase2_semantic_20261208/02_main_9groups_F_v7_event_release_backup/F/classify_objects/seed_5/robodojo_native/sensors.mp4"),
-                "label": "GuardCompile F (Ours · 10 calls)",
-                "short": "GuardCompile F (PASS)",
-                "real_dur": 30.0,
-                "llm_calls": 10,
+                "source": str(SITE_ROOT / "work/sim_replays/pack_box_C_s0/sensors.mp4"),
+                "label": "Zero-Shot Mode C (* · $0)",
+                "short": "Zero-Shot C (2/9, +77% Sc)",
+                "real_dur": 32.9,
+                "llm_calls": 0,
                 "success": True,
-                "done_text": "SUCCESS · ONLY 10 LLM CALLS",
+                "done_text": "OOD SUCCESS · 0 LLM · 3 RIM SKILLS",
             },
             "right": {
-                "source": str(ALGO_EXP / "paper_phase2_semantic_20261208/02_main_9groups/Gplus/classify_objects/seed_5/robodojo_native/sensors.mp4"),
-                "label": "VLA-Corrector+ (G+ · 27 calls)",
-                "short": "VLA-Corrector+ (FAIL)",
-                "real_dur": 44.0,
-                "llm_calls": 27,
+                "source": str(SITE_ROOT / "work/sim_replays/pack_box_A_s0/sensors.mp4"),
+                "label": "Pure pi0.5 A (0/9 Random Box)",
+                "short": "Pure pi0.5 A (0/9, 21.7 Sc)",
+                "real_dur": 52.0,
+                "llm_calls": 0,
                 "success": False,
-                "done_text": "FAILED DESPITE 27 LLM CALLS",
-                "waiting_text": "G+ STUCK IN WRONG-BASKET LOOP (27 CALLS)...",
+                "done_text": "FAILED (0/9 OOD · SCORE 21.7)",
+                "waiting_text": "PURE pi0.5 CLIPS BOX RIM & MISSES...",
             },
-            "center_badge": "SAME HELD-OUT SEED 5 · 2.7× FEWER CALLS",
+            "center_badge": "OOD PACK BOX · +77% SCORE ($0)",
             "target_s": 13.0,
+        }),
+
+        # 18. Paired Compare: Cover Blocks seed 4 (F WIN 4 calls vs Uncertainty D FAIL 7 calls)
+        ("race", {
+            "id": "sim_compare_cover_F_vs_D",
+            "is_sim": True,
+            "color_grade": False,
+            "left": {
+                "source": str(SITE_ROOT / "work/sim_replays/cover_blocks_F_s4/sensors.mp4"),
+                "label": "GuardCompile F (4 calls · 16 skills)",
+                "short": "GuardCompile F (8/15 · 53%)",
+                "real_dur": 24.6,
+                "llm_calls": 4,
+                "success": True,
+                "done_text": "SUCCESS · TRACKED FROM SEG 0",
+            },
+            "right": {
+                "source": str(SITE_ROOT / "work/sim_replays/cover_blocks_D_s4/sensors.mp4"),
+                "label": "Uncertainty D (0/15 · 7 calls)",
+                "short": "Uncertainty D (0/15 · Late)",
+                "real_dur": 32.0,
+                "llm_calls": 7,
+                "success": False,
+                "done_text": "FAILED (1ST CALL AT SEG 17.5)",
+                "waiting_text": "BOWLS ALREADY COVERED BLOCKS BEFORE 1ST CALL...",
+            },
+            "center_badge": "COVER BLOCKS s4 · F 8-0 vs D",
+            "target_s": 13.0,
+        }),
+
+        # 19. Paired Compare: General Pickup seed 4 (F WIN 1 call vs Pure pi0.5 A FAIL)
+        ("race", {
+            "id": "sim_compare_pickup_F_vs_A",
+            "is_sim": True,
+            "color_grade": False,
+            "left": {
+                "source": str(SITE_ROOT / "work/sim_replays/general_pickup_F_s4/sensors.mp4"),
+                "label": "GuardCompile F (Listing 1 · 1 call)",
+                "short": "GuardCompile F (8/15 · 53%)",
+                "real_dur": 5.5,
+                "llm_calls": 1,
+                "success": True,
+                "done_text": "SUCCESS · 10 LOCAL SKILLS",
+            },
+            "right": {
+                "source": str(SITE_ROOT / "work/sim_replays/general_pickup_A_s4/sensors.mp4"),
+                "label": "Pure pi0.5 A (3/15 · 20%)",
+                "short": "Pure pi0.5 A (3/15 · 20%)",
+                "real_dur": 8.0,
+                "llm_calls": 0,
+                "success": False,
+                "done_text": "FAILED (MISSED GRASP / LIFT)",
+                "waiting_text": "PURE pi0.5 MISSES OPEN-VOCAB TARGET...",
+            },
+            "center_badge": "GENERAL PICKUP s4 · F 5-0 vs A",
+            "target_s": 9.5,
         }),
     ]
 

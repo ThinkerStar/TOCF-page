@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teach Once, Compile Forever (GuardCompile) · IEEE RA-L Project Page</title>
-  <meta name="description" content="GuardCompile: Compiling LLM Supervision of VLA Policies into Executable Guards and Bounded Correction Skills. 100%/80% real-robot SR, 5.6x–10.9x speedup, -85% to -96% LLM calls." />
+  <meta name="description" content="GuardCompile: Decoupled System 2/1/0 coordination compiling LLM supervision of frozen VLA policies into executable guards and bounded skills. 58.3% 4-task sim SR (n=60, 14.9x less wait), 100%/80% real-robot SR, -85.5% to -96.3% LLM calls." />
   <meta property="og:title" content="Teach Once, Compile Forever · GuardCompile" />
   <meta property="og:description" content="Compiling LLM supervision of frozen VLA policies into sub-millisecond Python guards and bounded correction skills." />
   <meta property="og:image" content="./media/figures/fig1_teaser_overview.webp" />
@@ -139,7 +139,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker" data-i18n="method_kicker">Interactive Method</div>
-        <h2 class="section-title" data-i18n="method_title">Three-Tier Online Loop &amp; Five-Gate Offline Compiler</h2>
+        <h2 class="section-title" data-i18n="method_title">Decoupled System 2 / 1 / 0 Loop &amp; Five-Gate Compiler</h2>
         <p class="section-desc" data-i18n="method_desc"></p>
       </div>
       <div id="method-sandbox-root"></div>
@@ -197,10 +197,17 @@
       </div>
 
       <!-- Zero-Shot Sim-to-Real -->
-      <div>
+      <div style="margin-bottom:44px;">
         <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;" data-i18n="s2r_block_title"></h3>
         <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;" data-i18n="s2r_block_desc"></p>
         <div id="s2r-grid" class="grid-2"></div>
+      </div>
+
+      <!-- Reserved Slot: Real-Robot Mode C (Zero-LLM Standalone · Pending) -->
+      <div>
+        <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;color:#0284c7;" data-i18n="real_c_block_title"></h3>
+        <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;" data-i18n="real_c_block_desc"></p>
+        <div id="real-c-grid" class="grid-2"></div>
       </div>
     </div>
   </section>
@@ -221,8 +228,8 @@
   <section id="simulation" class="section section-dark">
     <div class="container">
       <div class="section-header">
-        <div class="section-kicker" data-i18n="sim_kicker">909 Live RoboDojo Episodes</div>
-        <h2 class="section-title" data-i18n="sim_title">Five Bimanual Benchmarks Across Physical &amp; Semantic Regimes</h2>
+        <div class="section-kicker" data-i18n="sim_kicker">4 Rigid-Body Sim Tasks (n=60) + Zero-Shot OOD</div>
+        <h2 class="section-title" data-i18n="sim_title">RoboDojo Benchmarks &amp; Zero-Shot OOD Transfer</h2>
         <p class="section-desc" data-i18n="sim_desc"></p>
       </div>
       <div style="text-align:center;">
@@ -270,9 +277,10 @@
 
   <section id="bibtex" class="section section-alt">
     <div class="container-narrow">
-      <div class="section-header" style="margin-bottom:24px;">
-        <div class="section-kicker" data-i18n="bib_kicker">Citation &amp; Resources</div>
-        <h2 class="section-title" data-i18n="bib_title">BibTeX &amp; Reproducibility</h2>
+      <div class="section-header" style="margin-bottom:20px;">
+        <div class="section-kicker" data-i18n="bib_kicker">Citation &amp; Reproducibility</div>
+        <h2 class="section-title" data-i18n="bib_title">BibTeX &amp; Official IEEE RA-L Keywords</h2>
+        <div id="keywords-strip" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;"></div>
       </div>
       <div class="bibtex-box">
         <button id="copy-bibtex-btn" class="copy-btn" data-i18n="bib_copy">Copy BibTeX</button>

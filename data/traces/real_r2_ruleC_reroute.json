@@ -2,13 +2,12 @@
   "id": "real_r2_ruleC_reroute",
   "domain": "real",
   "meta": {
-    "task_en": "Real Task R2 · 3-Rule Semantic Sort (Rule C, Layout L3)",
-    "task_zh": "真机任务 R2 · 三篮三规则语义分拣（规则 C，布局 L3）",
+    "task_en": "Real Task R2 · 3-Rule Semantic Sort (Rule C, Layout L3 · L_c3)",
+    "task_zh": "真机任务 R2 · 三篮三规则语义分拣（规则 C，布局 L3 · L_c3）",
     "instruction_en": "Rule C: Carton → Blue, Bottle → Yellow, Block → Red (then return home).",
     "instruction_zh": "规则 C：酸奶盒 → 蓝篮，益力多 → 黄篮，木块 → 红篮（随后双臂回零）。",
-    "highlight_en": "9× semantic reroute + 16× high-clearance handoff + 10× natural-home retract executed locally at 0.94 ms guard latency.",
-    "highlight_zh": "9 次语义改道 + 16 次高位净空跨臂交接 + 10 次自然回撤全部以 0.94 ms 守卫延迟本地完成。",
-    "rim_z_m": 0.11
+    "highlight_en": "9× semantic reroute + 16× high-clearance handoff + 10× retract executed locally at 0.94 ms guard logic time.",
+    "highlight_zh": "9 次语义改道 + 16 次高位净空跨臂交接 + 10 次回撤全部以 0.94 ms 守卫耗时本地完成。"
   },
   "total_segments": 83,
   "success": true,
@@ -448,8 +447,6 @@
       "skill_params": {},
       "llm_cum": 0,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_000_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_000_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_000_rw.webp"
@@ -469,8 +466,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 0,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_008_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_008_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_008_rw.webp"
@@ -490,8 +485,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 1,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_016_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_016_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_016_rw.webp"
@@ -511,8 +504,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 2,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_017_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_017_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_017_rw.webp"
@@ -532,8 +523,6 @@
       "skill_params": {},
       "llm_cum": 1,
       "skill_cum": 3,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_018_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_018_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_018_rw.webp"
@@ -553,8 +542,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 3,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_019_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_019_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_019_rw.webp"
@@ -574,8 +561,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 4,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_027_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_027_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_027_rw.webp"
@@ -595,8 +580,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 5,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_028_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_028_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_028_rw.webp"
@@ -616,8 +599,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 6,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_029_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_029_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_029_rw.webp"
@@ -637,8 +618,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 7,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_030_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_030_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_030_rw.webp"
@@ -658,8 +637,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 8,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_031_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_031_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_031_rw.webp"
@@ -679,8 +656,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 9,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_032_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_032_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_032_rw.webp"
@@ -700,8 +675,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 10,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_033_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_033_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_033_rw.webp"
@@ -721,8 +694,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 11,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_034_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_034_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_034_rw.webp"
@@ -742,8 +713,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 12,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_035_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_035_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_035_rw.webp"
@@ -763,8 +732,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 13,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_036_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_036_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_036_rw.webp"
@@ -784,8 +751,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 14,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_037_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_037_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_037_rw.webp"
@@ -805,8 +770,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 15,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_038_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_038_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_038_rw.webp"
@@ -826,8 +789,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 16,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_039_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_039_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_039_rw.webp"
@@ -847,8 +808,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 17,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_040_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_040_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_040_rw.webp"
@@ -868,8 +827,6 @@
       "skill_params": {},
       "llm_cum": 2,
       "skill_cum": 18,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_041_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_041_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_041_rw.webp"
@@ -889,8 +846,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 18,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_042_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_042_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_042_rw.webp"
@@ -910,8 +865,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 19,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_043_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_043_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_043_rw.webp"
@@ -931,8 +884,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 20,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_044_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_044_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_044_rw.webp"
@@ -952,8 +903,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 21,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_045_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_045_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_045_rw.webp"
@@ -973,8 +922,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 22,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_046_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_046_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_046_rw.webp"
@@ -994,8 +941,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 23,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_047_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_047_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_047_rw.webp"
@@ -1015,8 +960,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 24,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_048_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_048_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_048_rw.webp"
@@ -1036,8 +979,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 25,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_049_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_049_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_049_rw.webp"
@@ -1057,8 +998,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 26,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_050_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_050_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_050_rw.webp"
@@ -1078,8 +1017,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 27,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": null,
       "lw": null,
       "rw": null
@@ -1099,8 +1036,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 28,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": null,
       "lw": null,
       "rw": null
@@ -1120,8 +1055,6 @@
       "skill_params": {},
       "llm_cum": 3,
       "skill_cum": 29,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": null,
       "lw": null,
       "rw": null
@@ -1141,8 +1074,6 @@
       "skill_params": {},
       "llm_cum": 4,
       "skill_cum": 29,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_054_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_054_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_054_rw.webp"
@@ -1162,8 +1093,6 @@
       "skill_params": {},
       "llm_cum": 5,
       "skill_cum": 29,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_063_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_063_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_063_rw.webp"
@@ -1183,8 +1112,6 @@
       "skill_params": {},
       "llm_cum": 5,
       "skill_cum": 30,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_066_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_066_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_066_rw.webp"
@@ -1204,8 +1131,6 @@
       "skill_params": {},
       "llm_cum": 5,
       "skill_cum": 31,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_067_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_067_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_067_rw.webp"
@@ -1225,8 +1150,6 @@
       "skill_params": {},
       "llm_cum": 5,
       "skill_cum": 32,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_068_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_068_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_068_rw.webp"
@@ -1246,8 +1169,6 @@
       "skill_params": {},
       "llm_cum": 5,
       "skill_cum": 33,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_069_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_069_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_069_rw.webp"
@@ -1267,8 +1188,6 @@
       "skill_params": {},
       "llm_cum": 6,
       "skill_cum": 33,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_072_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_072_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_072_rw.webp"
@@ -1288,8 +1207,6 @@
       "skill_params": {},
       "llm_cum": 6,
       "skill_cum": 34,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_081_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_081_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_081_rw.webp"
@@ -1309,8 +1226,6 @@
       "skill_params": {},
       "llm_cum": 6,
       "skill_cum": 35,
-      "eef_l_z": null,
-      "eef_r_z": null,
       "head": "./media/traces/real_r2_ruleC_reroute/seg_082_head.webp",
       "lw": "./media/traces/real_r2_ruleC_reroute/seg_082_lw.webp",
       "rw": "./media/traces/real_r2_ruleC_reroute/seg_082_rw.webp"

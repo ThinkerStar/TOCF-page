@@ -1,4 +1,4 @@
-import { I18N, t } from "./i18n.js";
+import { t } from "./i18n.js";
 import { initMethodSandbox } from "./method_sandbox.js";
 import { initTracePlayer } from "./trace_player.js";
 import { initCodeExplorer } from "./code_explorer.js";
@@ -14,7 +14,6 @@ const state = {
 
 const getLang = () => state.lang;
 
-// Modals (Overview Video & Figure Lightbox)
 function openOverviewModal() {
   const modal = document.getElementById("overview-modal");
   const vid = document.getElementById("overview-modal-video");
@@ -48,7 +47,6 @@ function closeLightbox() {
   document.getElementById("lightbox-modal")?.classList.remove("open");
 }
 
-// IntersectionObserver: lazy autoplay/pause muted showcase videos so page stays silky fast
 let videoObserver = null;
 function observeAutoplayVideos() {
   if (videoObserver) videoObserver.disconnect();
@@ -162,19 +160,18 @@ function renderRealRobot() {
   const lang = state.lang;
   const cal = real_robot.calibration;
 
-  // R1 Spotlight + Hardware Calibration Card
   document.getElementById("r1-showcase").innerHTML = `
-    <div class="video-card" style="grid-column:span 1;">
+    <div class="video-card">
       <div class="video-media">
         <video controls muted loop playsinline preload="metadata" data-auto src="${videos.r1_spotlight.src}" poster="${videos.r1_spotlight.poster}"></video>
       </div>
       <div class="video-body">
         <div class="video-meta-row">
-          <span class="badge badge-green">100.0% (20/20) · 0 LLM Local Fix</span>
-          <span class="badge badge-amber">0.59 ms Guard</span>
+          <span class="badge badge-green">100.0% (20/20) · 0 Teacher Edits</span>
+          <span class="badge badge-amber">0.59 ms Logic · 0.4% Steps</span>
         </div>
         <h4 class="video-title">${lang === "zh" ? "Task R1：高筒边缘悬停拦截 + 双腕 D405 画中画" : "Task R1: Near-Rim Hover Interception + Dual-Wrist D405 PiP"}</h4>
-        <p class="video-desc">${lang === "zh" ? "布局 L3 上 A/G/E 全部失败；GuardCompile 以 0.59 ms 本地触发两次有界居中推入技能 sk_nudge_into_bin 实现 100% 救回。" : "On Layout L3, A/G/E all fail; GuardCompile fires bounded sk_nudge_into_bin twice locally in 0.59 ms for 100% unattended recovery."}</p>
+        <p class="video-desc">${lang === "zh" ? "布局 L3 上 A/G/E 全部失败；GuardCompile 以 0.59 ms 本地触发两次有界居中推入实现 100% 救回，仅 2 局即回本。" : "On Layout L3, A/G/E all fail; GuardCompile fires bounded bin-centering nudges locally in 0.59 ms for 100% recovery (2-episode break-even)."}</p>
       </div>
     </div>
 
@@ -198,17 +195,16 @@ function renderRealRobot() {
         </div>
         <div style="background:var(--bg-subtle);padding:10px 12px;border-radius:10px;">
           <div style="color:var(--ink-muted);">ROS 2 Damped-IK</div>
-          <div style="font-size:16px;font-weight:800;color:var(--ink-primary);">${cal.control_hz} Hz · 0 Interv.</div>
+          <div style="font-size:16px;font-weight:800;color:var(--ink-primary);">${cal.control_hz} Hz · 82 Tests</div>
         </div>
         <div style="background:var(--bg-subtle);padding:10px 12px;border-radius:10px;">
-          <div style="color:var(--ink-muted);">Cross-Arm Calib.</div>
-          <div style="font-size:16px;font-weight:800;color:var(--violet);">${cal.cross_arm_deg}° · ${cal.base_spacing_mm} mm</div>
+          <div style="color:var(--ink-muted);">Explore Break-Even</div>
+          <div style="font-size:16px;font-weight:800;color:var(--violet);">2 eps (R1) / 3 eps (R2)</div>
         </div>
       </div>
     </div>
   `;
 
-  // R2 3-Rule Cards
   document.getElementById("r2-rules-grid").innerHTML = videos.r2_rules
     .map(
       (r) => `
@@ -229,7 +225,6 @@ function renderRealRobot() {
     )
     .join("");
 
-  // R2 Extra (Fast Path + Baseline Semantic Blind Spot)
   document.getElementById("r2-extra-grid").innerHTML = videos.r2_extra
     .map(
       (x) => `
@@ -245,7 +240,6 @@ function renderRealRobot() {
     )
     .join("");
 
-  // Zero-Shot Sim-to-Real
   document.getElementById("s2r-grid").innerHTML = videos.s2r
     .map(
       (s) => `
@@ -254,13 +248,47 @@ function renderRealRobot() {
           <video controls muted loop playsinline preload="metadata" data-auto src="${s.src}" poster="${s.poster}"></video>
         </div>
         <div class="video-body">
-          <span class="badge badge-teal" style="align-self:flex-start;">Zero-Shot · robodojo.v5 → PiPER X</span>
+          <span class="badge badge-teal" style="align-self:flex-start;">Zero-Shot · L_sim → PiPER X</span>
           <h4 class="video-title">${lang === "zh" ? s.title_zh : s.title_en}</h4>
           <p class="video-desc">${lang === "zh" ? s.desc_zh : s.desc_en}</p>
         </div>
       </div>`
     )
     .join("");
+
+  // Reserved Real-Robot Mode C (GuardCompile-Local, 0 LLM) Placeholder Slots
+  const realCGrid = document.getElementById("real-c-grid");
+  if (realCGrid && videos.real_c_slots) {
+    realCGrid.innerHTML = videos.real_c_slots
+      .map((slot) => {
+        const kp = slot.metrics_placeholder;
+        return `
+        <div class="slot-card">
+          <div class="slot-video-placeholder">
+            <span class="badge" style="background:rgba(14,165,233,0.18);color:#7dd3fc;border:1px solid rgba(125,211,252,0.4);">
+              ${lang === "zh" ? slot.status_zh : slot.status_en}
+            </span>
+            <div style="font-family:var(--font-mono);font-size:15px;font-weight:800;color:#f8fafc;">
+              ${lang === "zh" ? "真机模式 C 视频展示位（留空待填入）" : "Real-Robot Mode C Video Slot (Reserved)"}
+            </div>
+            <div style="font-size:12.5px;max-width:400px;color:#94a3b8;">
+              ${lang === "zh" ? "待完成硬件零 LLM 补测后，直接放入 MP4 并更新 data/site_data.json" : "Drop in recorded zero-LLM hardware rollout MP4 & update data/site_data.json"}
+            </div>
+          </div>
+          <div class="video-body">
+            <h4 class="video-title">${lang === "zh" ? slot.task_zh : slot.task_en}</h4>
+            <p class="video-desc">${lang === "zh" ? slot.expected_zh : slot.expected_en}</p>
+            <div class="slot-kpi-row">
+              <div class="slot-kpi"><div class="slot-kpi-lbl">SR</div><div class="slot-kpi-val">${kp.sr}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">LLM Calls</div><div class="slot-kpi-val">${kp.calls}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">Time</div><div class="slot-kpi-val">${kp.time_s}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">${kp.rules ? "Rules" : "Skills"}</div><div class="slot-kpi-val">${kp.rules || kp.skills}</div></div>
+            </div>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
 
   document.querySelectorAll("#r1-showcase [data-zoom]").forEach((img) =>
     img.addEventListener("click", () => openLightbox(img.dataset.zoom, "Dual-Arm AgileX PiPER X Workstation"))
@@ -271,10 +299,10 @@ function renderSimulation() {
   const { videos } = state.data;
   const lang = state.lang;
   const filterTabs = [
-    { id: "all", en: "All 6 Clips", zh: "全部 6 条演示" },
-    { id: "phase1", en: "Phase 1 · Physical & Deformable", zh: "Phase 1 · 物理与形变" },
-    { id: "phase2", en: "Phase 2 · Semantic & Memory", zh: "Phase 2 · 语义与长视野" },
-    { id: "compare", en: "Paired F vs. G+", zh: "同种子配对对比" },
+    { id: "all", en: "All 7 Clips", zh: "全部 7 条仿真演示" },
+    { id: "main4", en: "4 Rigid-Body Tasks (n=60)", zh: "四大刚体基准 (n=60)" },
+    { id: "ood", en: "Zero-Shot OOD Transfer ($0)", zh: "零样本 OOD 装箱 ($0)" },
+    { id: "compare", en: "Paired Comparisons (F vs D/A)", zh: "同种子配对对比 (F vs D/A)" },
   ];
 
   const bar = document.getElementById("sim-filter-bar");
@@ -321,32 +349,32 @@ function renderLimitationsAndBibtex() {
   const lang = state.lang;
   const lims = [
     {
-      badge: "Perception & Ceiling",
-      title_en: "Bounded by Base Perception & Teacher Ceiling",
-      title_zh: "受限于本地检测精度与师生能力上限",
-      desc_en: "Heavy occlusion, deformable cloth fold nuances, or collapsed open-vocab base policies cannot be solved by sparse routing alone.",
-      desc_zh: "重度遮挡、柔性衣物细节折叠或基座策略完全失能的场景无法仅靠稀疏路由突破。",
+      badge: "Base Perception & Ceiling",
+      title_en: "Inherits Base VLA, Teacher & DINO Limits",
+      title_zh: "受限于基座 VLA、教师与 DINO 检测上限",
+      desc_en: "Heavy occlusion (e.g., cluttered 4-item sim sorting: 27% vs. 67% Oracle B), deformable cloth, or tasks beyond both models (0% language-only probe) cannot be solved by compilation alone.",
+      desc_zh: "重度遮挡（如仿真四物体分拣 27% vs Oracle B 67%）、柔性衣物折叠或超出师生共同上限的任务无法单靠编译突破。",
     },
     {
       badge: "Quasi-Static Regime",
       title_en: "14–20 s Tier-3 Latency Targets Quasi-Static Tasks",
       title_zh: "14–20 秒 Tier-3 延迟面向准静态操作",
-      desc_en: "Although Tier-1/2 execute in <1 ms locally, escalated Tier-3 cloud VLM reviews pause the robot for 14–20 s, suited to quasi-static manipulation.",
-      desc_zh: "虽然 Tier-1/2 本地执行仅需 <1 ms，但升级至云端 VLM 时仍需等待 14–20 秒，因此当前主要面向准静态长视野操作。",
+      desc_en: "System 0 runs in <2 ms locally, while escalated System 2 VLM reviews take 14–20 s, restricting current escalation to quasi-static manipulation.",
+      desc_zh: "System 0 本地逻辑仅需 <2 ms，但升级云端 VLM 仍耗时 14–20 秒，因此当前主要面向准静态长视野操作。",
     },
     {
-      badge: "Hardware Safety",
-      title_en: "Rule-B Cross-Arm Handoff (3/5) & Full-Link Collision",
-      title_zh: "真机规则 B 跨臂交接（3/5）与全身避碰",
-      desc_en: "Physical safety currently enforces workspace and rim-clearance bounds rather than full-link bimanual self-collision avoidance.",
-      desc_zh: "真机当前采用工作空间与桶沿净空限幅，跨臂交接仍是主要失败来源；后续将引入全身防碰撞守卫。",
+      badge: "Hardware Mode C Pending",
+      title_en: "K=8 Heartbeat Retained on Hardware (Mode C Reserved)",
+      title_zh: "真机当前保留 K=8 心跳（模式 C 留空待补测）",
+      desc_en: "Physical trials kept K=8 active (98.4% routine checks; 0 edits on R1, 2 one-step edits on R2) and enforce workspace/rim bounds rather than full-link self-collision (Rule B: 3/5). Standalone Mode C slots are reserved above.",
+      desc_zh: "真机当前保留了 K=8 心跳护栏（98.4% 为例行确认，R1 零编辑、R2 仅两次单步编辑），且尚未集成全身防自碰（规则 B 3/5）。独立零 LLM 真机模式 C 槽位已预留。",
     },
     {
-      badge: "Active v6 Upgrade",
-      title_en: "Expanding Sim to 6 Tasks (n=60) & Zero-Shot OOD",
-      title_zh: "仿真正持续扩展至 6 任务（n=60）与零样本泛化",
-      desc_en: "Autonomous v6 compilation (0 human edits) is already integrated into our Audit Explorer above; full n=60 & OOD benchmarks sync via one script.",
-      desc_zh: "全自治 v6 编译审计（0 人工改码）已接入上方编译浏览器；完整 n=60 与零样本 OOD 指标可通过单条脚本一键同步更新。",
+      badge: "Model-Agnostic Scaling",
+      title_en: "Decoupled System 2/1/0 Interface Ready for Future Models",
+      title_zh: "解耦 System 2/1/0 接口面向更强未来模型",
+      desc_en: "Because GuardCompile reads only observations, chunks, and FK rather than policy weights, stronger future VLAs and open-VLM teachers plug in directly; future work adds cross-VLA tests & weight distillation.",
+      desc_zh: "接口完全不依赖特定策略权重，仅读取观测、动作块与 FK，可直接无缝接入更强 VLA 与开源 VLM；后续将扩展跨 VLA 评测与权重蒸馏。",
     },
   ];
 
@@ -362,6 +390,12 @@ function renderLimitationsAndBibtex() {
     .join("");
 
   document.getElementById("bibtex-code").textContent = state.data.meta.bibtex;
+  const kwEl = document.getElementById("keywords-strip");
+  if (kwEl && state.data.meta.keywords) {
+    kwEl.innerHTML = state.data.meta.keywords
+      .map((k) => `<span class="badge badge-blue">${k}</span>`)
+      .join("");
+  }
 }
 
 function refreshAll() {
@@ -397,7 +431,6 @@ async function boot() {
   const res = await fetch("./data/site_data.json");
   state.data = await res.json();
 
-  // Language switchers
   document.querySelectorAll(".lang-btn").forEach((btn) =>
     btn.addEventListener("click", () => {
       state.lang = btn.dataset.lang;
@@ -406,7 +439,6 @@ async function boot() {
     })
   );
 
-  // Teaser controls
   const teaser = document.getElementById("hero-teaser-video");
   document.getElementById("teaser-pause-btn")?.addEventListener("click", (e) => {
     if (!teaser) return;
@@ -424,7 +456,6 @@ async function boot() {
     e.currentTarget.textContent = `${teaser.playbackRate}×`;
   });
 
-  // Overview modal & Lightbox
   document.querySelectorAll("[data-open-overview]").forEach((el) => el.addEventListener("click", openOverviewModal));
   document.getElementById("overview-close")?.addEventListener("click", closeOverviewModal);
   document.getElementById("overview-modal")?.addEventListener("click", (e) => {
@@ -441,12 +472,10 @@ async function boot() {
     }
   });
 
-  // Fig 1 click zoom
   document.getElementById("fig1-overview-img")?.addEventListener("click", () => {
-    openLightbox("./media/figures/fig1_teaser_overview.webp", "Fig. 1 — Overview of GuardCompile");
+    openLightbox("./media/figures/fig1_teaser_overview.webp", "Fig. 1 — Overview of GuardCompile (System 2 · 1 · 0)");
   });
 
-  // BibTeX copy
   document.getElementById("copy-bibtex-btn")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     try {
@@ -458,11 +487,10 @@ async function boot() {
     }
   });
 
-  // Mount interactive widgets
   state.controllers.push(
     initMethodSandbox(document.getElementById("method-sandbox-root"), getLang, openLightbox),
     initTracePlayer(document.getElementById("trace-player-root"), state.data.traces_index, getLang),
-    initCodeExplorer(document.getElementById("code-explorer-root"), state.data.code_modules, state.data.v6_audit, getLang),
+    initCodeExplorer(document.getElementById("code-explorer-root"), state.data.code_modules, state.data.l4_audit, getLang),
     initResultsSection(document.getElementById("results-root"), state.data, getLang, openLightbox)
   );
 

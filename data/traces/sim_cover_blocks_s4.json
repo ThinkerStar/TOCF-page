@@ -1,0 +1,788 @@
+{
+  "id": "sim_cover_blocks_s4",
+  "domain": "sim",
+  "meta": {
+    "task_en": "RoboDojo Sim · Cover Blocks Working Memory (seed 4 · L4)",
+    "task_zh": "RoboDojo 仿真 · 跨段工作记忆颜色揭盖（seed 4 · L4）",
+    "instruction_en": "Remember block colors before bowls cover them, then uncover blocks in the instructed color order.",
+    "instruction_zh": "在碗扣住木块前记忆颜色与位置，随后按指令颜色顺序依次揭盖。",
+    "highlight_en": "16× local working-memory skills track block-to-bowl assignments from segment 0 (4 calls, 53.3% task SR vs. 0% Uncertainty D).",
+    "highlight_zh": "16 次本地工作记忆技能从第 0 段起全程追踪木块位置（仅 4 次调用，任务成功率 53.3% vs D 组 0%）。"
+  },
+  "total_segments": 52,
+  "success": true,
+  "wall_clock_s": 24.6,
+  "total_llm_calls": 4,
+  "total_skill_uses": 16,
+  "ribbon": [
+    {
+      "seg": 0,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 1,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 2,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 3,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 4,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 5,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 6,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 7,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 8,
+      "tier": "tier3_ok",
+      "skill": null
+    },
+    {
+      "seg": 9,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 10,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 11,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 12,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 13,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 14,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 15,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 16,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 17,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 18,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 19,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 20,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 21,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 22,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 23,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 24,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 25,
+      "tier": "tier3_ok",
+      "skill": null
+    },
+    {
+      "seg": 26,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 27,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 28,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 29,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 30,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 31,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 32,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 33,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 34,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 35,
+      "tier": "tier2",
+      "skill": "sk_cl_v8_cover_blocks_memory_uncover_correct"
+    },
+    {
+      "seg": 36,
+      "tier": "tier3_ok",
+      "skill": null
+    },
+    {
+      "seg": 37,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 38,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 39,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 40,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 41,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 42,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 43,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 44,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 45,
+      "tier": "tier3_ok",
+      "skill": null
+    },
+    {
+      "seg": 46,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 47,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 48,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 49,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 50,
+      "tier": "fast",
+      "skill": null
+    },
+    {
+      "seg": 51,
+      "tier": "fast",
+      "skill": null
+    }
+  ],
+  "segments": [
+    {
+      "seg": 0,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 0.76,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 0,
+      "skill_cum": 0,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_000_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_000_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_000_rw.webp"
+    },
+    {
+      "seg": 8,
+      "tier": "tier3_ok",
+      "tier_label": "Tier-3 Heartbeat / Verify (OK)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.47,
+      "trigger_reason": "heartbeat",
+      "teacher_called": true,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 1,
+      "skill_cum": 0,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_008_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_008_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_008_rw.webp"
+    },
+    {
+      "seg": 16,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.82,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 1,
+      "skill_cum": 0,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_016_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_016_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_016_rw.webp"
+    },
+    {
+      "seg": 17,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.21,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 1,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_017_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_017_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_017_rw.webp"
+    },
+    {
+      "seg": 18,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.96,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 2,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_018_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_018_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_018_rw.webp"
+    },
+    {
+      "seg": 19,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.13,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 3,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_019_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_019_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_019_rw.webp"
+    },
+    {
+      "seg": 20,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.05,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 4,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_020_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_020_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_020_rw.webp"
+    },
+    {
+      "seg": 21,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.14,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 5,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_021_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_021_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_021_rw.webp"
+    },
+    {
+      "seg": 22,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.16,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 6,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_022_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_022_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_022_rw.webp"
+    },
+    {
+      "seg": 23,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.21,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 7,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_023_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_023_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_023_rw.webp"
+    },
+    {
+      "seg": 24,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.24,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 1,
+      "skill_cum": 8,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_024_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_024_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_024_rw.webp"
+    },
+    {
+      "seg": 25,
+      "tier": "tier3_ok",
+      "tier_label": "Tier-3 Heartbeat / Verify (OK)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.05,
+      "trigger_reason": "heartbeat",
+      "teacher_called": true,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 2,
+      "skill_cum": 8,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_025_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_025_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_025_rw.webp"
+    },
+    {
+      "seg": 28,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 3.17,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 9,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_028_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_028_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_028_rw.webp"
+    },
+    {
+      "seg": 29,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.54,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 10,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_029_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_029_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_029_rw.webp"
+    },
+    {
+      "seg": 30,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 3.51,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 11,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_030_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_030_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_030_rw.webp"
+    },
+    {
+      "seg": 31,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.62,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 12,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_031_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_031_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_031_rw.webp"
+    },
+    {
+      "seg": 32,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.84,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 13,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_032_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_032_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_032_rw.webp"
+    },
+    {
+      "seg": 33,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 3.01,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 14,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_033_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_033_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_033_rw.webp"
+    },
+    {
+      "seg": 34,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 3.13,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 15,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_034_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_034_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_034_rw.webp"
+    },
+    {
+      "seg": 35,
+      "tier": "tier2",
+      "tier_label": "Tier-2 Skill (sk_cl_v8_cover_blocks_memory_uncover_correct)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.84,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "eef",
+      "steps": 5,
+      "skill_id": "sk_cl_v8_cover_blocks_memory_uncover_correct",
+      "skill_params": {
+        "failure_type": "wrong_destination"
+      },
+      "llm_cum": 2,
+      "skill_cum": 16,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_035_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_035_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_035_rw.webp"
+    },
+    {
+      "seg": 36,
+      "tier": "tier3_ok",
+      "tier_label": "Tier-3 Heartbeat / Verify (OK)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 2.7,
+      "trigger_reason": "heartbeat",
+      "teacher_called": true,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 3,
+      "skill_cum": 16,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_036_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_036_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_036_rw.webp"
+    },
+    {
+      "seg": 40,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 3.37,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 3,
+      "skill_cum": 16,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_040_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_040_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_040_rw.webp"
+    },
+    {
+      "seg": 45,
+      "tier": "tier3_ok",
+      "tier_label": "Tier-3 Heartbeat / Verify (OK)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 3.45,
+      "trigger_reason": "heartbeat",
+      "teacher_called": true,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 4,
+      "skill_cum": 16,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_045_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_045_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_045_rw.webp"
+    },
+    {
+      "seg": 48,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.73,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 4,
+      "skill_cum": 16,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_048_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_048_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_048_rw.webp"
+    },
+    {
+      "seg": 51,
+      "tier": "fast",
+      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "guard_outcome": "ok",
+      "guard_intent": "aligned",
+      "guard_ms": 1.67,
+      "trigger_reason": "none",
+      "teacher_called": false,
+      "mode": "student",
+      "steps": 15,
+      "skill_id": null,
+      "skill_params": {},
+      "llm_cum": 4,
+      "skill_cum": 16,
+      "head": "./media/traces/sim_cover_blocks_s4/seg_051_head.webp",
+      "lw": "./media/traces/sim_cover_blocks_s4/seg_051_lw.webp",
+      "rw": "./media/traces/sim_cover_blocks_s4/seg_051_rw.webp"
+    }
+  ]
+}
