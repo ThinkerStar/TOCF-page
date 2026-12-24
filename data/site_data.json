@@ -48,37 +48,41 @@
     },
     {
       "value": "100% / 80%",
-      "label_en": "Real-Robot SR (R1 / R2)",
-      "label_zh": "真机成功率 (R1 / R2)",
-      "sub_en": "176 blind trials · 0 paired losses (p<0.001) · Mode C slot reserved",
-      "sub_zh": "176 局盲测 · 0 配对败场 (p<0.001) · 真机 C 槽位预留",
+      "label_en": "Real-Robot SR · F (0-LLM C: 90% / 67%)",
+      "label_zh": "真机成功率 · F（0-LLM C: 90% / 67%）",
+      "sub_en": "211 blind trials · 0 paired losses vs A/G/E (p<0.001) · C doubles G/E/S2R on R2",
+      "sub_zh": "211 局盲测 · 对 A/G/E 零败场 (p<0.001) · 零 LLM C 在 R2 翻倍领先 G/E/S2R",
       "accent": "green"
     },
     {
-      "value": "−85.5% ~ −96.3%",
-      "label_en": "LLM Calls & Wait Cut",
-      "label_zh": "LLM 调用与等待压缩",
-      "sub_en": "14.9× less sim wait · 5.6–10.9× faster on hardware · 2–3 ep break-even",
-      "sub_zh": "仿真等待降 14.9× · 真机提速 5.6–10.9× · 真机 2–3 局回本",
+      "value": "5.6× ~ 15.9×",
+      "label_en": "Hardware Speedup & Call Cut",
+      "label_zh": "真机加速与调用压缩",
+      "sub_en": "C: 7.6–15.9× faster (0 LLM) · F: 5.6–10.9× (−93–96% calls) · Sim: 14.9× less wait",
+      "sub_zh": "C 零调用提速 7.6–15.9× · F 提速 5.6–10.9×（调用降 93–96%）· 仿真等待降 14.9×",
       "accent": "amber"
     },
     {
-      "value": "1.36 / 0.59 ms",
+      "value": "0.57–1.36 ms",
       "label_en": "System 0 Guard Logic",
       "label_zh": "System 0 守卫逻辑耗时",
-      "sub_en": "90% pre-irrec. sim catch · 98.5–100% real local fix · 0 sim manual edits",
-      "sub_zh": "90% 仿真提前拦截 · 98.5–100% 真机本地修复 · 仿真 0 人工改码",
+      "sub_en": "90% sim pre-irrec. catch · 172 real Mode C & 148 F local fixes · 0 sim manual edits",
+      "sub_zh": "90% 仿真提前拦截 · 真机 C 172 次 / F 148 次本地修复 · 仿真 0 人工改码",
       "accent": "violet"
     }
   ],
   "real_robot": {
-    "total_rollouts": 231,
-    "eval_trials": 176,
+    "total_rollouts": 266,
+    "eval_trials": 211,
     "explore_trials": 55,
     "real_c_status": {
-      "pending": true,
-      "note_en": "Physical zero-LLM Mode C (GuardCompile-Local running L_r3 / L_c3 without K=8 heartbeat) is reserved below and will be populated directly once hardware rollouts complete.",
-      "note_zh": "真机零 LLM 模式 C（GuardCompile-Local，不开启 K=8 心跳直接运行 L_r3 / L_c3）实验槽位已完整预留，待真机补跑后直接填入表格、柱图与视频位。"
+      "pending": false,
+      "pooled_sr": 80.0,
+      "pooled_count": "28/35",
+      "vs_a": "16–1 (p=0.00028)",
+      "faster_than_f_s": 38.1,
+      "note_en": "Standalone zero-LLM Mode C (28/35 = 80.0% pooled; 90.0% R1, 66.7% R2) delivers 7.6–15.9× speedup at $0 API cost, running 38.1 s faster per trial than F (p=1.0×10⁻⁶).",
+      "note_zh": "真机零 LLM 模式 C（合并 28/35 = 80.0%；R1 90.0%、R2 66.7%）零调用提速 7.6–15.9×，单局比 F 快 38.1 秒（p=1.0×10⁻⁶）。"
     },
     "calibration": {
       "head_rms_mm": 0.29,
@@ -105,9 +109,10 @@
         "p": "0.00098"
       },
       {
-        "vs": "Sim-to-Real on R2",
-        "record": "7–0",
-        "p": "0.0156"
+        "vs": "C (0-LLM) vs A",
+        "record": "16–1",
+        "p": "0.00028",
+        "mode_c": true
       }
     ],
     "r1": [
@@ -177,16 +182,24 @@
       },
       {
         "grp": "C",
-        "name_en": "GuardCompile-Local (0 LLM · Slot Reserved)",
-        "name_zh": "GuardCompile-Local（零 LLM 真机 C · 待补测留空）",
-        "pending": true,
-        "sr": null,
-        "ci": null,
-        "count": "TBD",
-        "score": null,
+        "name_en": "GuardCompile-Local (L_r3, 0 LLM)",
+        "name_zh": "GuardCompile-Local（L_r3，0 LLM 独立）",
+        "mode_c": true,
+        "sr": 90.0,
+        "ci": [
+          69.9,
+          97.2
+        ],
+        "count": "18/20",
+        "score": 93.8,
         "calls": 0.0,
-        "time_s": null,
-        "p_vs_f": "TBD",
+        "time_s": 78.8,
+        "speedup_vs_b": 15.9,
+        "skills_total": 28,
+        "override_pct": 0.84,
+        "guard_ms": 0.57,
+        "p_vs_f": "0.5000",
+        "p_vs_a": "0.0215",
         "color": "#0EA5E9"
       },
       {
@@ -295,17 +308,25 @@
       },
       {
         "grp": "C",
-        "name_en": "GuardCompile-Local (0 LLM · Slot Reserved)",
-        "name_zh": "GuardCompile-Local（零 LLM 真机 C · 待补测留空）",
-        "pending": true,
-        "sr": null,
-        "ci": null,
-        "count": "TBD",
-        "rules": "— / — / —",
-        "score": null,
+        "name_en": "GuardCompile-Local (L_c3, 0 LLM)",
+        "name_zh": "GuardCompile-Local（L_c3，0 LLM 独立）",
+        "mode_c": true,
+        "sr": 66.7,
+        "ci": [
+          41.7,
+          84.8
+        ],
+        "count": "10/15",
+        "rules": "5 / 2 / 3",
+        "score": 76.7,
         "calls": 0.0,
-        "time_s": null,
-        "p_vs_f": "TBD",
+        "time_s": 111.3,
+        "speedup_vs_b": 7.6,
+        "skills_total": 144,
+        "override_pct": 1.3,
+        "guard_ms": 0.92,
+        "p_vs_f": "0.6250",
+        "p_vs_a": "0.0156",
         "color": "#0EA5E9"
       },
       {
@@ -440,7 +461,7 @@
   },
   "simulation": {
     "total_eval_episodes": 444,
-    "total_ablation_episodes": 360,
+    "total_ablation_episodes": 420,
     "n_per_group": 60,
     "teacher_model": "GPT-6.3 Astra (medium, stateful across B/D/E/G+/F)",
     "compiler_model": "GPT-6.3 Astra (high, 0 manual edits)",
@@ -851,36 +872,52 @@
         "r=5 (L5)"
       ],
       "gated_sr": [
-        30.0,
-        35.0,
-        45.0,
-        50.0,
-        50.0,
-        45.0
+        43.3,
+        38.3,
+        43.3,
+        53.3,
+        58.3,
+        58.3
       ],
       "ungated_sr": [
-        30.0,
-        30.0,
-        35.0,
+        43.3,
+        48.3,
         45.0,
-        35.0,
+        45.0,
+        53.3,
         45.0
       ],
       "gated_calls": [
-        9.55,
-        7.65,
-        8.95,
-        7.6,
-        7.75,
-        8.9
+        6.2,
+        6.45,
+        5.75,
+        5.4,
+        6.03,
+        6.03
       ],
       "ungated_calls": [
-        9.55,
-        7.75,
-        11.15,
-        8.9,
-        9.0,
-        12.7
+        6.2,
+        5.93,
+        6.03,
+        5.98,
+        6.53,
+        7.52
+      ],
+      "gated_wait_s": [
+        64.8,
+        68.5,
+        58.6,
+        55.7,
+        62.0,
+        62.0
+      ],
+      "ungated_wait_s": [
+        64.8,
+        61.7,
+        60.5,
+        59.8,
+        70.6,
+        113.2
       ]
     },
     "ablations": [
@@ -909,6 +946,19 @@
         "wl_p": "9–2 (p=0.0654)",
         "note_en": "46.7% SR · Score −11.9 (p=0.0124)",
         "note_zh": "46.7% SR · 分数 −11.9 (p=0.0124)"
+      },
+      {
+        "label_en": "− 5-Gate (Ungated U5)",
+        "label_zh": "去掉五门校验（无门控 U5）",
+        "sr": 45.0,
+        "delta_sr": -13.3,
+        "delta_score": -12.5,
+        "calls": 7.52,
+        "wait_s": 113.2,
+        "cost": 0.181,
+        "wl_p": "12–4 (Score p=0.044)",
+        "note_en": "45.0% SR · +82.7% wait (113.2 s)",
+        "note_zh": "45.0% SR · 等待暴涨 +82.7% (113.2 s)"
       },
       {
         "label_en": "− Tier 3 (Local C, 0 LLM)",
@@ -1516,8 +1566,8 @@
       "webp": "./media/figures/fig8_continual_and_ablation.webp",
       "svg": "./media/figures/fig8_continual_and_ablation.svg",
       "caption": {
-        "en": "Fig. 4 — Continual Five-Gate Write-Back (Anti-Pollution) & Aligned Four-Task GPT-6.3 Component Ablations (360 eps)",
-        "zh": "图 4 — 五门持续写回防污染曲线与四任务对齐核心组件消融（n=60/变体，共 360 局）"
+        "en": "Fig. 4 — Unified 4-Task Gated (L0→L5) vs. Ungated (U0→U5) Write-Back (−13.3 pp & +82.7% wait ungated) & 7-Variant Component Ablations (420 eps)",
+        "zh": "图 4 — 四任务五门持续写回（L0→L5 vs 无门控 U0→U5，防 −13.3 pp 与 +82.7% 等待退化）及 7 变体组件消融（420 局）"
       }
     },
     {
@@ -1526,8 +1576,8 @@
       "webp": "./media/figures/fig9_real_robot.webp",
       "svg": "./media/figures/fig9_real_robot.svg",
       "caption": {
-        "en": "Fig. 5 — Dual-Arm AgileX PiPER X Evaluation (176 Paired Blind Trials, Zero Human Interventions)",
-        "zh": "图 5 — 双臂 AgileX PiPER X 真机评测（176 局配对盲测，0 人工介入）"
+        "en": "Fig. 5 — Dual-Arm AgileX PiPER X Evaluation (211 Paired Blind Trials · 266 Zero-Intervention Rollouts · 0-LLM Mode C 90%/67% & 3-Tier F 100%/80%)",
+        "zh": "图 5 — 双臂 AgileX PiPER X 真机评测（211 局配对盲测 · 266 局零介入 · 零 LLM 模式 C 90%/67% 与三层 F 100%/80%）"
       }
     }
   ],
@@ -1544,6 +1594,22 @@
       "src": "./media/videos/real_r1_race_F_vs_B.mp4",
       "poster": "./media/posters/real_r1_race_F_vs_B.jpg"
     },
+    "r1_races": [
+      {
+        "id": "race_F_vs_B",
+        "label_en": "3-Tier F vs. Oracle B · 10.1× on L0 (10.9× Mean · 2 Calls)",
+        "label_zh": "三层 F vs 逐段教师 B · 同布局 10.1×（均值 10.9× · 2 次调用）",
+        "src": "./media/videos/real_r1_race_F_vs_B.mp4",
+        "poster": "./media/posters/real_r1_race_F_vs_B.jpg"
+      },
+      {
+        "id": "race_C_vs_B",
+        "label_en": "0-LLM Mode C vs. Oracle B · 12.6× on L0 (15.9× Mean · 0 Calls)",
+        "label_zh": "零 LLM 模式 C vs 逐段教师 B · 同布局 12.6×（均值 15.9× · 0 调用）",
+        "src": "./media/videos/real_r1_race_C_vs_B.mp4",
+        "poster": "./media/posters/real_r1_race_C_vs_B.jpg"
+      }
+    ],
     "r1_spotlight": {
       "src": "./media/videos/real_r1_spotlight_F.mp4",
       "poster": "./media/posters/real_r1_spotlight_F.jpg"
@@ -1652,38 +1718,40 @@
         "poster": "./media/posters/real_s2r_L2.jpg"
       }
     ],
-    "real_c_slots": [
+    "real_c_videos": [
       {
         "id": "real_c_r1",
-        "task_en": "Task R1 · Geometric Bin-Drop — Mode C (L_r3, 0 LLM)",
-        "task_zh": "任务 R1 · 高筒投瓶 — 真机模式 C（L_r3，0 LLM 独立运行）",
-        "status_en": "RESERVED SLOT · PENDING HARDWARE ROLLOUTS",
-        "status_zh": "预留实验位 · 待真机补测后填入",
-        "expected_en": "Standalone zero-LLM execution of frozen L_r3 (without K=8 heartbeat). Note: in F (20/20), 0 teacher edits occurred and 18/18 anomalies were fixed locally.",
-        "expected_zh": "关闭 K=8 心跳独立运行冻结库 L_r3（零 LLM 调用）。注：在完整 F 组 20/20 成功中，教师实际编辑数为 0，18/18 异常全部本地化解。",
-        "metrics_placeholder": {
-          "sr": "TBD / 20",
-          "calls": "0.00",
-          "time_s": "TBD s",
-          "skills": "TBD"
+        "badge_en": "0 LLM · 0.57 ms · 15.9× Faster than B",
+        "badge_zh": "0 LLM 调用 · 0.57 ms · 提速 15.9×",
+        "task_en": "Task R1 · Geometric Bin-Drop — Zero-LLM Mode C (L_r3)",
+        "task_zh": "任务 R1 · 高筒投瓶 — 零 LLM 模式 C（L_r3 独立运行）",
+        "desc_en": "90.0% (18/20, 9–1 vs. π0.5 p=0.0215) at 0.00 LLM calls and 78.8 s/ep (15.9× faster than Oracle B, 36.8 s faster than F). Runs 28 local repairs across 20 trials editing just 0.84% of steps.",
+        "desc_zh": "零 LLM 调用达到 90.0%（18/20，对 π0.5 9–1, p=0.0215），均耗时 78.8 秒（比 Oracle B 快 15.9×、比 F 快 36.8 秒）；20 局共触发 28 次本地修复，仅改写 0.84% 控制步。",
+        "metrics": {
+          "sr": "90.0% (18/20)",
+          "calls": "0.00 ($0)",
+          "time_s": "78.8 s (15.9×)",
+          "skills": "28 (0.84%)"
         },
-        "video_src": null
+        "src": "./media/videos/real_r1_modeC.mp4",
+        "poster": "./media/posters/real_r1_modeC.jpg"
       },
       {
         "id": "real_c_r2",
-        "task_en": "Task R2 · 3-Rule Semantic Sort — Mode C (L_c3, 0 LLM)",
-        "task_zh": "任务 R2 · 三篮三规则分拣 — 真机模式 C（L_c3，0 LLM 独立运行）",
-        "status_en": "RESERVED SLOT · PENDING HARDWARE ROLLOUTS",
-        "status_zh": "预留实验位 · 待真机补测后填入",
-        "expected_en": "Standalone zero-LLM execution of frozen L_c3 across Rules A/B/C. Note: in F (12/15), 130/132 anomalies were fixed locally and 13/15 trials had zero teacher edits.",
-        "expected_zh": "关闭 K=8 心跳独立在规则 A/B/C 上运行 L_c3（零 LLM 调用）。注：在 F 组 12/15 中，130/132 异常本地化解，13/15 局教师零编辑。",
-        "metrics_placeholder": {
-          "sr": "TBD / 15",
-          "calls": "0.00",
-          "time_s": "TBD s",
-          "rules": "— / — / —"
+        "badge_en": "0 LLM · 0.92 ms · Doubles G / E / S2R",
+        "badge_zh": "0 LLM 调用 · 0.92 ms · 翻倍超越 G / E / S2R",
+        "task_en": "Task R2 · 3-Rule Semantic Sort — Zero-LLM Mode C (Rule C · L_c3)",
+        "task_zh": "任务 R2 · 三篮三规则分拣 — 零 LLM 模式 C（规则 C · L_c3）",
+        "desc_en": "66.7% (10/15; Rules 5/2/3; 7–0 vs. π0.5 p=0.0156) at 0.00 LLM calls and 111.3 s/ep (7.6× faster than B, 39.9 s faster than F) — doubling G, E & S2R (33.3%, 0/5 Rule C). 144 local repairs (1.30% steps).",
+        "desc_zh": "零 LLM 调用达 66.7%（10/15，规则 A/B/C 为 5/2/3，对 π0.5 7–0, p=0.0156），均耗时 111.3 秒（快 7.6×）——零成本翻倍超越 G/E/S2R（33.3%，规则 C 全 0/5），触发 144 次本地改道（1.30% 步数）。",
+        "metrics": {
+          "sr": "66.7% (10/15)",
+          "calls": "0.00 ($0)",
+          "time_s": "111.3 s (7.6×)",
+          "rules": "5 / 2 / 3"
         },
-        "video_src": null
+        "src": "./media/videos/real_r2_modeC.mp4",
+        "poster": "./media/posters/real_r2_modeC.jpg"
       }
     ],
     "sim_tasks": [
@@ -1789,24 +1857,31 @@
       "file": "./data/traces/sim_general_pickup_s4.json"
     },
     {
+      "id": "real_r1_modeC_L1",
+      "domain": "real",
+      "title_en": "Real R1 Mode C (0 LLM · L1) · 3× Local Rim & Nudge (68 s)",
+      "title_zh": "真机 R1 模式 C（0 LLM · L1）· 3 次本地抬升与推入 (68 s)",
+      "file": "./data/traces/real_r1_modeC_L1.json"
+    },
+    {
       "id": "real_r1_L3_nudge",
       "domain": "real",
-      "title_en": "Real R1 (L3) · Double Tier-2 Nudge Rescue",
-      "title_zh": "真机 R1 (L3) · 双次 Tier-2 推入救回",
+      "title_en": "Real R1 (L3 · Mode F) · Double Tier-2 Nudge Rescue",
+      "title_zh": "真机 R1 (L3 · 模式 F) · 双次 Tier-2 推入救回",
       "file": "./data/traces/real_r1_L3_nudge.json"
     },
     {
       "id": "real_r2_ruleC_reroute",
       "domain": "real",
-      "title_en": "Real R2 (Rule C) · 9× Semantic Reroute + Handoff",
-      "title_zh": "真机 R2 (规则 C) · 9 次语义改道 + 跨臂交接",
+      "title_en": "Real R2 (Rule C · Mode F) · 9× Semantic Reroute + Handoff",
+      "title_zh": "真机 R2 (规则 C · 模式 F) · 9 次语义改道 + 跨臂交接",
       "file": "./data/traces/real_r2_ruleC_reroute.json"
     },
     {
       "id": "real_r2_ruleB_reroute",
       "domain": "real",
-      "title_en": "Real R2 (Rule B) · 5× Local Semantic Reroute",
-      "title_zh": "真机 R2 (规则 B) · 5 次本地语义改道",
+      "title_en": "Real R2 (Rule B · Mode F) · 5× Local Semantic Reroute",
+      "title_zh": "真机 R2 (规则 B · 模式 F) · 5 次本地语义改道",
       "file": "./data/traces/real_r2_ruleB_reroute.json"
     },
     {

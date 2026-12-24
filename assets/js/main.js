@@ -7,6 +7,7 @@ import { initResultsSection } from "./charts.js";
 const state = {
   lang: localStorage.getItem("gc_lang") || "en",
   data: null,
+  activeRaceIdx: 0,
   activeQuadIdx: 0,
   simFilter: "all",
   controllers: [],
@@ -120,11 +121,33 @@ function renderRaceAndQuad() {
   const { videos } = state.data;
   const lang = state.lang;
 
+  const raceTabs = document.getElementById("race-tabs");
   const raceVid = document.getElementById("race-video");
-  if (raceVid && !raceVid.dataset.loaded) {
-    raceVid.src = videos.r1_race.src;
-    raceVid.poster = videos.r1_race.poster;
-    raceVid.dataset.loaded = "1";
+  const races = videos.r1_races || [videos.r1_race];
+  const rItem = races[state.activeRaceIdx] || races[0];
+
+  if (raceTabs && races.length > 1) {
+    raceTabs.innerHTML = races
+      .map(
+        (r, i) =>
+          `<button class="tab-btn ${i === state.activeRaceIdx ? "active" : ""}" data-raceidx="${i}">${lang === "zh" ? r.label_zh : r.label_en}</button>`
+      )
+      .join("");
+    raceTabs.querySelectorAll("[data-raceidx]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.activeRaceIdx = Number(btn.dataset.raceidx);
+        const next = races[state.activeRaceIdx];
+        raceVid.src = next.src;
+        raceVid.poster = next.poster;
+        raceVid.play().catch(() => {});
+        renderRaceAndQuad();
+      })
+    );
+  }
+
+  if (raceVid && raceVid.getAttribute("src") !== rItem.src) {
+    raceVid.src = rItem.src;
+    raceVid.poster = rItem.poster;
   }
 
   const quadTabs = document.getElementById("quad-tabs");
@@ -256,33 +279,29 @@ function renderRealRobot() {
     )
     .join("");
 
-  // Reserved Real-Robot Mode C (GuardCompile-Local, 0 LLM) Placeholder Slots
+  // Completed Real-Robot Mode C (GuardCompile-Local, 0 LLM) Showcase Cards
   const realCGrid = document.getElementById("real-c-grid");
-  if (realCGrid && videos.real_c_slots) {
-    realCGrid.innerHTML = videos.real_c_slots
-      .map((slot) => {
-        const kp = slot.metrics_placeholder;
+  if (realCGrid && videos.real_c_videos) {
+    realCGrid.innerHTML = videos.real_c_videos
+      .map((item) => {
+        const m = item.metrics;
         return `
-        <div class="slot-card">
-          <div class="slot-video-placeholder">
-            <span class="badge" style="background:rgba(14,165,233,0.18);color:#7dd3fc;border:1px solid rgba(125,211,252,0.4);">
-              ${lang === "zh" ? slot.status_zh : slot.status_en}
-            </span>
-            <div style="font-family:var(--font-mono);font-size:15px;font-weight:800;color:#f8fafc;">
-              ${lang === "zh" ? "真机模式 C 视频展示位（留空待填入）" : "Real-Robot Mode C Video Slot (Reserved)"}
-            </div>
-            <div style="font-size:12.5px;max-width:400px;color:#94a3b8;">
-              ${lang === "zh" ? "待完成硬件零 LLM 补测后，直接放入 MP4 并更新 data/site_data.json" : "Drop in recorded zero-LLM hardware rollout MP4 & update data/site_data.json"}
-            </div>
+        <div class="video-card mode-c-card">
+          <div class="video-media">
+            <video controls muted loop playsinline preload="metadata" data-auto src="${item.src}" poster="${item.poster}"></video>
           </div>
           <div class="video-body">
-            <h4 class="video-title">${lang === "zh" ? slot.task_zh : slot.task_en}</h4>
-            <p class="video-desc">${lang === "zh" ? slot.expected_zh : slot.expected_en}</p>
+            <div class="video-meta-row">
+              <span class="badge badge-teal">${lang === "zh" ? item.badge_zh : item.badge_en}</span>
+              <span class="badge badge-blue">GuardCompile-Local (C)</span>
+            </div>
+            <h4 class="video-title">${lang === "zh" ? item.task_zh : item.task_en}</h4>
+            <p class="video-desc">${lang === "zh" ? item.desc_zh : item.desc_en}</p>
             <div class="slot-kpi-row">
-              <div class="slot-kpi"><div class="slot-kpi-lbl">SR</div><div class="slot-kpi-val">${kp.sr}</div></div>
-              <div class="slot-kpi"><div class="slot-kpi-lbl">LLM Calls</div><div class="slot-kpi-val">${kp.calls}</div></div>
-              <div class="slot-kpi"><div class="slot-kpi-lbl">Time</div><div class="slot-kpi-val">${kp.time_s}</div></div>
-              <div class="slot-kpi"><div class="slot-kpi-lbl">${kp.rules ? "Rules" : "Skills"}</div><div class="slot-kpi-val">${kp.rules || kp.skills}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">SR</div><div class="slot-kpi-val" style="color:#0284c7;">${m.sr}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">LLM Calls</div><div class="slot-kpi-val" style="color:#16a34a;">${m.calls}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">Time</div><div class="slot-kpi-val">${m.time_s}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">${m.rules ? "Rules A/B/C" : "Local Fixes"}</div><div class="slot-kpi-val">${m.rules || m.skills}</div></div>
             </div>
           </div>
         </div>`;
@@ -363,11 +382,11 @@ function renderLimitationsAndBibtex() {
       desc_zh: "System 0 本地逻辑仅需 <2 ms，但升级云端 VLM 仍耗时 14–20 秒，因此当前主要面向准静态长视野操作。",
     },
     {
-      badge: "Hardware Mode C Pending",
-      title_en: "K=8 Heartbeat Retained on Hardware (Mode C Reserved)",
-      title_zh: "真机当前保留 K=8 心跳（模式 C 留空待补测）",
-      desc_en: "Physical trials kept K=8 active (98.4% routine checks; 0 edits on R1, 2 one-step edits on R2) and enforce workspace/rim bounds rather than full-link self-collision (Rule B: 3/5). Standalone Mode C slots are reserved above.",
-      desc_zh: "真机当前保留了 K=8 心跳护栏（98.4% 为例行确认，R1 零编辑、R2 仅两次单步编辑），且尚未集成全身防自碰（规则 B 3/5）。独立零 LLM 真机模式 C 槽位已预留。",
+      badge: "Hardware Safety Scope",
+      title_en: "Workspace Bounds vs. Full-Link Self-Collision",
+      title_zh: "工作空间与桶沿护栏 vs 全身防自碰",
+      desc_en: "Hardware guards enforce workspace and rim limits (with human G5 sign-off) without full-link self-collision checks (Rule B: 3/5 in F, 2/5 in C). API budgets limited Oracle B to n=24 (sim) / n=5–6 (real), and hardware used GPT-6.2.",
+      desc_zh: "真机当前实施工作空间与桶沿硬护栏（含人工 G5 签核）而非全身防自碰（规则 B：F 组 3/5、C 组 2/5）；API 预算将 Oracle B 限制在仿真 n=24 与真机 n=5–6，真机教师采用 GPT-6.2。",
     },
     {
       badge: "Model-Agnostic Scaling",

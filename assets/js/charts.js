@@ -104,58 +104,50 @@ function renderRealBarChart(real, lang) {
     const x1 = cx - barW - 1.5;
     const x2 = cx + 1.5;
     const isOurs = d1.ours;
-    const isPending = d1.pending;
+    const isModeC = d1.mode_c;
 
     if (isOurs) {
       bars += `<rect x="${cx - barW - 6}" y="${padT - 6}" width="${barW * 2 + 12}" height="${ch + 10}" rx="8" fill="#eef5fd" stroke="#93c5fd" stroke-width="1.2"/>`;
+    } else if (isModeC) {
+      bars += `<rect x="${cx - barW - 6}" y="${padT - 6}" width="${barW * 2 + 12}" height="${ch + 10}" rx="8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/>`;
     }
 
-    if (isPending) {
-      // Clean dashed reserved placeholder column for Real-Robot Mode C!
-      const tipC = lang === "zh"
-        ? "<strong>真机模式 C（预留待补测）</strong><br/>零 LLM 独立运行冻结库 L_r3 / L_c3（不开启 K=8 心跳）<br/>Calls: 0.00 · SR/耗时待补跑后填入"
-        : "<strong>Real Mode C · Reserved Slot (Pending)</strong><br/>Standalone 0-LLM execution of L_r3 / L_c3 without K=8 heartbeat<br/>Calls: 0.00 · SR & time pending hardware run";
-      bars += `<rect x="${cx - barW - 4}" y="${padT + 14}" width="${barW * 2 + 8}" height="${ch - 14}" rx="6" fill="#f1f5f9" stroke="#0ea5e9" stroke-width="1.6" stroke-dasharray="5 4" data-tip="${tipC.replace(/"/g, "&quot;")}"/>`;
-      bars += `<text x="${cx}" y="${padT + ch / 2 - 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0284c7" font-family="var(--font-mono)">TBD</text>`;
-      bars += `<text x="${cx}" y="${padT + ch / 2 + 12}" text-anchor="middle" font-size="9.5" fill="#64748b">${lang === "zh" ? "待补测" : "Pending"}</text>`;
-    } else {
-      const y1 = yOf(d1.sr);
-      const tip1 = `<strong>Task R1 · ${lang === "zh" ? d1.name_zh : d1.name_en}</strong><br/>SR: ${d1.sr.toFixed(1)}% (${d1.count})<br/>95% CI: [${d1.ci[0]}, ${d1.ci[1]}]<br/>Calls: ${d1.calls} · Time: ${d1.time_s}s`;
-      bars += `<rect x="${x1}" y="${y1}" width="${barW}" height="${yOf(0) - y1}" rx="4" fill="#245fa0" data-tip="${tip1.replace(/"/g, "&quot;")}"/>`;
-      bars += `<line x1="${x1 + barW / 2}" y1="${yOf(d1.ci[1])}" x2="${x1 + barW / 2}" y2="${yOf(d1.ci[0])}" stroke="#0f172a" stroke-width="1.3"/>`;
-      bars += `<text x="${x1 + barW / 2}" y="${y1 - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#245fa0">${Math.round(d1.sr)}%</text>`;
+    const y1 = yOf(d1.sr);
+    const tip1 = `<strong>Task R1 · ${lang === "zh" ? d1.name_zh : d1.name_en}</strong><br/>SR: ${d1.sr.toFixed(1)}% (${d1.count})<br/>95% CI: [${d1.ci[0]}, ${d1.ci[1]}]<br/>Calls: ${d1.calls} · Time: ${d1.time_s}s${d1.speedup_vs_b ? ` (${d1.speedup_vs_b}× vs B)` : ""}`;
+    bars += `<rect x="${x1}" y="${y1}" width="${barW}" height="${yOf(0) - y1}" rx="4" fill="${isModeC ? "#0284c7" : "#245fa0"}" data-tip="${tip1.replace(/"/g, "&quot;")}"/>`;
+    bars += `<line x1="${x1 + barW / 2}" y1="${yOf(d1.ci[1])}" x2="${x1 + barW / 2}" y2="${yOf(d1.ci[0])}" stroke="#0f172a" stroke-width="1.3"/>`;
+    bars += `<text x="${x1 + barW / 2}" y="${y1 - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${isModeC ? "#0284c7" : "#245fa0"}">${Math.round(d1.sr)}%</text>`;
 
-      const y2 = yOf(d2.sr);
-      const tip2 = `<strong>Task R2 · ${lang === "zh" ? d2.name_zh : d2.name_en}</strong><br/>SR: ${d2.sr.toFixed(1)}% (${d2.count}) · Rules A/B/C: ${d2.rules}<br/>95% CI: [${d2.ci[0]}, ${d2.ci[1]}]<br/>Calls: ${d2.calls} · Time: ${d2.time_s}s`;
-      bars += `<rect x="${x2}" y="${y2}" width="${barW}" height="${yOf(0) - y2}" rx="4" fill="#cc6618" data-tip="${tip2.replace(/"/g, "&quot;")}"/>`;
-      bars += `<line x1="${x2 + barW / 2}" y1="${yOf(d2.ci[1])}" x2="${x2 + barW / 2}" y2="${yOf(d2.ci[0])}" stroke="#0f172a" stroke-width="1.3"/>`;
-      bars += `<text x="${x2 + barW / 2}" y="${y2 - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#cc6618">${Math.round(d2.sr)}%</text>`;
-    }
+    const y2 = yOf(d2.sr);
+    const tip2 = `<strong>Task R2 · ${lang === "zh" ? d2.name_zh : d2.name_en}</strong><br/>SR: ${d2.sr.toFixed(1)}% (${d2.count}) · Rules A/B/C: ${d2.rules}<br/>95% CI: [${d2.ci[0]}, ${d2.ci[1]}]<br/>Calls: ${d2.calls} · Time: ${d2.time_s}s${d2.speedup_vs_b ? ` (${d2.speedup_vs_b}× vs B)` : ""}`;
+    bars += `<rect x="${x2}" y="${y2}" width="${barW}" height="${yOf(0) - y2}" rx="4" fill="${isModeC ? "#0d9488" : "#cc6618"}" data-tip="${tip2.replace(/"/g, "&quot;")}"/>`;
+    bars += `<line x1="${x2 + barW / 2}" y1="${yOf(d2.ci[1])}" x2="${x2 + barW / 2}" y2="${yOf(d2.ci[0])}" stroke="#0f172a" stroke-width="1.3"/>`;
+    bars += `<text x="${x2 + barW / 2}" y="${y2 - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${isModeC ? "#0d9488" : "#cc6618"}">${Math.round(d2.sr)}%</text>`;
 
-    bars += `<text x="${cx}" y="${H - 34}" text-anchor="middle" font-size="12" font-weight="${isOurs || isPending ? "800" : "700"}" fill="${isOurs ? "#245fa0" : isPending ? "#0284c7" : "#0f172a"}">${g}</text>`;
+    bars += `<text x="${cx}" y="${H - 34}" text-anchor="middle" font-size="12" font-weight="${isOurs || isModeC ? "800" : "700"}" fill="${isOurs ? "#245fa0" : isModeC ? "#0284c7" : "#0f172a"}">${g}</text>`;
     const shortLbl = { A: "π0.5", G: "LVM", E: "Per.", S2R: "S2R", C: "0-LLM", F: "Ours", B: "Oracle" }[g];
     bars += `<text x="${cx}" y="${H - 18}" text-anchor="middle" font-size="10" fill="#64748b">${shortLbl}</text>`;
   });
 
   return `
     <div class="chart-card">
-      <h4 class="chart-title">${lang === "zh" ? "真机双任务配对盲测（176 局 · 含真机 C 留空位）" : "Physical Dual-Arm Benchmark (176 Blind Trials · Mode C Reserved)"}</h4>
-      <p class="chart-sub">${lang === "zh" ? "合并 35 局严格配对零败场（p<0.001）；虚线框为待补测零 LLM 真机模式 C 预留位" : "Zero paired losses over 35 trials (p<0.001); dashed slot reserved for upcoming 0-LLM Mode C"}</p>
+      <h4 class="chart-title">${lang === "zh" ? "真机双任务配对盲测（211 局 · 含零 LLM 模式 C）" : "Physical Dual-Arm Benchmark (211 Blind Trials · 0-LLM Mode C & F)"}</h4>
+      <p class="chart-sub">${lang === "zh" ? "零 LLM 模式 C 达 90%/67%（7.6–15.9× 提速）；三层 F 达 100%/80% 合并 35 局零败场（p<0.001）" : "0-LLM Mode C reaches 90%/67% (7.6–15.9× faster, doubles G/E/S2R on R2); 3-Tier F hits 100%/80% with 0 paired losses"}</p>
       <div style="display:flex;gap:14px;font-size:12px;margin-bottom:8px;flex-wrap:wrap;">
-        <span><i style="color:#245fa0;">■</i> Task R1 (Bin-Drop)</span>
-        <span><i style="color:#cc6618;">■</i> Task R2 (3-Rule Sort)</span>
-        <span><i style="color:#0ea5e9;">▢</i> ${lang === "zh" ? "Mode C（留空待测）" : "Mode C (Reserved)"}</span>
+        <span><i style="color:#245fa0;">■</i> Task R1 (Bin-Drop, n=115)</span>
+        <span><i style="color:#cc6618;">■</i> Task R2 (3-Rule Sort, n=96)</span>
+        <span><i style="color:#0284c7;">■</i> ${lang === "zh" ? "Mode C 0-LLM（R1 90% / R2 67%）" : "Mode C 0-LLM (R1 90% / R2 67%)"}</span>
       </div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${grid}${bars}</svg>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-        ${real.pooled_mcnemar.map((m) => `<span class="badge badge-green">F vs ${m.vs}: ${m.record} (p=${m.p})</span>`).join("")}
+        ${real.pooled_mcnemar.map((m) => `<span class="badge ${m.mode_c ? "badge-blue" : "badge-green"}">${m.mode_c ? "" : "F vs "}${m.vs}: ${m.record} (p=${m.p})</span>`).join("")}
       </div>
     </div>
   `;
 }
 
 function renderAlignedAblationsChart(sim, lang) {
-  const W = 540, H = 290, padL = 166, padR = 112, padT = 22, padB = 34;
+  const W = 540, H = 310, padL = 172, padR = 112, padT = 20, padB = 32;
   const cw = W - padL - padR, ch = H - padT - padB;
   const rowH = ch / sim.ablations.length;
   const xZero = padL + cw;
@@ -169,20 +161,20 @@ function renderAlignedAblationsChart(sim, lang) {
   }
 
   sim.ablations.forEach((ab, i) => {
-    const y = padT + i * rowH + 6;
-    const bh = rowH - 12;
+    const y = padT + i * rowH + 5;
+    const bh = rowH - 10;
     const wSr = Math.abs(ab.delta_sr) * scale;
-    const col = ab.delta_sr <= -19 ? "#bc3434" : ab.delta_sr <= -14 ? "#cc6618" : "#167c8a";
+    const col = ab.delta_sr <= -19 ? "#bc3434" : ab.delta_sr <= -14 ? "#cc6618" : ab.delta_sr <= -13 ? "#b45309" : "#167c8a";
     const tip = `<strong>${lang === "zh" ? ab.label_zh : ab.label_en}</strong><br/>SR: ${ab.sr}% (Δ${ab.delta_sr} pp) · ΔScore: ${ab.delta_score}<br/>Calls: ${ab.calls} · Wait: ${ab.wait_s}s · Cost: $${ab.cost.toFixed(3)}<br/>Paired vs F: ${ab.wl_p}`;
-    rows += `<text x="${padL - 10}" y="${y + bh / 2 + 4}" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f172a">${lang === "zh" ? ab.label_zh : ab.label_en}</text>`;
+    rows += `<text x="${padL - 10}" y="${y + bh / 2 + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">${lang === "zh" ? ab.label_zh : ab.label_en}</text>`;
     rows += `<rect x="${xZero - wSr}" y="${y}" width="${wSr}" height="${bh}" rx="4" fill="${col}" data-tip="${tip.replace(/"/g, "&quot;")}"/>`;
     rows += `<text x="${xZero + 7}" y="${y + bh / 2 + 4}" font-size="11" font-weight="800" fill="${col}">${ab.delta_sr.toFixed(1)} pp</text>`;
   });
 
   return `
     <div class="chart-card">
-      <h4 class="chart-title">${lang === "zh" ? "四任务对齐核心组件消融（n=60/变体 · 共 360 局 GPT-6.3）" : "Aligned Four-Task Component Ablations (n=60/variant · 360 Episodes)"}</h4>
-      <p class="chart-sub">${lang === "zh" ? "移除 Tier-2 技能暴跌 −20.0 pp (p=0.0018) 且等待 +32%，力证增益来自编译技能而非心跳" : "Removing Tier-2 skills causes the largest drop: −20.0 pp (p=0.0018) & +32% wait — proving compiled skills drive the gain"}</p>
+      <h4 class="chart-title">${lang === "zh" ? "四任务对齐 7 变体组件消融（n=60/变体 · 共 420 局 GPT-6.3）" : "Aligned Four-Task 7-Variant Component Ablations (n=60/var · 420 Episodes)"}</h4>
+      <p class="chart-sub">${lang === "zh" ? "移除 Tier-2 技能暴跌 −20.0 pp (p=0.0018)；跳过五门写回 (U5) 跌 −13.3 pp 且等待 +82.7%" : "Removing Tier-2 skills drops −20.0 pp (p=0.0018); skipping 5-Gate (U5) drops −13.3 pp with +82.7% wait"}</p>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${rows}</svg>
     </div>
   `;
@@ -254,7 +246,7 @@ export function initResultsSection(root, data, getLang, openLightbox) {
     const lang = getLang();
     const tabs = [
       { id: "charts", label: lang === "zh" ? "交互式图表" : "Interactive Charts" },
-      { id: "tables", label: lang === "zh" ? "出版级完整数据表（含真机 C 留空）" : "Publication Tables (w/ Real Mode C Slot)" },
+      { id: "tables", label: lang === "zh" ? "出版级完整数据表（表 I–III）" : "Publication Tables (Tables I–III)" },
       { id: "figs", label: lang === "zh" ? "论文高清原图（图 1–5）" : "Paper Figures (Fig. 1–5)" },
     ];
 
@@ -382,10 +374,10 @@ export function initResultsSection(root, data, getLang, openLightbox) {
             </div>
           </div>
 
-          <!-- Table III: Real Robot WITH RESERVED MODE C ROW -->
+          <!-- Table III: Real Robot (211 Paired Blind Trials incl. 0-LLM Mode C) -->
           <div>
             <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;">
-              ${lang === "zh" ? "表 III · 双臂 AgileX PiPER X 真机配对盲测（176 局，0 人工介入；C 行为待补测预留位）" : "Table III · Physical Dual-Arm AgileX PiPER X Results (176 Paired Blind Trials; Row C Reserved)"}
+              ${lang === "zh" ? "表 III · 双臂 AgileX PiPER X 真机配对盲测（211 局，0 人工介入；含 0-LLM 模式 C）" : "Table III · Physical Dual-Arm AgileX PiPER X Results (211 Paired Blind Trials; incl. 0-LLM Mode C)"}
             </h3>
             <div class="table-wrap">
               <table class="pub-table">
@@ -408,26 +400,11 @@ export function initResultsSection(root, data, getLang, openLightbox) {
                   ${data.real_robot.r1
                     .map((r1, i) => {
                       const r2 = data.real_robot.r2[i];
-                      if (r1.pending) {
-                        return `
-                        <tr class="row-pending">
-                          <td style="font-family:var(--font-mono);font-weight:800;color:#0284c7;">C</td>
-                          <td><strong>${lang === "zh" ? r1.name_zh : r1.name_en}</strong></td>
-                          <td class="num">— (TBD/20)</td>
-                          <td class="num">0.00</td>
-                          <td class="num">—</td>
-                          <td class="num">—</td>
-                          <td class="num">— (TBD/15)</td>
-                          <td class="num">— / — / —</td>
-                          <td class="num">0.00</td>
-                          <td class="num">—</td>
-                          <td class="num">—</td>
-                        </tr>`;
-                      }
+                      const rowCls = r1.ours ? "row-ours" : r1.mode_c ? "row-mode-c" : "";
                       return `
-                      <tr class="${r1.ours ? "row-ours" : ""}">
-                        <td style="font-family:var(--font-mono);font-weight:800;">${r1.grp}</td>
-                        <td>${lang === "zh" ? r1.name_zh : r1.name_en}</td>
+                      <tr class="${rowCls}">
+                        <td style="font-family:var(--font-mono);font-weight:800;${r1.mode_c ? "color:#0284c7;" : ""}">${r1.grp}</td>
+                        <td>${r1.mode_c ? `<strong>${lang === "zh" ? r1.name_zh : r1.name_en}</strong>` : (lang === "zh" ? r1.name_zh : r1.name_en)}</td>
                         <td class="num">${r1.sr.toFixed(1)} (${r1.count})</td>
                         <td class="num">${r1.calls.toFixed(2)}</td>
                         <td class="num">${r1.time_s.toFixed(1)}</td>

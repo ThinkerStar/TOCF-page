@@ -1013,3 +1013,18 @@ table.pub-table th.num {
   font-size: 13.5px;
   color: var(--ink-muted);
 }
+
+/* Completed Zero-LLM Mode C Highlights */
+.pub-table tbody tr.row-mode-c {
+  background: #f0f9ff;
+}
+
+.pub-table tbody tr.row-mode-c td {
+  border-top: 1px solid #bae6fd;
+  border-bottom: 1px solid #bae6fd;
+}
+
+.mode-c-card {
+  border-color: #7dd3fc;
+  background: linear-gradient(180deg, #f8fdff 0%, #ffffff 100%);
+}

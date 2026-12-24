@@ -310,7 +310,19 @@ def main() -> None:
             "highlight_zh": "4 次本地 Tier-2 桶沿抬升（+2.5 cm）保持 100%（15/15）成功率且零过度微操。",
         },
     )
-    # Real-Robot Traces
+    # Real-Robot Traces (incl. Zero-LLM Mode C)
+    build_real_trace(
+        "real_r1_modeC_L1",
+        "real_bottles_into_bin_review_then_execute_20261224_100541",
+        {
+            "task_en": "Real Task R1 · Zero-LLM Mode C (Layout L1 · L_r3 · 0 Calls)",
+            "task_zh": "真机任务 R1 · 零 LLM 模式 C（布局 L1 · L_r3 · 0 调用）",
+            "instruction_en": "Place both bottles cleanly into the 16 cm-rim bin with zero LLM calls (standalone compiled L_r3).",
+            "instruction_zh": "零 LLM 调用独立运行编译库 L_r3，双臂将两个瓶子稳妥投入 16 cm 高筒垃圾桶。",
+            "highlight_en": "Strict 0 LLM calls across all 27 segments (68.2 s, 0.57 ms logic): 1× sk_nudge_into_bin + 2× sk_rim_clearance_lift_v2 resolve both bottles cleanly.",
+            "highlight_zh": "全程 27 段严格 0 次 LLM 调用（68.2 秒，0.57 ms 逻辑耗时）：本地触发 1 次居中推入 + 2 次桶沿抬升完美收官。",
+        },
+    )
     build_real_trace(
         "real_r1_L3_nudge",
         "real_bottles_into_bin_review_then_execute_20261213_173534",

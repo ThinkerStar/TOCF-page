@@ -285,7 +285,7 @@ def render_single_spotlight(spec: dict[str, Any]) -> tuple[str, float]:
     draw = ImageDraw.Draw(end_canvas)
     draw_pill(draw, 24, 20, badge_text, font_size=18, dot_color=badge_color, border_color=badge_color)
     draw_pill(draw, W - 24, 20, f"REAL {format_mmss(t_end - t_start)} · LLM: {llm_total}", font_style="mono", font_size=16, align_right=True)
-    draw_stamp(end_canvas, W // 2 - 210, H // 2 - 30, outcome_text, success=outcome_ok, font_size=22)
+    draw_stamp(end_canvas, W // 2, H // 2 - 30, outcome_text, success=outcome_ok, font_size=22, center=True, max_width=W - 100)
     if subtitles:
         draw_subtitle_block(end_canvas, subtitles[-1]["title"], subtitles[-1].get("desc", ""), progress=1.0, accent=badge_color)
     end_rgb = np.asarray(end_canvas.convert("RGB"))
@@ -685,22 +685,22 @@ def render_hero_teaser() -> tuple[str, float]:
         kicker="IEEE RA-L 2026  ·  GUARDCOMPILE (SYSTEM 2 · 1 · 0)",
         title="Teach Once, Compile Forever",
         subtitle="Compiling LLM Supervision of Frozen VLA Policies into Executable Guards & Bounded Skills",
-        pills=[("58.3% Sim (n=60)", "blue"), ("100% / 80% Real", "green"), ("-85.5% to -96.3% LLM", "amber")],
+        pills=[("58.3% Sim (n=60)", "blue"), ("Real F 100/80% · C 90/67%", "green"), ("5.6x-15.9x Faster", "amber")],
         accent_name="blue",
     )
     segments.append([c1] * int(2.2 * FPS))
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_race_F_vs_B.mp4", 2.0, 4.0, speed=1.35))
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_spotlight_F.mp4", 4.5, 3.6, speed=1.15))
-    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleB.mp4", 3.5, 3.6, speed=1.15))
-    segments.append(stream_clip_frames(OUT_VID / "sim_cover_blocks.mp4", 2.0, 3.4, speed=1.25))
-    segments.append(stream_clip_frames(OUT_VID / "sim_general_pickup.mp4", 1.5, 3.2, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_race_C_vs_B.mp4", 1.8, 3.8, speed=1.35))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_spotlight_F.mp4", 4.5, 3.2, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "real_r2_modeC.mp4", 3.0, 3.4, speed=1.15))
+    segments.append(stream_clip_frames(OUT_VID / "sim_cover_blocks.mp4", 2.0, 3.2, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "sim_general_pickup.mp4", 1.5, 3.0, speed=1.15))
 
     c_end = make_title_card(
         W, H,
-        kicker="ZERO SIM MANUAL EDITS  ·  ZERO PAIRED PHYSICAL LOSSES",
-        title="System 0 Guards (1.36 ms)  ->  Local Repair",
-        subtitle="4 Rigid-Body Sim Tasks (n=60, 14.9x Less Wait)  ·  176 PiPER X Blind Trials (2-3 Ep Break-Even)",
-        pills=[("+23.3 pp vs pi0.5", "blue"), ("19-0 Real vs pi0.5", "green"), ("OOD Pack Box +77% Sc", "teal")],
+        kicker="211 BLIND PHYSICAL TRIALS  ·  ZERO SIM MANUAL EDITS",
+        title="System 0 Guards (< 1.4 ms)  ->  Local Repair",
+        subtitle="4 Rigid-Body Sim Tasks (n=60, 14.9x Less Wait)  ·  0-LLM C: 90%/67% (15.9x/7.6x)  ·  F: 100%/80%",
+        pills=[("+23.3 pp vs pi0.5", "blue"), ("0-LLM C: 28/35 (80%)", "teal"), ("F: 19-0 Real vs pi0.5", "green")],
         accent_name="emerald",
     )
     segments.append([c_end] * int(2.2 * FPS))
@@ -724,7 +724,7 @@ def render_overview_full() -> tuple[str, float]:
         "IEEE ROBOTICS AND AUTOMATION LETTERS (RA-L)",
         "Teach Once, Compile Forever",
         "Decoupled System 2 / 1 / 0 Coordination: Compiling LLM Supervision\ninto Executable Python Guards and Bounded Correction Skills",
-        [("4 Sim Tasks (n=60)", "blue"), ("176 Real Trials", "emerald"), ("5-Gate L0->L4", "violet")],
+        [("4 Sim Tasks (n=60)", "blue"), ("211 Real Trials", "emerald"), ("5-Gate L0->L5", "violet")],
         "blue", 3.2,
     )
 
@@ -764,35 +764,35 @@ def render_overview_full() -> tuple[str, float]:
     segments.append(stream_clip_frames(OUT_VID / "sim_general_pickup.mp4", 0.0, 8.5, speed=1.15))
     segments.append(stream_clip_frames(OUT_VID / "sim_ood_pack_box.mp4", 0.0, 9.0, speed=1.25))
 
-    # Ch 4: Real Robot R1
+    # Ch 4: Real Robot R1 (F + 0-LLM Mode C)
     card(
         "04  ·  PHYSICAL AGILEX PIPER X — TASK R1 (BIN-DROP)",
-        "100.0% Unattended Success (20 / 20) · 2-Ep Break-Even",
-        "0.29 mm Calibration · 0.59 ms Guard Logic · 18/18 Anomalies Resolved Locally (0.4% Steps)",
-        [("vs 50% Pure pi0.5", "slate"), ("vs 75% Periodic", "amber"), ("10.9x Faster vs B", "green")],
+        "F: 100% (20/20)  ·  Zero-LLM Mode C: 90% (18/20)",
+        "0.29 mm Calib. · 0.57-0.59 ms Guard Logic · C Runs 15.9x Faster at $0 (28 Local Repairs, 0.84% Steps)",
+        [("0-LLM C: 90% (15.9x)", "teal"), ("3-Tier F: 100% (10.9x)", "green"), ("vs 50% Pure pi0.5", "slate")],
         "green", 2.8,
     )
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_spotlight_F.mp4", 0.0, 11.5, speed=1.25))
-    segments.append(stream_clip_frames(OUT_VID / "real_r1_quad_L3.mp4", 0.0, 10.5, speed=1.2))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_modeC.mp4", 0.0, 9.5, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "real_r1_quad_L3.mp4", 0.0, 9.5, speed=1.25))
 
-    # Ch 5: Real Robot R2 & Zero-Shot S2R
+    # Ch 5: Real Robot R2 (F + 0-LLM Mode C) & Zero-Shot S2R
     card(
         "05  ·  PHYSICAL AGILEX PIPER X — TASK R2 (3-RULE SORT)",
-        "Closing the Semantic Blind Spot (80.0% vs 33.3%)",
-        "VLA-Corrector fires on only 2/661 smooth habit slips (0.3%).\nGuardCompile resolves 130/132 (98.5%) locally & amortizes exploration in 3 episodes.",
-        [("Rule A: 5/5", "green"), ("Rule B: 3/5", "blue"), ("Rule C: 4/5 (vs 0/5 all)", "amber")],
+        "Closing the Semantic Blind Spot: C 66.7% · F 80.0%",
+        "Zero-LLM C (Rules 5/2/3, 7.6x faster) Doubles G/E/S2R (33.3%, 0/5 Rule C) at $0.\n3-Tier F Reaches 80.0% (Rules 5/3/4, 98.5% Local) & Amortizes Exploration in 3 Episodes.",
+        [("0-LLM C: 66.7% (7.6x)", "teal"), ("3-Tier F: 80.0% (5.6x)", "amber"), ("vs 33.3% G/E/S2R", "slate")],
         "amber", 3.2,
     )
-    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleB.mp4", 0.0, 10.0, speed=1.3))
-    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleC.mp4", 0.0, 10.0, speed=1.3))
-    segments.append(stream_clip_frames(OUT_VID / "real_s2r_L0.mp4", 0.0, 6.5, speed=1.35))
+    segments.append(stream_clip_frames(OUT_VID / "real_r2_modeC.mp4", 0.0, 9.5, speed=1.25))
+    segments.append(stream_clip_frames(OUT_VID / "real_r2_ruleB.mp4", 0.0, 9.0, speed=1.3))
+    segments.append(stream_clip_frames(OUT_VID / "real_s2r_L0.mp4", 0.0, 6.0, speed=1.35))
 
     # Closing card
     card(
         "GUARDCOMPILE  ·  TEACH ONCE, COMPILE FOREVER",
         "Fast, Auditable, Decoupled System 2 / 1 / 0 Control",
-        "58.3% Sim (n=60, -85.5% calls, 14.9x less wait) · 100% R1 / 80% R2 (0 paired losses)\nFull Compiled Libraries, Traces & Audit Logs on Project Companion Page",
-        [("L4: 11 pkgs / 3,829 LOC", "violet"), ("0 Sim Manual Edits", "blue"), ("2-3 Ep Real Break-Even", "emerald")],
+        "58.3% Sim (n=60, 14.9x less wait) · 211 Real Trials: 0-LLM C 90%/67% (15.9x/7.6x) & F 100%/80%\nFull Compiled Libraries, Multi-View Traces & Audit Logs on Project Companion Page",
+        [("L4: 11 pkgs / 3,829 LOC", "violet"), ("0-LLM C: 80% Pooled", "teal"), ("2-3 Ep Real Break-Even", "emerald")],
         "emerald", 3.5,
     )
 
@@ -834,6 +834,98 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "center_badge": "10.1× REAL-TIME SPEEDUP (SAME L0)",
             "target_s": 16.5,
             "color_grade": True,
+        }),
+
+        # 1b. Zero-LLM Mode C 12.6x L0 (15.9x Mean) Speed Race vs Oracle B (Exact Same L0!)
+        ("race", {
+            "id": "real_r1_race_C_vs_B",
+            "left": {
+                "source": str(EXT_CAM / "video13/task2_c/T2/L0.mp4"),
+                "label": "GuardCompile-Local C (0 LLM · L_r3)",
+                "short": "Mode C 0-LLM (1:04)",
+                "real_dur": 64.3,
+                "llm_calls": 0,
+                "success": True,
+                "done_text": "DONE IN 1:04 · 0 LLM CALLS ($0)",
+            },
+            "right": {
+                "source": str(EXT_CAM / "video9/L0/B.mp4"),
+                "label": "Always-Teacher (Oracle B · 52 Calls)",
+                "short": "Always-Teacher (13:29)",
+                "real_dur": 809.3,
+                "llm_calls": 52,
+                "success": True,
+                "done_text": "DONE IN 13:29 · 52 LLM CALLS",
+                "waiting_text": "STILL WAITING ON PER-CHUNK VLM REVIEWS...",
+            },
+            "center_badge": "12.6× ON L0 · 15.9× MEAN (0 LLM)",
+            "target_s": 16.0,
+            "color_grade": True,
+        }),
+
+        # 2a. Zero-LLM Real-Robot Mode C — Task R1 (T2/L1: 68.0 s, 0 LLM, 3 local skills!)
+        ("single", {
+            "id": "real_r1_modeC",
+            "source": str(EXT_CAM / "video13/task2_c/T2/L1.mp4"),
+            "trim_start": 0.8,
+            "speed": 5.5,
+            "badge_text": "GuardCompile-Local C (Real R1 · 0 LLM · L_r3)",
+            "badge_color": "teal",
+            "guard_ms": "0.57 ms",
+            "llm_calls": 0,
+            "outcome_ok": True,
+            "outcome_text": "0-LLM MODE C: 90.0% (18/20) · 15.9× FASTER",
+            "poster_on_freeze": True,
+            "freeze": {
+                "at_frac": 0.72,
+                "dur_s": 1.2,
+                "box_norm": [0.38, 0.30, 0.56, 0.65],
+                "label": "0.57 ms GUARD -> sk_rim_clearance_lift_v2 (0 LLM · $0)",
+                "color": "teal",
+            },
+            "pip": {
+                "window_frac": [0.22, 0.90],
+                "left": str(GZH_ROOT / "piper/logs/pipeline/real_bottles_into_bin_review_then_execute_20261224_100541/evidence/permit-abb37eadeb/before/cam_left_wrist.jpg"),
+                "right": str(GZH_ROOT / "piper/logs/pipeline/real_bottles_into_bin_review_then_execute_20261224_100541/evidence/permit-2cd83b70c8/before/cam_right_wrist.jpg"),
+            },
+            "subtitles": [
+                {"frac": [0.0, 0.38], "title": "Zero-LLM Standalone Execution of Compiled L_r3", "desc": "K=8 heartbeat disabled · Pure pi0.5 + 0.57 ms System 0 guards (0 API calls, $0.00)"},
+                {"frac": [0.38, 0.74], "title": "3 Local Skills Fire Automatically (1 Nudge + 2 Rim Lifts)", "desc": "Coffee bottle nudged into bin; white bottle lifted cleanly over 16 cm rim"},
+                {"frac": [0.74, 1.0], "title": "90.0% (18/20) Unattended SR in 78.8 s Mean (15.9x Faster)", "desc": "Beats Pure pi0.5 9-1 (p=0.0215) · 28 local repairs editing only 0.84% of steps"},
+            ],
+        }),
+
+        # 2b. Zero-LLM Real-Robot Mode C — Task R2 Rule C (ruleC/L1: 90.4 s, 0 LLM, 7× local reroute!)
+        ("single", {
+            "id": "real_r2_modeC",
+            "source": str(EXT_CAM / "video13/task1_c/ruleC/L1.mp4"),
+            "trim_start": 0.8,
+            "speed": 6.8,
+            "badge_text": "GuardCompile-Local C (Real R2 · Rule C · 0 LLM)",
+            "badge_color": "teal",
+            "rule_strip": "RULE C (0 LLM): Carton->Blue  |  Bottle->Yellow  |  Block->Red",
+            "guard_ms": "0.92 ms",
+            "llm_calls": 0,
+            "outcome_ok": True,
+            "outcome_text": "0-LLM MODE C: 66.7% (2× G/E/S2R) · 7.6× FASTER",
+            "poster_on_freeze": True,
+            "freeze": {
+                "at_frac": 0.88,
+                "dur_s": 1.25,
+                "box_norm": [0.34, 0.42, 0.50, 0.72],
+                "label": "0.92 ms SEMANTIC GUARD -> 7x Local Reroute (0 LLM · $0)",
+                "color": "emerald",
+            },
+            "pip": {
+                "window_frac": [0.32, 0.92],
+                "left": str(GZH_ROOT / "piper/logs/pipeline/real_classify_objects_review_then_execute_20261223_235844/evidence/permit-d79ed1bada/before/cam_right_wrist.jpg"),
+                "right": str(GZH_ROOT / "piper/logs/pipeline/real_classify_objects_review_then_execute_20261223_235844/evidence/permit-4cb11f0577/before/cam_right_wrist.jpg"),
+            },
+            "subtitles": [
+                {"frac": [0.0, 0.36], "title": "Zero-LLM Mode C on Hardest Permuted Rule C (0/5 All Baselines)", "desc": "Compiled L_c3 runs with 0 API calls at 0.92 ms guard logic latency"},
+                {"frac": [0.36, 0.74], "title": "7x sk_r2_reroute_to_target_basket_v2 Override Rule-A Habit", "desc": "Red Block rerouted into Middle Red bin; Yakult Bottle rerouted into Left Yellow bin"},
+                {"frac": [0.74, 1.0], "title": "66.7% Overall (Rules 5/2/3) · 7.6x Faster Than Oracle B", "desc": "Doubles G, E & S2R (33.3%) at $0 · 144 local repairs editing just 1.30% of steps"},
+            ],
         }),
 
         # 2. Task R1 Spotlight (L3 with double sk_nudge_into_bin + wrist PiP + freeze callout)
