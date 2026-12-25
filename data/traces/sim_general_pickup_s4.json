@@ -2,12 +2,12 @@
   "id": "sim_general_pickup_s4",
   "domain": "sim",
   "meta": {
-    "task_en": "RoboDojo Sim · General Pickup Open-Vocab (seed 4 · L4 Listing 1)",
-    "task_zh": "RoboDojo 仿真 · 开放词表目标抓取（seed 4 · L4 Listing 1）",
-    "instruction_en": "Ground the open-vocabulary target phrase, steer into the pre-grasp basin, and lift cleanly by 10 cm.",
-    "instruction_zh": "解析开放词表目标短语，引导夹爪进入预抓取盆地并垂直抬升 10 cm。",
-    "highlight_en": "10× local pre-grasp & vertical-lift skills from Listing 1 resolve open-vocab grounding with just 1 LLM call (53.3% vs. 20.0% Pure π0.5).",
-    "highlight_zh": "论文 Listing 1 编译包触发 10 次本地预抓取与垂直抬升，仅 1 次 LLM 调用即成功（53.3% vs 纯 π0.5 20.0%）。"
+    "task_en": "RoboDojo Sim · General Pickup (seed 4 · Listing 1)",
+    "task_zh": "RoboDojo 仿真 · 开放词表抓取（seed 4 · Listing 1）",
+    "instruction_en": "Locate the requested object, guide the gripper into the pre-grasp spot, and lift it 10 cm.",
+    "instruction_zh": "找到指令指定的物体，引导夹爪对准预抓取点并抬起 10 厘米。",
+    "highlight_en": "10 local pre-grasp and lift fixes from Listing 1 solve the episode with just 1 VLM call.",
+    "highlight_zh": "论文 Listing 1 的代码在本地修了 10 次，整局只叫了 1 次大模型就顺利完成。"
   },
   "total_segments": 16,
   "success": true,

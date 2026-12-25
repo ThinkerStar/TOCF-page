@@ -2,12 +2,12 @@
   "id": "sim_bottles_s2",
   "domain": "sim",
   "meta": {
-    "task_en": "RoboDojo Sim · Put Bottles into Dustbin (seed 2 · 100% Task SR)",
-    "task_zh": "RoboDojo 仿真 · 高筒投瓶（seed 2 · 任务 100% 成功）",
-    "instruction_en": "Pick up both bottles and drop them cleanly into the blue dustbin.",
-    "instruction_zh": "双臂抓取两个瓶子并稳妥投入蓝色垃圾桶。",
-    "highlight_en": "4× local Tier-2 rim-clearance lifts (+2.5 cm) preserve 100% (15/15) task success with zero over-supervision.",
-    "highlight_zh": "4 次本地 Tier-2 桶沿抬升（+2.5 cm）保持 100%（15/15）成功率且零过度微操。"
+    "task_en": "RoboDojo Sim · Put Bottles into Dustbin (seed 2)",
+    "task_zh": "RoboDojo 仿真 · 投瓶入桶（seed 2）",
+    "instruction_en": "Pick up both bottles and drop them into the blue dustbin.",
+    "instruction_zh": "双臂抓起两个瓶子，投进蓝色垃圾桶。",
+    "highlight_en": "4 local rim lifts (+2.5 cm) keep π0.5's 15/15 success record without getting in the way.",
+    "highlight_zh": "4 次本地桶沿抬升（+2.5 厘米）顺手帮瓶子过沿，保住 15/15 且不添乱。"
   },
   "total_segments": 34,
   "success": true,

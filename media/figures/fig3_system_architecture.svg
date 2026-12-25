@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 412" width="1480" height="412">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 486" width="1320" height="486">
   <defs>
   <marker id="arr-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
   <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1E293B"/></marker>
@@ -12,127 +12,126 @@
   <marker id="arr-purple" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6F4EB5"/></marker>
   <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748B"/></marker>
   <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/></filter>
-  <clipPath id="hdrclip_1"><rect x="24.0" y="60.0" width="342.0" height="260.0" rx="6.0" ry="6.0"/></clipPath>
-  <clipPath id="hdrclip_2"><rect x="392.0" y="60.0" width="488.0" height="260.0" rx="6.0" ry="6.0"/></clipPath>
-  <clipPath id="hdrclip_3"><rect x="906.0" y="60.0" width="550.0" height="260.0" rx="6.0" ry="6.0"/></clipPath>
+  <clipPath id="hdrclip_1"><rect x="18.0" y="62.0" width="308.0" height="326.0" rx="6.0" ry="6.0"/></clipPath>
+  <clipPath id="hdrclip_2"><rect x="348.0" y="62.0" width="434.0" height="326.0" rx="6.0" ry="6.0"/></clipPath>
+  <clipPath id="hdrclip_3"><rect x="804.0" y="62.0" width="498.0" height="326.0" rx="6.0" ry="6.0"/></clipPath>
   </defs>
-  <rect x="0" y="0" width="1480" height="412" fill="#FFFFFF"/>
-  <rect x="10.0" y="8.0" width="1460.0" height="396.0" fill="#FAF5FF" stroke="#C4B5FD" stroke-width="1.4" rx="12.0" ry="12.0"/>
-  <rect x="24.0" y="19.0" width="840.0" height="30.0" fill="#6D28D9" stroke="none" stroke-width="0" rx="6.0" ry="6.0"/>
-  <text x="444.0" y="38.9" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:bold;">Offline Compilation &amp; Five-Gate Write-Back  ·  Train / Val Only (Eval Strictly Isolated)</text>
-  <rect x="1062.0" y="19.0" width="394.0" height="30.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.0" rx="6.0" ry="6.0"/>
-  <text x="1259.0" y="38.4" text-anchor="middle" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.6px;font-weight:bold;">Offline Only  ·  0 Edits to Synthesized Code (Sim)</text>
-  <rect x="24.0" y="60.0" width="342.0" height="260.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1" rx="6.0" ry="6.0" filter="url(#soft-shadow)"/>
-  <rect x="24.0" y="60.0" width="342.0" height="36.0" fill="#7C3AED" clip-path="url(#hdrclip_1)"/>
-  <text x="34.0" y="84.1" text-anchor="start" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.0px;font-weight:bold;">1. Decision Records (R)</text>
-  <text x="356.0" y="84.1" text-anchor="end" fill="#E2E8F0" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.0px;font-weight:normal;">Auto-Logged</text>
-  <rect x="34.0" y="107.0" width="322.0" height="34.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.0" rx="5.0" ry="5.0"/>
-  <text x="42.0" y="129.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:bold;">OBS &amp; FK</text>
-  <text x="132.0" y="129.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.4px;font-weight:normal;">3× RGB + DINO 3D + FK</text>
-  <rect x="34.0" y="149.0" width="322.0" height="34.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.0" rx="5.0" ry="5.0"/>
-  <text x="42.0" y="171.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:bold;">GUARD</text>
-  <text x="132.0" y="171.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.4px;font-weight:normal;">Tier 1 verdicts &amp; cues</text>
-  <rect x="34.0" y="191.0" width="322.0" height="34.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.0" rx="5.0" ry="5.0"/>
-  <text x="42.0" y="213.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:bold;">TEACHER</text>
-  <text x="132.0" y="213.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.4px;font-weight:normal;">(exec, intent) + edit/eef</text>
-  <rect x="34.0" y="233.0" width="322.0" height="34.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.0" rx="5.0" ry="5.0"/>
-  <text x="42.0" y="255.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:bold;">BACKFILL</text>
-  <text x="132.0" y="255.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.4px;font-weight:normal;">Post-ep native SR &amp; score</text>
-  <rect x="34.0" y="280.0" width="322.0" height="28.0" fill="#F3E8FF" stroke="#DDD6FE" stroke-width="1.0" rx="4.0" ry="4.0"/>
-  <text x="195.0" y="298.0" text-anchor="middle" fill="#5B21B6" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.5px;font-weight:bold;">Shared primitives once (868 sim / 286 real LOC)</text>
-  <path d="M 368 188 L 390 188" fill="none" stroke="#6F4EB5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-  <rect x="392.0" y="60.0" width="488.0" height="260.0" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.1" rx="6.0" ry="6.0" filter="url(#soft-shadow)"/>
-  <rect x="392.0" y="60.0" width="488.0" height="36.0" fill="#5B21B6" clip-path="url(#hdrclip_2)"/>
-  <text x="402.0" y="84.1" text-anchor="start" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.8px;font-weight:bold;">2. Sandboxed Compiler (Codex CLI)</text>
-  <g transform="translate(847.54,67.55) scale(0.8712)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#FFFFFF"/></g>
-  <rect x="403.0" y="107.0" width="226.0" height="81.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" rx="6.0" ry="6.0"/>
-  <text x="413.0" y="130.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.2px;font-weight:bold;">A. Failure Clustering</text>
-  <text x="413.0" y="152.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:normal;">Task, status &amp; cue</text>
-  <text x="413.0" y="173.0" text-anchor="start" fill="#1D4ED8" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">Support m_min ≥ 3</text>
-  <rect x="643.0" y="107.0" width="226.0" height="81.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" rx="6.0" ry="6.0"/>
-  <text x="653.0" y="130.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.2px;font-weight:bold;">B. Guard Induction</text>
-  <text x="653.0" y="152.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:normal;">Fail vs. normal records</text>
-  <text x="653.0" y="173.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">Blind spots → uncertain</text>
-  <rect x="403.0" y="198.0" width="226.0" height="81.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1" rx="6.0" ry="6.0"/>
-  <text x="413.0" y="221.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.2px;font-weight:bold;">C. Skill Synthesis</text>
-  <text x="413.0" y="243.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:normal;">Verified teacher edits</text>
-  <text x="413.0" y="264.0" text-anchor="start" fill="#1D4ED8" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">1–5 steps · ≤5 cm · 0.35 rad</text>
-  <rect x="643.0" y="198.0" width="226.0" height="81.0" fill="#FAF5FF" stroke="#A78BFA" stroke-width="1.1" rx="6.0" ry="6.0" stroke-dasharray="4,3"/>
-  <text x="653.0" y="221.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.2px;font-weight:bold;">D. Branch Isolation</text>
-  <text x="653.0" y="243.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:normal;">candidates/ &amp; tests/ only</text>
-  <text x="653.0" y="264.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">Whitelist · 0 eval touch</text>
-  <text x="636.0" y="152.0" text-anchor="middle" fill="#7C3AED" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.0px;font-weight:bold;">→</text>
-  <text x="636.0" y="243.0" text-anchor="middle" fill="#7C3AED" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.0px;font-weight:bold;">→</text>
-  <rect x="403.0" y="280.0" width="466.0" height="28.0" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.0" rx="4.0" ry="4.0"/>
-  <text x="636.0" y="298.0" text-anchor="middle" fill="#1E40AF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:bold;">L4: 11 active pkgs · 3,829 LOC (~348 LOC, ~14.3 min/pkg)</text>
-  <path d="M 882 188 L 904 188" fill="none" stroke="#6F4EB5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-  <rect x="906.0" y="60.0" width="550.0" height="260.0" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.1" rx="6.0" ry="6.0" filter="url(#soft-shadow)"/>
-  <rect x="906.0" y="60.0" width="550.0" height="36.0" fill="#B45309" clip-path="url(#hdrclip_3)"/>
-  <text x="916.0" y="84.1" text-anchor="start" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.8px;font-weight:bold;">3. Five-Gate Filter (D_val) &amp; Scope Audit</text>
-  <g transform="translate(1434.0,78.0)"><path d="M 0 -11.0 L 9.3 -6.8 L 9.3 1.1 C 9.3 6.8 4.0 10.1 0 11.9 C -4.0 10.1 -9.3 6.8 -9.3 1.1 L -9.3 -6.8 Z" fill="#FDE68A"/><path d="M -4.0 0.4 L -0.9 3.5 L 4.6 -3.1" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <rect x="917.0" y="107.0" width="99.2" height="160.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.0" rx="6.0" ry="6.0"/>
-  <rect x="944.6" y="116.0" width="44.0" height="22.0" fill="#B45309" stroke="none" stroke-width="0" rx="4.0" ry="4.0"/>
-  <text x="966.6" y="131.2" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:bold;">G1</text>
-  <text x="966.6" y="157.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.6px;font-weight:bold;">Provenance</text>
-  <text x="966.6" y="178.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">Verified</text>
-  <text x="966.6" y="195.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">recovery</text>
-  <line x1="924.0" y1="209" x2="1009.2" y2="209" stroke="#F59E0B" stroke-width="0.9" opacity="0.55"/>
-  <text x="966.6" y="231.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">Demotes</text>
-  <text x="966.6" y="249.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:normal;">unverified</text>
-  <text x="1020.2" y="185.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.0px;font-weight:bold;">→</text>
-  <rect x="1024.2" y="107.0" width="99.2" height="160.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.0" rx="6.0" ry="6.0"/>
-  <rect x="1051.8" y="116.0" width="44.0" height="22.0" fill="#B45309" stroke="none" stroke-width="0" rx="4.0" ry="4.0"/>
-  <text x="1073.8" y="131.2" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:bold;">G2</text>
-  <text x="1073.8" y="157.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.6px;font-weight:bold;">Unit Tests</text>
-  <text x="1073.8" y="178.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">pytest</text>
-  <text x="1073.8" y="195.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">100% pass</text>
-  <line x1="1031.2" y1="209" x2="1116.4" y2="209" stroke="#F59E0B" stroke-width="0.9" opacity="0.55"/>
-  <text x="1073.8" y="231.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">Blocks bad</text>
-  <text x="1073.8" y="249.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:normal;">syntheses</text>
-  <text x="1127.4" y="185.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.0px;font-weight:bold;">→</text>
-  <rect x="1131.4" y="107.0" width="99.2" height="160.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" rx="6.0" ry="6.0"/>
-  <rect x="1159.0" y="116.0" width="44.0" height="22.0" fill="#1D4ED8" stroke="none" stroke-width="0" rx="4.0" ry="4.0"/>
-  <text x="1181.0" y="131.2" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:bold;">G3</text>
-  <text x="1181.0" y="157.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.6px;font-weight:bold;">Replay</text>
-  <text x="1181.0" y="178.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">ΔFAR≤+2.5pp</text>
-  <text x="1181.0" y="195.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">Scope check</text>
-  <line x1="1138.4" y1="209" x2="1223.6" y2="209" stroke="#2563EB" stroke-width="0.9" opacity="0.55"/>
-  <text x="1181.0" y="231.0" text-anchor="middle" fill="#1D4ED8" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">0 cross-task</text>
-  <text x="1181.0" y="249.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:normal;">regressions</text>
-  <text x="1234.6" y="185.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.0px;font-weight:bold;">→</text>
-  <rect x="1238.6" y="107.0" width="99.2" height="160.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.0" rx="6.0" ry="6.0"/>
-  <rect x="1266.2" y="116.0" width="44.0" height="22.0" fill="#B45309" stroke="none" stroke-width="0" rx="4.0" ry="4.0"/>
-  <text x="1288.2" y="131.2" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:bold;">G4</text>
-  <text x="1288.2" y="157.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.6px;font-weight:bold;">Full-Val</text>
-  <text x="1288.2" y="178.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">All 4 tasks</text>
-  <text x="1288.2" y="195.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">D_val check</text>
-  <line x1="1245.6" y1="209" x2="1330.8" y2="209" stroke="#F59E0B" stroke-width="0.9" opacity="0.55"/>
-  <text x="1288.2" y="231.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">62.5% SR</text>
-  <text x="1288.2" y="249.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:normal;">(15/24 F)</text>
-  <text x="1341.8" y="185.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.0px;font-weight:bold;">→</text>
-  <rect x="1345.8" y="107.0" width="99.2" height="160.0" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" rx="6.0" ry="6.0"/>
-  <rect x="1373.4" y="116.0" width="44.0" height="22.0" fill="#047857" stroke="none" stroke-width="0" rx="4.0" ry="4.0"/>
-  <text x="1395.4" y="131.2" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.0px;font-weight:bold;">G5</text>
-  <text x="1395.4" y="157.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.6px;font-weight:bold;">Diff Audit</text>
-  <text x="1395.4" y="178.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">Sensor-only</text>
-  <text x="1395.4" y="195.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.2px;font-weight:normal;">&amp; bounds</text>
-  <line x1="1352.8" y1="209" x2="1438.0" y2="209" stroke="#059669" stroke-width="0.9" opacity="0.55"/>
-  <text x="1395.4" y="231.0" text-anchor="middle" fill="#047857" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">Auto (sim)</text>
-  <text x="1395.4" y="249.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:normal;">Sign (real)</text>
-  <rect x="917.0" y="276.0" width="528.0" height="32.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.0" rx="5.0" ry="5.0"/>
-  <text x="1181.0" y="297.0" text-anchor="middle" fill="#B91C1C" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.6px;font-weight:bold;">Skipping 5 Gates → −13.3 pp SR, +25% calls &amp; +83% LLM wait (Fig. 4, n=60)</text>
-  <rect x="24.0" y="334.0" width="1432.0" height="54.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="8.0" ry="8.0"/>
-  <rect x="36.0" y="346.0" width="166.0" height="30.0" fill="#0F172A" stroke="none" stroke-width="0" rx="5.0" ry="5.0"/>
-  <text x="119.0" y="365.5" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.8px;font-weight:bold;">Compilation Loop</text>
-  <rect x="218.0" y="340.0" width="368.0" height="42.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2" rx="5.0" ry="5.0"/>
-  <text x="402.0" y="356.0" text-anchor="middle" fill="#DC2626" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.2px;font-weight:bold;">Stage 1 · Sparse Supervision</text>
-  <text x="402.0" y="374.0" text-anchor="middle" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:normal;">3-Tier F logs novel faults to R</text>
-  <text x="600.0" y="367.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:16.0px;font-weight:bold;">→</text>
-  <rect x="614.0" y="340.0" width="376.0" height="42.0" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.2" rx="5.0" ry="5.0"/>
-  <text x="802.0" y="356.0" text-anchor="middle" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.2px;font-weight:bold;">Stage 2 · Gated Write-Back</text>
-  <text x="802.0" y="374.0" text-anchor="middle" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:normal;">Promote L0→L4 (sim) / r3, c3 (real)</text>
-  <text x="1004.0" y="367.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:16.0px;font-weight:bold;">→</text>
-  <rect x="1018.0" y="340.0" width="408.0" height="42.0" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" rx="5.0" ry="5.0"/>
-  <text x="1222.0" y="356.0" text-anchor="middle" fill="#059669" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:12.2px;font-weight:bold;">Stage 3 · Amortized 3-Tier F</text>
-  <text x="1222.0" y="374.0" text-anchor="middle" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.4px;font-weight:normal;">Local Tier 1+2 + selective Tier 3 (C: 0-LLM)</text>
+  <rect x="0" y="0" width="1320" height="486" fill="#FFFFFF"/>
+  <rect x="6.0" y="6.0" width="1308.0" height="474.0" fill="#FAF5FF" stroke="#C4B5FD" stroke-width="1.5" rx="12.0" ry="12.0"/>
+  <rect x="18.0" y="15.0" width="766.0" height="36.0" fill="#6D28D9" stroke="none" stroke-width="0" rx="6.0" ry="6.0"/>
+  <text x="401.0" y="39.4" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:18.4px;font-weight:bold;">Offline Compilation &amp; Five-Gate Write-Back (Train / Val Only)</text>
+  <rect x="796.0" y="15.0" width="506.0" height="36.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.0" rx="6.0" ry="6.0"/>
+  <text x="1049.0" y="39.0" text-anchor="middle" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:17.0px;font-weight:bold;">Offline Only · 0 Manual Edits (Sim)</text>
+  <rect x="18.0" y="62.0" width="308.0" height="326.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1" rx="6.0" ry="6.0" filter="url(#soft-shadow)"/>
+  <rect x="18.0" y="62.0" width="308.0" height="42.0" fill="#7C3AED" clip-path="url(#hdrclip_1)"/>
+  <text x="28.0" y="90.1" text-anchor="start" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:18.2px;font-weight:bold;">1. Decision Records (R)</text>
+  <rect x="26.0" y="114.0" width="292.0" height="46.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.1" rx="6.0" ry="6.0"/>
+  <text x="33.0" y="143.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:bold;">OBS/FK</text>
+  <text x="108.0" y="143.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:normal;">3× RGB + DINO + FK</text>
+  <rect x="26.0" y="170.0" width="292.0" height="46.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.1" rx="6.0" ry="6.0"/>
+  <text x="33.0" y="199.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:bold;">GUARD</text>
+  <text x="108.0" y="199.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:normal;">Tier 1 verdicts &amp; cues</text>
+  <rect x="26.0" y="226.0" width="292.0" height="46.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.1" rx="6.0" ry="6.0"/>
+  <text x="33.0" y="255.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:bold;">TEACH</text>
+  <text x="108.0" y="255.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:normal;">Labels + edit / eef</text>
+  <rect x="26.0" y="282.0" width="292.0" height="46.0" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.1" rx="6.0" ry="6.0"/>
+  <text x="33.0" y="311.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:bold;">OUTC.</text>
+  <text x="108.0" y="311.0" text-anchor="start" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:normal;">Post-ep SR &amp; score</text>
+  <rect x="26.0" y="343.0" width="292.0" height="36.0" fill="#F3E8FF" stroke="#DDD6FE" stroke-width="1.0" rx="5.0" ry="5.0"/>
+  <text x="172.0" y="366.0" text-anchor="middle" fill="#5B21B6" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.4px;font-weight:bold;">Primitives: 868 sim / 286 real LOC</text>
+  <path d="M 328 224 L 346 224" fill="none" stroke="#6F4EB5" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="348.0" y="62.0" width="434.0" height="326.0" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.1" rx="6.0" ry="6.0" filter="url(#soft-shadow)"/>
+  <rect x="348.0" y="62.0" width="434.0" height="42.0" fill="#5B21B6" clip-path="url(#hdrclip_2)"/>
+  <text x="358.0" y="90.1" text-anchor="start" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:18.2px;font-weight:bold;">2. Sandboxed Compiler (Codex)</text>
+  <g transform="translate(747.21,71.21) scale(0.9823)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#FFFFFF"/></g>
+  <rect x="357.0" y="114.0" width="202.0" height="104.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" rx="6.0" ry="6.0"/>
+  <text x="367.0" y="144.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:17.0px;font-weight:bold;">A. Clustering</text>
+  <text x="367.0" y="174.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.2px;font-weight:normal;">Task, status &amp; cue</text>
+  <text x="367.0" y="202.0" text-anchor="start" fill="#1D4ED8" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.0px;font-weight:bold;">Support m ≥ 3</text>
+  <rect x="571.0" y="114.0" width="202.0" height="104.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" rx="6.0" ry="6.0"/>
+  <text x="581.0" y="144.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:17.0px;font-weight:bold;">B. Guard Gen</text>
+  <text x="581.0" y="174.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.2px;font-weight:normal;">Fail vs. normal</text>
+  <text x="581.0" y="202.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.0px;font-weight:bold;">Blind → uncertain</text>
+  <rect x="357.0" y="230.0" width="202.0" height="104.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" rx="6.0" ry="6.0"/>
+  <text x="367.0" y="260.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:17.0px;font-weight:bold;">C. Skill Synth</text>
+  <text x="367.0" y="290.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.2px;font-weight:normal;">Verified edits</text>
+  <text x="367.0" y="318.0" text-anchor="start" fill="#1D4ED8" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.0px;font-weight:bold;">≤5 cm · ≤0.35 rad</text>
+  <rect x="571.0" y="230.0" width="202.0" height="104.0" fill="#FAF5FF" stroke="#A78BFA" stroke-width="1.2" rx="6.0" ry="6.0" stroke-dasharray="4,3"/>
+  <text x="581.0" y="260.0" text-anchor="start" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:17.0px;font-weight:bold;">D. Isolation</text>
+  <text x="581.0" y="290.0" text-anchor="start" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.2px;font-weight:normal;">candidates/ only</text>
+  <text x="581.0" y="318.0" text-anchor="start" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.0px;font-weight:bold;">0 test-set access</text>
+  <text x="565.0" y="170.0" text-anchor="middle" fill="#7C3AED" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.5px;font-weight:bold;">→</text>
+  <text x="565.0" y="286.0" text-anchor="middle" fill="#7C3AED" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.5px;font-weight:bold;">→</text>
+  <rect x="357.0" y="343.0" width="416.0" height="36.0" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.0" rx="5.0" ry="5.0"/>
+  <text x="565.0" y="366.1" text-anchor="middle" fill="#1E40AF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:bold;">L4: 11 pkgs · 3,829 LOC (~14.3 min/pkg)</text>
+  <path d="M 784 224 L 802 224" fill="none" stroke="#6F4EB5" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="804.0" y="62.0" width="498.0" height="326.0" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.1" rx="6.0" ry="6.0" filter="url(#soft-shadow)"/>
+  <rect x="804.0" y="62.0" width="498.0" height="42.0" fill="#B45309" clip-path="url(#hdrclip_3)"/>
+  <text x="814.0" y="90.1" text-anchor="start" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:18.2px;font-weight:bold;">3. Five-Gate Filter (D_val)</text>
+  <g transform="translate(1279.0,83.0)"><path d="M 0 -12.0 L 10.2 -7.4 L 10.2 1.2 C 10.2 7.4 4.3 11.0 0 13.0 C -4.3 11.0 -10.2 7.4 -10.2 1.2 L -10.2 -7.4 Z" fill="#FDE68A"/><path d="M -4.3 0.5 L -1.0 3.8 L 5.0 -3.4" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <rect x="813.0" y="114.0" width="90.4" height="218.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1" rx="6.0" ry="6.0"/>
+  <rect x="830.2" y="124.0" width="56.0" height="28.0" fill="#B45309" stroke="none" stroke-width="0" rx="5.0" ry="5.0"/>
+  <text x="858.2" y="143.4" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:bold;">G1</text>
+  <text x="858.2" y="176.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.6px;font-weight:bold;">Prov.</text>
+  <text x="858.2" y="206.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">Verified</text>
+  <text x="858.2" y="228.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">recovery</text>
+  <line x1="819.0" y1="246" x2="897.4" y2="246" stroke="#F59E0B" stroke-width="1.0" opacity="0.6"/>
+  <text x="858.2" y="276.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.2px;font-weight:bold;">Demotes</text>
+  <text x="858.2" y="300.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.8px;font-weight:normal;">unverified</text>
+  <text x="906.9" y="224.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:bold;">→</text>
+  <rect x="910.4" y="114.0" width="90.4" height="218.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1" rx="6.0" ry="6.0"/>
+  <rect x="927.6" y="124.0" width="56.0" height="28.0" fill="#B45309" stroke="none" stroke-width="0" rx="5.0" ry="5.0"/>
+  <text x="955.6" y="143.4" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:bold;">G2</text>
+  <text x="955.6" y="176.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.6px;font-weight:bold;">Tests</text>
+  <text x="955.6" y="206.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">pytest</text>
+  <text x="955.6" y="228.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">100% pass</text>
+  <line x1="916.4" y1="246" x2="994.8" y2="246" stroke="#F59E0B" stroke-width="1.0" opacity="0.6"/>
+  <text x="955.6" y="276.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.2px;font-weight:bold;">Blocks bad</text>
+  <text x="955.6" y="300.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.8px;font-weight:normal;">patches</text>
+  <text x="1004.3" y="224.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:bold;">→</text>
+  <rect x="1007.8" y="114.0" width="90.4" height="218.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="6.0" ry="6.0"/>
+  <rect x="1025.0" y="124.0" width="56.0" height="28.0" fill="#1D4ED8" stroke="none" stroke-width="0" rx="5.0" ry="5.0"/>
+  <text x="1053.0" y="143.4" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:bold;">G3</text>
+  <text x="1053.0" y="176.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.6px;font-weight:bold;">Replay</text>
+  <text x="1053.0" y="206.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.4px;font-weight:normal;">ΔFAR≤2.5pp</text>
+  <text x="1053.0" y="228.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">Scope chk</text>
+  <line x1="1013.8" y1="246" x2="1092.2" y2="246" stroke="#2563EB" stroke-width="1.0" opacity="0.6"/>
+  <text x="1053.0" y="276.0" text-anchor="middle" fill="#1D4ED8" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.2px;font-weight:bold;">0 cross-</text>
+  <text x="1053.0" y="300.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.8px;font-weight:normal;">task leak</text>
+  <text x="1101.7" y="224.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:bold;">→</text>
+  <rect x="1105.2" y="114.0" width="90.4" height="218.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.1" rx="6.0" ry="6.0"/>
+  <rect x="1122.4" y="124.0" width="56.0" height="28.0" fill="#B45309" stroke="none" stroke-width="0" rx="5.0" ry="5.0"/>
+  <text x="1150.4" y="143.4" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:bold;">G4</text>
+  <text x="1150.4" y="176.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.6px;font-weight:bold;">Full-Val</text>
+  <text x="1150.4" y="206.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.4px;font-weight:normal;">All 4 tasks</text>
+  <text x="1150.4" y="228.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">D_val</text>
+  <line x1="1111.2" y1="246" x2="1189.6" y2="246" stroke="#F59E0B" stroke-width="1.0" opacity="0.6"/>
+  <text x="1150.4" y="276.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.2px;font-weight:bold;">62.5% SR</text>
+  <text x="1150.4" y="300.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.8px;font-weight:normal;">(15/24 F)</text>
+  <text x="1199.1" y="224.0" text-anchor="middle" fill="#B45309" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:11.0px;font-weight:bold;">→</text>
+  <rect x="1202.6" y="114.0" width="90.4" height="218.0" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" rx="6.0" ry="6.0"/>
+  <rect x="1219.8" y="124.0" width="56.0" height="28.0" fill="#047857" stroke="none" stroke-width="0" rx="5.0" ry="5.0"/>
+  <text x="1247.8" y="143.4" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.4px;font-weight:bold;">G5</text>
+  <text x="1247.8" y="176.0" text-anchor="middle" fill="#0F172A" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:15.6px;font-weight:bold;">Audit</text>
+  <text x="1247.8" y="206.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">Sensor &amp;</text>
+  <text x="1247.8" y="228.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.0px;font-weight:normal;">bounds</text>
+  <line x1="1208.6" y1="246" x2="1287.0" y2="246" stroke="#059669" stroke-width="1.0" opacity="0.6"/>
+  <text x="1247.8" y="276.0" text-anchor="middle" fill="#047857" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.2px;font-weight:bold;">Auto (sim)</text>
+  <text x="1247.8" y="300.0" text-anchor="middle" fill="#334155" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:13.8px;font-weight:normal;">Sign (real)</text>
+  <rect x="813.0" y="343.0" width="480.0" height="36.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.1" rx="5.0" ry="5.0"/>
+  <text x="1053.0" y="367.0" text-anchor="middle" fill="#B91C1C" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.4px;font-weight:bold;">No 5 Gates → −13.3 pp SR, +25% calls, +83% wait (Fig. 4)</text>
+  <rect x="18.0" y="398.0" width="1284.0" height="72.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" rx="8.0" ry="8.0"/>
+  <rect x="28.0" y="413.0" width="166.0" height="42.0" fill="#0F172A" stroke="none" stroke-width="0" rx="6.0" ry="6.0"/>
+  <text x="111.0" y="439.9" text-anchor="middle" fill="#FFFFFF" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:16.8px;font-weight:bold;">Compile Loop</text>
+  <rect x="208.0" y="405.0" width="326.0" height="58.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3" rx="6.0" ry="6.0"/>
+  <text x="371.0" y="427.0" text-anchor="middle" fill="#DC2626" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:16.0px;font-weight:bold;">1. Sparse Supervision</text>
+  <text x="371.0" y="451.0" text-anchor="middle" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:normal;">3-Tier F logs faults to R</text>
+  <text x="547.0" y="440.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:19.0px;font-weight:bold;">→</text>
+  <rect x="560.0" y="405.0" width="352.0" height="58.0" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.3" rx="6.0" ry="6.0"/>
+  <text x="736.0" y="427.0" text-anchor="middle" fill="#6D28D9" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:16.0px;font-weight:bold;">2. Gated Write-Back</text>
+  <text x="736.0" y="451.0" text-anchor="middle" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:normal;">L0→L4 (sim) · Lr3, Lc3 (real)</text>
+  <text x="925.0" y="440.0" text-anchor="middle" fill="#475569" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:19.0px;font-weight:bold;">→</text>
+  <rect x="938.0" y="405.0" width="360.0" height="58.0" fill="#ECFDF5" stroke="#059669" stroke-width="1.3" rx="6.0" ry="6.0"/>
+  <text x="1118.0" y="427.0" text-anchor="middle" fill="#059669" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:16.0px;font-weight:bold;">3. Amortized Runtime</text>
+  <text x="1118.0" y="451.0" text-anchor="middle" fill="#1E293B" style="font-family:'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;font-size:14.6px;font-weight:normal;">Local Tier 1+2 + sparse Tier 3</text>
 </svg>

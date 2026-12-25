@@ -753,9 +753,9 @@ def render_overview_full() -> tuple[str, float]:
 
     # Ch 3: 4-Task RoboDojo & Zero-Shot OOD
     card(
-        "03  ·  FOUR-TASK ROBODOJO BENCHMARK (n = 60 / METHOD)",
-        "58.3% Success · +13.3 to +23.3 pp Over All Baselines",
-        "14.9x Less Wait & -85.5% Calls vs. Oracle B · Removing Tier-2 Skills Drops -20.0 pp (p=0.0018)",
+        "03  ·  FOUR-TASK ROBODOJO BENCHMARK (60 RUNS / METHOD)",
+        "58.3% Success · Well Above All Active Baselines",
+        "14.9x Less Wait & 85.5% Fewer Calls vs. Teacher B · Dropping Tier-2 Skills Cuts 20.0 pp",
         [("Bottles 100%", "green"), ("Cover 53% (vs 0% D)", "violet"), ("Pickup 53% (Listing 1)", "amber")],
         "blue", 3.2,
     )
@@ -823,8 +823,8 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             },
             "right": {
                 "source": str(EXT_CAM / "video9/L0/B.mp4"),
-                "label": "Always-Teacher (Per-Chunk Oracle B)",
-                "short": "Always-Teacher (13:29)",
+                "label": "Always-On Teacher B (52 Calls)",
+                "short": "Teacher B (13:29)",
                 "real_dur": 809.3,
                 "llm_calls": 52,
                 "success": True,
@@ -850,8 +850,8 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             },
             "right": {
                 "source": str(EXT_CAM / "video9/L0/B.mp4"),
-                "label": "Always-Teacher (Oracle B · 52 Calls)",
-                "short": "Always-Teacher (13:29)",
+                "label": "Always-On Teacher B (52 Calls)",
+                "short": "Teacher B (13:29)",
                 "real_dur": 809.3,
                 "llm_calls": 52,
                 "success": True,
@@ -924,7 +924,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "subtitles": [
                 {"frac": [0.0, 0.36], "title": "Zero-LLM Mode C on Hardest Permuted Rule C (0/5 All Baselines)", "desc": "Compiled L_c3 runs with 0 API calls at 0.92 ms guard logic latency"},
                 {"frac": [0.36, 0.74], "title": "7x sk_r2_reroute_to_target_basket_v2 Override Rule-A Habit", "desc": "Red Block rerouted into Middle Red bin; Yakult Bottle rerouted into Left Yellow bin"},
-                {"frac": [0.74, 1.0], "title": "66.7% Overall (Rules 5/2/3) · 7.6x Faster Than Oracle B", "desc": "Doubles G, E & S2R (33.3%) at $0 · 144 local repairs editing just 1.30% of steps"},
+                {"frac": [0.74, 1.0], "title": "66.7% Overall (Rules 5/2/3) · 7.6x Faster Than Teacher B", "desc": "Doubles G, E & S2R (33.3%) at $0 · 144 local fixes editing just 1.30% of steps"},
             ],
         }),
 
@@ -1019,7 +1019,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             },
             "subtitles": [
                 {"frac": [0.0, 0.45], "title": "Rule A: Nominal Semantic Basket Verification", "desc": "0.94 ms guards confirm Carton->Blue & Bottle->Red corridors with 0 LLM wait"},
-                {"frac": [0.45, 1.0], "title": "All 3 Objects Sorted + Dual-Arm Return Home", "desc": "100% (5/5) on Rule A · 5.57x faster than Always-Teacher Oracle"},
+                {"frac": [0.45, 1.0], "title": "All 3 Objects Sorted + Dual-Arm Return Home", "desc": "100% (5/5) on Rule A · 5.6x faster than Always-On Teacher B"},
             ],
         }),
 
@@ -1083,7 +1083,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 "right": str(ENH_DIR / "wrist_r2_right.jpg"),
             },
             "subtitles": [
-                {"frac": [0.0, 0.42], "title": "Hardest Regime: Rule C (0/5 for A, G, E & S2R)", "desc": "All 4 non-oracle baselines score 0% on Rule C due to semantic habit bias"},
+                {"frac": [0.0, 0.42], "title": "Hardest Regime: Rule C (0/5 for A, G, E & S2R)", "desc": "All 4 active baselines score 0% on Rule C due to semantic habit bias"},
                 {"frac": [0.42, 0.78], "title": "Bounded High-Clearance Local Rerouting (z >= 155 mm)", "desc": "Compiled lib.c3 clears 11 cm basket dividers and routes each object accurately"},
                 {"frac": [0.78, 1.0], "title": "Rule C Complete: 80.0% Overall Task R2 Blind Eval", "desc": "Zero paired losses vs Pure pi0.5 (p=0.0039), G (p=0.0156), E (p=0.0156)"},
             ],

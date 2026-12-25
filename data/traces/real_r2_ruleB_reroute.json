@@ -2,12 +2,12 @@
   "id": "real_r2_ruleB_reroute",
   "domain": "real",
   "meta": {
-    "task_en": "Real Task R2 · 3-Rule Semantic Sort (Rule B, Layout L4 · L_c3)",
-    "task_zh": "真机任务 R2 · 三篮三规则语义分拣（规则 B，布局 L4 · L_c3）",
-    "instruction_en": "Rule B: Carton → Red, Bottle → Blue, Block → Yellow (swaps carton & bottle vs. Rule A).",
-    "instruction_zh": "规则 B：酸奶盒 → 红篮，益力多 → 蓝篮，木块 → 黄篮（互换盒与瓶的目标篮）。",
-    "highlight_en": "5× local semantic reroutes intercept smooth Rule-A habit slips invisible to latent visual monitors.",
-    "highlight_zh": "5 次本地语义改道精准拦截潜空间视觉监控无法察觉的规则 A 习惯错投。"
+    "task_en": "Real Task R2 · Three-Rule Sort (Rule B, Layout L4)",
+    "task_zh": "真机任务 R2 · 三规则分拣（规则 B，布局 L4）",
+    "instruction_en": "Rule B: Carton → Red, Bottle → Blue, Block → Yellow.",
+    "instruction_zh": "规则 B：酸奶盒进红篮，益力多进蓝篮，木块进黄篮。",
+    "highlight_en": "5 local reroutes catch smooth Rule-A habit slips that latent visual monitors miss.",
+    "highlight_zh": "5 次本地改道拦住了视觉监控看不出来的规则 A 习惯错投。"
   },
   "total_segments": 51,
   "success": true,

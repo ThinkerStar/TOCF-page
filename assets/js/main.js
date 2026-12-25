@@ -190,17 +190,17 @@ function renderRealRobot() {
       </div>
       <div class="video-body">
         <div class="video-meta-row">
-          <span class="badge badge-green">100.0% (20/20) · 0 Teacher Edits</span>
+          <span class="badge badge-green">100% (20/20) · 0 Teacher Edits</span>
           <span class="badge badge-amber">0.59 ms Logic · 0.4% Steps</span>
         </div>
-        <h4 class="video-title">${lang === "zh" ? "Task R1：高筒边缘悬停拦截 + 双腕 D405 画中画" : "Task R1: Near-Rim Hover Interception + Dual-Wrist D405 PiP"}</h4>
-        <p class="video-desc">${lang === "zh" ? "布局 L3 上 A/G/E 全部失败；GuardCompile 以 0.59 ms 本地触发两次有界居中推入实现 100% 救回，仅 2 局即回本。" : "On Layout L3, A/G/E all fail; GuardCompile fires bounded bin-centering nudges locally in 0.59 ms for 100% recovery (2-episode break-even)."}</p>
+        <h4 class="video-title">${lang === "zh" ? "任务 R1：瓶口卡边本地推入 + 双腕相机视角" : "Task R1: Local Bin-Nudge Fix + Dual-Wrist Views"}</h4>
+        <p class="video-desc">${lang === "zh" ? "在布局 L3 上，A、G、E 三个基线全失手了；GuardCompile 在 0.59 毫秒内认出瓶口悬在桶沿边上，本地轻推两下直接投进，探索期调用 2 局回本。" : "On Layout L3, baselines A, G, and E all fail. GuardCompile spots the near-rim hover in 0.59 ms and nudges the bottle in locally (2-episode payback)."}</p>
       </div>
     </div>
 
     <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
       <div>
-        <div class="badge badge-blue" style="margin-bottom:8px;">${lang === "zh" ? "双臂硬件工位与 ChArUco 标定" : "Calibrated Dual-Arm Workstation"}</div>
+        <div class="badge badge-blue" style="margin-bottom:8px;">${lang === "zh" ? "双臂硬件工位与相机标定" : "Calibrated Dual-Arm Bench"}</div>
         <h4 style="margin:0 0 8px;font-size:18px;font-weight:800;">AgileX PiPER X · 14-DoF Bimanual Stack</h4>
         <div class="grid-2" style="gap:10px;margin:12px 0;">
           <img src="./media/setup/r1_setup.webp" alt="R1 setup" style="border-radius:10px;border:1px solid var(--border-light);aspect-ratio:16/10;object-fit:cover;cursor:zoom-in;" data-zoom="./media/setup/r1_setup.webp" />
@@ -318,10 +318,10 @@ function renderSimulation() {
   const { videos } = state.data;
   const lang = state.lang;
   const filterTabs = [
-    { id: "all", en: "All 7 Clips", zh: "全部 7 条仿真演示" },
-    { id: "main4", en: "4 Rigid-Body Tasks (n=60)", zh: "四大刚体基准 (n=60)" },
-    { id: "ood", en: "Zero-Shot OOD Transfer ($0)", zh: "零样本 OOD 装箱 ($0)" },
-    { id: "compare", en: "Paired Comparisons (F vs D/A)", zh: "同种子配对对比 (F vs D/A)" },
+    { id: "all", en: "All 7 Clips", zh: "全部 7 段视频" },
+    { id: "main4", en: "4 Simulation Tasks (60 runs)", zh: "四个仿真任务（每组 60 局）" },
+    { id: "ood", en: "Unseen Box Packing ($0)", zh: "未见过的装箱任务 ($0)" },
+    { id: "compare", en: "Side-by-Side (F vs D / A)", zh: "同种子对比（F 对 D / A）" },
   ];
 
   const bar = document.getElementById("sim-filter-bar");
@@ -368,32 +368,32 @@ function renderLimitationsAndBibtex() {
   const lang = state.lang;
   const lims = [
     {
-      badge: "Base Perception & Ceiling",
-      title_en: "Inherits Base VLA, Teacher & DINO Limits",
-      title_zh: "受限于基座 VLA、教师与 DINO 检测上限",
-      desc_en: "Heavy occlusion (e.g., cluttered 4-item sim sorting: 27% vs. 67% Oracle B), deformable cloth, or tasks beyond both models (0% language-only probe) cannot be solved by compilation alone.",
-      desc_zh: "重度遮挡（如仿真四物体分拣 27% vs Oracle B 67%）、柔性衣物折叠或超出师生共同上限的任务无法单靠编译突破。",
+      badge: lang === "zh" ? "感知与基座上限" : "Visibility & Base Models",
+      title_en: "Bounded by What DINO-tiny & the Teacher Can See",
+      title_zh: "受限于检测器与大模型本身能看到的东西",
+      desc_en: "Compiled guards cannot fix mistakes that the teacher, DINO-tiny, or our shared sensor helpers cannot see or solve. Heavy clutter, deformable cloth, and tasks beyond both models stay out of reach, and a gap remains between sparse review (58.3%) and always-on review (83.3%), especially on cluttered sorting.",
+      desc_zh: "如果大模型、DINO-tiny 或底层感知接口本身看不见也解决不了，编译出来的守卫同样没辙。重度遮挡、柔性衣物以及超出师生能力的任务目前还做不到；稀疏审核（58.3%）和逐段审核（83.3%）之间也还有差距，尤其是杂乱分拣。",
     },
     {
-      badge: "Quasi-Static Regime",
-      title_en: "14–20 s Tier-3 Latency Targets Quasi-Static Tasks",
-      title_zh: "14–20 秒 Tier-3 延迟面向准静态操作",
-      desc_en: "System 0 runs in <2 ms locally, while escalated System 2 VLM reviews take 14–20 s, restricting current escalation to quasi-static manipulation.",
-      desc_zh: "System 0 本地逻辑仅需 <2 ms，但升级云端 VLM 仍耗时 14–20 秒，因此当前主要面向准静态长视野操作。",
+      badge: lang === "zh" ? "准静态任务" : "Quasi-Static Tasks",
+      title_en: "VLM Calls Fit Quasi-Static Manipulation",
+      title_zh: "大模型调用耗时更适合准静态操作",
+      desc_en: "Local Python checks finish in under 2 ms, but whenever Tier 3 calls the VLM teacher it still takes 14 to 20 seconds. That works well for quasi-static manipulation, not fast dynamic control.",
+      desc_zh: "本地 Python 守卫不到 2 毫秒就能跑完，但一旦升级叫大模型，单次接口还是要等 14 到 20 秒。因此这套机制更适合准静态桌面操作，不适合高速动态控制。",
     },
     {
-      badge: "Hardware Safety Scope",
-      title_en: "Workspace Bounds vs. Full-Link Self-Collision",
-      title_zh: "工作空间与桶沿护栏 vs 全身防自碰",
-      desc_en: "Hardware guards enforce workspace and rim limits (with human G5 sign-off) without full-link self-collision checks (Rule B: 3/5 in F, 2/5 in C). API budgets limited Oracle B to n=24 (sim) / n=5–6 (real), and hardware used GPT-6.2.",
-      desc_zh: "真机当前实施工作空间与桶沿硬护栏（含人工 G5 签核）而非全身防自碰（规则 B：F 组 3/5、C 组 2/5）；API 预算将 Oracle B 限制在仿真 n=24 与真机 n=5–6，真机教师采用 GPT-6.2。",
+      badge: lang === "zh" ? "真机安全边界" : "Hardware Safety Checks",
+      title_en: "Workspace & Rim Bounds, No Full-Link Collision",
+      title_zh: "卡住了空间与桶沿边界，暂未做全身防自碰",
+      desc_en: "On hardware, the safety checks keep both arms inside workspace and rim bounds under read-only human G5 sign-off (no code or parameter edits), but they do not yet include full-link self-collision checks.",
+      desc_zh: "真机上，G5 阶段会做人工只读安全复核（只查限幅、不改代码和参数），保证双臂不出工作空间、不撞桶沿，但目前还没有加入整条机械臂的全身自碰撞检查。",
     },
     {
-      badge: "Model-Agnostic Scaling",
-      title_en: "Decoupled System 2/1/0 Interface Ready for Future Models",
-      title_zh: "解耦 System 2/1/0 接口面向更强未来模型",
-      desc_en: "Because GuardCompile reads only observations, chunks, and FK rather than policy weights, stronger future VLAs and open-VLM teachers plug in directly; future work adds cross-VLA tests & weight distillation.",
-      desc_zh: "接口完全不依赖特定策略权重，仅读取观测、动作块与 FK，可直接无缝接入更强 VLA 与开源 VLM；后续将扩展跨 VLA 评测与权重蒸馏。",
+      badge: lang === "zh" ? "后续方向" : "Next Steps",
+      title_en: "Plugs Straight Into Newer VLAs & Open VLMs",
+      title_zh: "不改权重，换更新的 VLA 和大模型可直接接入",
+      desc_en: "Because System 0 only reads observations, action chunks, and robot FK rather than model weights, stronger VLAs and VLM teachers drop right in. Next, we plan to test other VLAs and open VLMs, distill compiled recoveries into policy weights, and add full-link collision guards.",
+      desc_zh: "因为 System 0 只读相机画面、动作块和正运动学，不碰策略权重，以后换更强的 VLA 或大模型可以直接接进来。接下来打算在更多 VLA 和开源 VLM 上测试，尝试把修复经验蒸馏回权重，并补上全身防碰撞。",
     },
   ];
 
