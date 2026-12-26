@@ -1,17 +1,17 @@
 {
   "meta": {
-    "dataset_version": "ral-final-4task-L4",
+    "dataset_version": "ral-final-4task-L4-g5",
     "anonymous_mode": true,
     "venue": {
-      "en": "GuardCompile · Project Page",
-      "zh": "GuardCompile · 项目主页"
+      "en": "TOCF · Project Page",
+      "zh": "TOCF · 项目主页"
     },
     "title": {
       "short": "Teach Once, Compile Forever",
       "main_en": "Teach Once, Compile Forever",
-      "sub_en": "Compiling LLM Supervision of VLA Policies into Executable Guards and Bounded Correction Skills",
+      "sub_en": "Compiling LLM Supervision of VLA Policies into Guards and Skills",
       "main_zh": "一次教导，永久编译",
-      "sub_zh": "把大模型对 VLA 策略的重复纠错编译成本地 Python 守卫与短步修复技能"
+      "sub_zh": "把大模型对 VLA 策略的重复纠错编译成本地守卫与技能"
     },
     "keywords": [
       "Dual Arm Manipulation",
@@ -20,7 +20,7 @@
       "Agentic Robotics",
       "Robot Use Agent"
     ],
-    "method_name": "GuardCompile",
+    "method_name": "TOCF",
     "authors": [
       {
         "name_en": "Authors (To Be Released)",
@@ -35,7 +35,7 @@
         "zh": "代码、编译库与真机视频随论文一并公开"
       }
     ],
-    "bibtex": "@article{guardcompile2026,\n  title   = {Teach Once, Compile Forever: Compiling LLM Supervision of VLA Policies\n             into Executable Guards and Bounded Correction Skills},\n  author  = {To Be Released},\n  journal = {IEEE Robotics and Automation Letters (RA-L)},\n  year    = {2026}\n}"
+    "bibtex": "@article{tocf2026,\n  title   = {Teach Once, Compile Forever: Compiling LLM Supervision of VLA Policies\n             into Guards and Skills},\n  author  = {To Be Released},\n  journal = {IEEE Robotics and Automation Letters (RA-L)},\n  year    = {2026}\n}"
   },
   "headline_stats": [
     {
@@ -182,8 +182,8 @@
       },
       {
         "grp": "C",
-        "name_en": "GuardCompile-Local (L_r3, 0 LLM)",
-        "name_zh": "GuardCompile-Local（L_r3，0 LLM 独立）",
+        "name_en": "TOCF-Local (L_r3, 0 LLM)",
+        "name_zh": "TOCF-Local（L_r3，0 LLM 独立）",
         "mode_c": true,
         "sr": 90.0,
         "ci": [
@@ -204,8 +204,8 @@
       },
       {
         "grp": "F",
-        "name_en": "GuardCompile 3-Tier (L_r3, Ours)",
-        "name_zh": "GuardCompile 三层 (L_r3，本文)",
+        "name_en": "TOCF 3-Tier (L_r3, Ours)",
+        "name_zh": "TOCF 三层 (L_r3，本文)",
         "sr": 100.0,
         "ci": [
           83.9,
@@ -308,8 +308,8 @@
       },
       {
         "grp": "C",
-        "name_en": "GuardCompile-Local (L_c3, 0 LLM)",
-        "name_zh": "GuardCompile-Local（L_c3，0 LLM 独立）",
+        "name_en": "TOCF-Local (L_c3, 0 LLM)",
+        "name_zh": "TOCF-Local（L_c3，0 LLM 独立）",
         "mode_c": true,
         "sr": 66.7,
         "ci": [
@@ -331,8 +331,8 @@
       },
       {
         "grp": "F",
-        "name_en": "GuardCompile 3-Tier (L_c3, Ours)",
-        "name_zh": "GuardCompile 三层 (L_c3，本文)",
+        "name_en": "TOCF 3-Tier (L_c3, Ours)",
+        "name_zh": "TOCF 三层 (L_c3，本文)",
         "sr": 80.0,
         "ci": [
           54.8,
@@ -608,8 +608,8 @@
       },
       {
         "grp": "C",
-        "name_en": "GuardCompile-Local (L4, w/o Tier 3)",
-        "name_zh": "GuardCompile-Local（L4，零 LLM 消融）",
+        "name_en": "TOCF-Local (L4, w/o Tier 3)",
+        "name_zh": "TOCF-Local（L4，零 LLM 消融）",
         "sr": 43.3,
         "wins": 26,
         "n": 60,
@@ -672,8 +672,8 @@
       },
       {
         "grp": "F",
-        "name_en": "GuardCompile 3-Tier (L4, Ours)",
-        "name_zh": "GuardCompile 三层协同（L4，本文）",
+        "name_en": "TOCF 3-Tier (L4, Ours)",
+        "name_zh": "TOCF 三层协同（L4，本文）",
         "sr": 58.3,
         "wins": 35,
         "n": 60,
@@ -1538,8 +1538,8 @@
       "webp": "./media/figures/fig1_teaser_overview.webp",
       "svg": "./media/figures/fig1_teaser_overview.svg",
       "caption": {
-        "en": "Fig. 1 — Overview of GuardCompile. Offline compilation (left) turns teacher logs into five-gate guard and skill libraries; online System 0 (center) runs local guards and skills between frozen π0.5 and a VLM teacher across sim and real tasks (right).",
-        "zh": "图 1 — GuardCompile 总览。左：离线把大模型纠错日志编成过五道门的守卫与技能库；中：在线 System 0 在冻结 π0.5 和大模型之间做本地检查与微调；右：仿真与真机实验结果。"
+        "en": "Fig. 1 — Overview of TOCF. (a) Offline compilation turns teacher logs into five-gate guard and skill libraries, while online System 0 runs local guards and skills between frozen π0.5 and a sparse VLM teacher. (b) Evaluation on four RoboDojo tasks and a dual-arm AgileX PiPER X robot.",
+        "zh": "图 1 — TOCF 总览。(a) 离线编译把大模型纠错日志变成通过五道门的守卫与技能库，在线 System 0 在冻结 π0.5 和稀疏 VLM 教师之间做本地检查与微调；(b) 在四个 RoboDojo 仿真任务和双臂 AgileX PiPER X 真机上评测。"
       }
     },
     {
@@ -1549,7 +1549,7 @@
       "svg": "./media/figures/fig3_system_architecture.svg",
       "caption": {
         "en": "Fig. 2 — Offline compilation and five-gate write-back. Training logs feed a sandboxed coding agent built on shared sensor primitives. Candidate updates must pass five validation gates before entering the active library L4.",
-        "zh": "图 2 — 离线编译与五门写回。训练日志交给沙箱里的代码代理生成候选守卫与技能，必须通过五道检查才能进入活跃库 L4。"
+        "zh": "图 2 — 离线编译与五门写回。训练日志交给基于共享感知接口的沙箱代码代理，候选更新必须通过五道验证门才能进入活跃库 L4，随后在线直接复用（Deploy → Compile → Reuse）。"
       }
     },
     {
@@ -1558,8 +1558,8 @@
       "webp": "./media/figures/fig7_pareto_and_regimes.webp",
       "svg": "./media/figures/fig7_pareto_and_regimes.svg",
       "caption": {
-        "en": "Fig. 3 — Four-task simulation trade-off and per-task success. (a) Success rate vs. LLM calls per episode, cutting calls by 85.5% relative to Teacher B. (b) Per-task success across all four tasks.",
-        "zh": "图 3 — 四任务仿真成功率与调用开销权衡。(a) 成功率 vs 每局调用次数，F 比 Teacher B 少调 85.5%；(b) 四个任务的逐项成功率。"
+        "en": "Fig. 3 — Four-task simulation trade-off and per-task success. (a) Success rate versus LLM calls per episode, where F achieves the highest accuracy among sparse and zero-LLM methods while cutting calls by 85.5% relative to Teacher B. (b) Per-task success rates across all four tasks.",
+        "zh": "图 3 — 四任务仿真成功率与调用开销权衡。(a) 成功率与每局大模型调用次数关系，F 在稀疏与零调用方法里准确率最高，且比 Teacher B 少调 85.5%；(b) 四个任务的逐项成功率。"
       }
     },
     {
@@ -1568,8 +1568,8 @@
       "webp": "./media/figures/fig8_continual_and_ablation.webp",
       "svg": "./media/figures/fig8_continual_and_ablation.svg",
       "caption": {
-        "en": "Fig. 4 — Continual write-back and component ablations in simulation. (a) Six rounds of gated vs. ungated compilation, where gating blocks harmful round-5 edits and prevents a 13.3 pp drop and 82.7% jump in wait time. (b) Removing any module lowers performance, led by Tier 2 skills.",
-        "zh": "图 4 — 仿真持续写回与组件消融。(a) 六轮有门控 vs 无门控对比，门控在第 5 轮拦下有害更新，避免了 13.3 pp 掉分和 82.7% 等待增加；(b) 删掉任何模块都会掉分，去掉 Tier 2 技能掉得最多。"
+        "en": "Fig. 4 — Continual write-back and component ablations in simulation. (a) Six rounds of gated versus ungated compilation, where gating blocks harmful round-5 updates and prevents both a 13.3 pp accuracy drop and an 82.7% jump in wait time. (b) Removing any module lowers performance, with Tier 2 correction skills having the largest impact.",
+        "zh": "图 4 — 仿真持续写回与组件消融。(a) 六轮有门控与无门控编译对比，门控在第 5 轮拦下有害更新，避免了 13.3 个百分点掉分和 82.7% 等待增加；(b) 去掉任何模块都会掉分，其中去掉 Tier 2 修复技能影响最大。"
       }
     },
     {
@@ -1578,8 +1578,8 @@
       "webp": "./media/figures/fig9_real_robot.webp",
       "svg": "./media/figures/fig9_real_robot.svg",
       "caption": {
-        "en": "Fig. 5 — Real-robot evaluation on AgileX PiPER X. (a) Dual-arm setup and cameras. (b) Task R1 bin-drop recovery. (c) Task R2 three-rule rerouting. (d) 211 blind trials. (e) Three rounds of on-robot write-back. (f) Success vs. wall-clock time (C and F run 5.6× to 15.9× faster than Teacher B).",
-        "zh": "图 5 — AgileX PiPER X 双臂真机评测。(a) 工位与三视角相机；(b) 任务 R1 投瓶纠偏；(c) 任务 R2 三规则改道；(d) 211 局盲测成功率；(e) 三轮真机写回曲线；(f) 成功率与实际耗时（C 和 F 比 Teacher B 快 5.6 到 15.9 倍）。"
+        "en": "Fig. 5 — Real-robot evaluation on AgileX PiPER X. (a) Dual-arm setup and camera views. (b) Task R1 bin-drop recovery. (c) Task R2 three-rule semantic rerouting. (d) Success rates across 211 blind trials. (e) On-robot write-back across three rounds. (f) Success rate versus wall-clock time, where C and F run 5.6× to 15.9× faster than Teacher B.",
+        "zh": "图 5 — AgileX PiPER X 双臂真机评测。(a) 双臂工位与相机视角；(b) 任务 R1 投瓶纠偏；(c) 任务 R2 三规则语义改道；(d) 211 局盲测成功率；(e) 三轮真机写回曲线；(f) 成功率与实际耗时（模式 C 和 F 比 Teacher B 快 5.6 到 15.9 倍）。"
       }
     }
   ],
@@ -1661,8 +1661,8 @@
         "title_zh": "规则 B · 酸奶盒和瓶子互换目标篮",
         "mapping_en": "Carton → Red · Bottle → Blue · Block → Yellow",
         "mapping_zh": "酸奶盒 → 红篮 · 益力多 → 蓝篮 · 木块 → 黄篮",
-        "desc_en": "Pure π0.5 gets 0/5 because it falls back to its Rule-A habit. GuardCompile catches the wrong basket in 0.94 ms and reroutes the arm locally.",
-        "desc_zh": "纯 π0.5 受规则 A 习惯影响全军覆没（0/5）。GuardCompile 在 0.94 毫秒内发现路线不对，本地直接改道送进红篮。",
+        "desc_en": "Pure π0.5 gets 0/5 because it falls back to its Rule-A habit. TOCF catches the wrong basket in 0.94 ms and reroutes the arm locally.",
+        "desc_zh": "纯 π0.5 受规则 A 习惯影响全军覆没（0/5）。TOCF 在 0.94 毫秒内发现路线不对，本地直接改道送进红篮。",
         "src": "./media/videos/real_r2_ruleB.mp4",
         "poster": "./media/posters/real_r2_ruleB.jpg"
       },
@@ -1674,8 +1674,8 @@
         "title_zh": "规则 C · 瓶子和木块互换（4/5 vs 其他基线全 0/5）",
         "mapping_en": "Carton → Blue · Bottle → Yellow · Block → Red",
         "mapping_zh": "酸奶盒 → 蓝篮 · 益力多 → 黄篮 · 木块 → 红篮",
-        "desc_en": "Baselines A, G, E, and S2R all score 0/5 on Rule C. GuardCompile wins 4/5 with 98.5% of fixes handled locally.",
-        "desc_zh": "A、G、E、S2R 在规则 C 上全是 0/5。GuardCompile 赢了 4/5，98.5% 的纠偏都在本地完成。",
+        "desc_en": "Baselines A, G, E, and S2R all score 0/5 on Rule C. TOCF wins 4/5 with 98.5% of fixes handled locally.",
+        "desc_zh": "A、G、E、S2R 在规则 C 上全是 0/5。TOCF 赢了 4/5，98.5% 的纠偏都在本地完成。",
         "src": "./media/videos/real_r2_ruleC.mp4",
         "poster": "./media/posters/real_r2_ruleC.jpg"
       }
@@ -1822,8 +1822,8 @@
         "phase": "compare",
         "sr": "F ✓ vs D ✗ (8–0)",
         "calls": "4 vs 7 calls",
-        "title_en": "Cover Blocks (Seed 4): GuardCompile vs. Uncertainty D",
-        "title_zh": "同种子对比 · 盖碗揭块：F 对比不确定性触发 D",
+        "title_en": "Cover Blocks (Seed 4): TOCF vs. Uncertainty D",
+        "title_zh": "同种子对比 · 盖碗揭块：TOCF (F) 对比不确定性触发 D",
         "desc_en": "Baseline D asks its first question long after bowls hide the blocks (0/15). F remembers the starting layout from step 0.",
         "desc_zh": "基线 D 第一次问大模型时，碗早就把木块盖严实了（0/15）；F 从第 0 步就记住初始位置，按顺序精准揭开。",
         "src": "./media/videos/sim_compare_cover_F_vs_D.mp4",
@@ -1834,10 +1834,10 @@
         "phase": "compare",
         "sr": "F ✓ vs A ✗ (5–0)",
         "calls": "1 call · 10 skills",
-        "title_en": "General Pickup (Seed 4): GuardCompile vs. Pure π0.5",
-        "title_zh": "同种子对比 · 开放抓取：F 对比纯 π0.5",
-        "desc_en": "Pure π0.5 misses the requested toy. GuardCompile guides the gripper into the pre-grasp spot and finishes the 10 cm lift.",
-        "desc_zh": "纯 π0.5 没对准指令里的目标物体；GuardCompile 把夹爪引导到位并顺手抬起 10 厘米。",
+        "title_en": "General Pickup (Seed 4): TOCF vs. Pure π0.5",
+        "title_zh": "同种子对比 · 开放抓取：TOCF (F) 对比纯 π0.5",
+        "desc_en": "Pure π0.5 misses the requested toy. TOCF guides the gripper into the pre-grasp spot and finishes the 10 cm lift.",
+        "desc_zh": "纯 π0.5 没对准指令里的目标物体；TOCF 把夹爪引导到位并顺手抬起 10 厘米。",
         "src": "./media/videos/sim_compare_pickup_F_vs_A.mp4",
         "poster": "./media/posters/sim_compare_pickup_F_vs_A.jpg"
       }

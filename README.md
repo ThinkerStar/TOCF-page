@@ -1,10 +1,10 @@
-# Teach Once, Compile Forever (GuardCompile) — Project Page
+# Teach Once, Compile Forever (TOCF) — Project Page
 
-Official static project website for **GuardCompile** (*Teach Once, Compile Forever: Compiling LLM Supervision of VLA Policies into Executable Guards and Bounded Correction Skills*, IEEE RA-L).
+Official static project website for **TOCF** (*Teach Once, Compile Forever: Compiling LLM Supervision of VLA Policies into Guards and Skills*, IEEE RA-L).
 
 - **Bilingual (EN / 中文)**: One-click language toggle in the top navbar (`localStorage`-persisted).
-- **Zero External CDN Dependencies**: All CSS, ES6 JS, SVG charts, pre-tokenized Python code, WebP figures, and H.264 `+faststart` videos are self-contained for instant global access on GitHub Pages.
-- **Data-Driven & Paper-Synced (`robodojo.L4` + 211 Real-Robot Blind Trials)**: Every headline metric, chart, table (including completed zero-LLM Real-Robot Mode C `90.0%` R1 / `66.7%` R2 & 7-variant 420-ep ablations), 5-gate audit ledger, and syntax-highlighted Python module is generated via `tools/sync_from_paper.py`.
+- **Zero External CDN Dependencies**: All CSS, ES6 JS, SVG charts, pre-tokenized Python code, Nature-palette WebP figures, and H.264 `+faststart` videos with original studio-mastered AAC background music are self-contained for instant global access on GitHub Pages.
+- **Data-Driven & Paper-Synced (`main_g5.pdf`, `robodojo.L4` + 211 Real-Robot Blind Trials)**: Every headline metric, chart, table (including zero-LLM Real-Robot Mode C `90.0%` R1 / `66.7%` R2 & 7-variant 420-ep ablations), 5-gate audit ledger, and syntax-highlighted Python module is generated via `tools/sync_from_paper.py`.
 
 ## Local Preview
 
@@ -25,12 +25,11 @@ python3 -m http.server 8090
    /home/user/gzh/algosim/.venv/bin/python tools/replay_robodojo_videos.py
    python3 tools/build_traces.py
    ```
-3. **Re-render a single showcase video or the full video suite (CPU-only, 0 GPU usage)**:
+3. **Re-render a single showcase video or the full video suite with original BGM (CPU-only, 0 GPU usage)**:
    ```bash
    python3 tools/render_videos.py --only real_r1_modeC
-   python3 tools/render_videos.py --only real_r2_modeC
-   python3 tools/render_videos.py --only real_r1_race_C_vs_B
    python3 tools/render_videos.py --group reels
+   python3 tools/make_bgm.py --mux-all
    ```
 4. **De-anonymizing for camera-ready release**:
    - Update `meta.anonymous_mode`, `meta.authors`, `meta.affiliations`, and `meta.links` in `tools/sync_from_paper.py` (or directly in `data/site_data.json`).

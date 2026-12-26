@@ -1,4 +1,4 @@
-// Compiled Guard & Skill Code Browser + Frozen robodojo.L4 Package Ledger (plain prose, aligned with main_g3.pdf)
+// Compiled Guard & Skill Code Browser + Frozen robodojo.L4 Package Ledger (plain prose, aligned with main_g5.pdf / TOCF)
 
 export function initCodeExplorer(root, modules, l4Audit, getLang) {
   let activeId = modules[0]?.id;

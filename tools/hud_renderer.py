@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 hud_renderer.py — Crisp 2x-supersampled Pillow HUD, badges, callouts, PiP overlays,
-title cards, and real-time telemetry ribbons for GuardCompile showcase videos.
+title cards, and real-time telemetry ribbons for TOCF showcase videos.
 """
 
 from __future__ import annotations

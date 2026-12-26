@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teach Once, Compile Forever (GuardCompile)</title>
-  <meta name="description" content="GuardCompile turns repeated VLM supervision of a frozen VLA policy into sub-2 ms local Python guards and bounded correction skills. 58.3% sim success (60 runs/method), 211 PiPER X blind trials: 0-LLM mode C 90%/67% (7.6x–15.9x faster) and 3-tier F 100%/80%." />
-  <meta property="og:title" content="Teach Once, Compile Forever · GuardCompile" />
-  <meta property="og:description" content="Compiling LLM supervision of frozen VLA policies into sub-millisecond Python guards and bounded correction skills." />
+  <title>Teach Once, Compile Forever (TOCF)</title>
+  <meta name="description" content="TOCF (Teach Once, Compile Forever) compiles repeated VLM supervision of a frozen VLA policy into sub-2 ms local Python guards and bounded skills. 58.3% sim success (60 runs/method), 211 PiPER X blind trials: 0-LLM mode C 90%/67% (7.6x–15.9x faster) and 3-tier F 100%/80%." />
+  <meta property="og:title" content="Teach Once, Compile Forever · TOCF" />
+  <meta property="og:description" content="Compiling LLM supervision of frozen VLA policies into guards and skills." />
   <meta property="og:image" content="./media/figures/fig1_teaser_overview.webp" />
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/layout.css" />
@@ -18,7 +18,7 @@
     <div class="nav-inner">
       <a href="#hero" class="nav-brand">
         <span class="nav-brand-dot"></span>
-        <span>GuardCompile</span>
+        <span>TOCF</span>
       </a>
       <nav class="nav-links" aria-label="Section Navigation">
         <a class="nav-link" href="#abstract" data-i18n="nav_overview">Overview</a>
@@ -46,13 +46,13 @@
       <div class="hero-top">
         <div class="venue-pill">
           <span class="venue-dot"></span>
-          <span id="venue-text">GuardCompile · Project Page</span>
+          <span id="venue-text">TOCF · Project Page</span>
         </div>
         <h1 id="hero-title" class="hero-title">
           Teach Once, <span class="hero-title-accent">Compile Forever</span>
         </h1>
         <p id="hero-subtitle" class="hero-subtitle">
-          Compiling LLM Supervision of VLA Policies into Executable Guards and Bounded Correction Skills
+          Compiling LLM Supervision of VLA Policies into Guards and Skills
         </p>
         <div id="hero-authors" class="hero-authors"></div>
         <div id="hero-affils" class="hero-affils"></div>
@@ -88,6 +88,7 @@
       <div class="teaser-frame">
         <video id="hero-teaser-video" autoplay muted loop playsinline preload="metadata" data-auto></video>
         <div class="teaser-controls">
+          <button class="glass-btn" id="teaser-mute-btn" title="Toggle Background Music" aria-label="Toggle Background Music">🔇 <span data-i18n="teaser_sound_off">Music</span></button>
           <button class="glass-btn" id="teaser-speed-btn" title="Playback Speed">1×</button>
           <button class="glass-btn" id="teaser-pause-btn" title="Pause / Play">❚❚</button>
           <button class="glass-btn" data-open-overview style="background:rgba(36,95,160,0.92);border-color:#93c5fd;">
@@ -123,13 +124,13 @@
         </div>
         <div class="card card-highlight">
           <span class="badge badge-blue" style="margin-bottom:10px;" data-i18n="paradigm_3_sub">Supervision Compilation · Frozen VLA</span>
-          <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:var(--blue);" data-i18n="paradigm_3_title">GuardCompile (Ours)</h3>
+          <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:var(--blue);" data-i18n="paradigm_3_title">TOCF (Ours)</h3>
           <p style="margin:0;font-size:14px;color:var(--ink-secondary);" data-i18n="paradigm_3_desc"></p>
         </div>
       </div>
 
       <div class="card" style="padding:14px;text-align:center;">
-        <img id="fig1-overview-img" src="./media/figures/fig1_teaser_overview.webp" alt="GuardCompile Overview Figure 1" style="width:100%;border-radius:10px;cursor:zoom-in;" loading="lazy" />
+        <img id="fig1-overview-img" src="./media/figures/fig1_teaser_overview.webp" alt="TOCF Overview Figure 1" style="width:100%;border-radius:10px;cursor:zoom-in;" loading="lazy" />
       </div>
     </div>
   </section>
@@ -206,7 +207,7 @@
         <div id="s2r-grid" class="grid-2"></div>
       </div>
 
-      <!-- Zero-LLM Real-Robot Mode C (GuardCompile-Local) -->
+      <!-- Zero-LLM Real-Robot Mode C (TOCF-Local) -->
       <div>
         <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;color:#0284c7;" data-i18n="real_c_block_title"></h3>
         <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;" data-i18n="real_c_block_desc"></p>

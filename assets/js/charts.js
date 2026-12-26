@@ -1,4 +1,4 @@
-// Interactive SVG Charts & Paper Tables (aligned with main_g3.pdf — zero external CDNs, Teacher B naming)
+// Interactive SVG Charts & Paper Tables (aligned with main_g5.pdf — zero external CDNs, TOCF & Teacher B naming)
 
 let tooltipEl = null;
 function ensureTooltip() {
@@ -76,7 +76,7 @@ function renderSimParetoChart(sim, lang) {
   return `
     <div class="chart-card">
       <h4 class="chart-title">${lang === "zh" ? "四任务仿真：成功率与大模型调用次数（每组 60 局，*B 为 24 局）" : "Four-Task Simulation: Success vs. LLM Calls (60 runs; *B: 24)"}</h4>
-      <p class="chart-sub">${lang === "zh" ? "GuardCompile F (L4) 做到 58.3%（每局约 6 次调用、$0.15），比五种活跃基线高 13.3 到 16.7 个百分点" : "GuardCompile F reaches 58.3% at 6.0 calls ($0.15), well above pure π0.5 and all five active baselines"}</p>
+      <p class="chart-sub">${lang === "zh" ? "TOCF F (L4) 做到 58.3%（每局约 6 次调用、$0.15），比五种活跃基线高 13.3 到 16.7 个百分点" : "TOCF F reaches 58.3% at 6.0 calls ($0.15), well above pure π0.5 and all five active baselines"}</p>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${grid}${pts}</svg>
     </div>
   `;
@@ -309,7 +309,7 @@ export function initResultsSection(root, data, getLang, openLightbox) {
                     .join("")}
                   <tr style="background:#f8fafc;border-top:2px solid var(--border-mid);">
                     <td style="font-family:var(--font-mono);font-weight:800;">F*</td>
-                    <td>${lang === "zh" ? "GuardCompile 3-Tier（24 局配对子集）" : "GuardCompile 3-Tier (24-run paired subset)"}</td>
+                    <td>${lang === "zh" ? "TOCF 3-Tier（24 局配对子集）" : "TOCF 3-Tier (24-run paired subset)"}</td>
                     <td class="num"><strong>${f24.sr.toFixed(1)} (${f24.wins}/24)</strong></td>
                     <td class="num">${f24.score.toFixed(1)}</td>
                     <td class="num">6/6 · 2/6 · 3/6 · 3/6</td>

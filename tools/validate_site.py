@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-validate_site.py — Automated pre-publish QA for the GuardCompile GitHub Pages site.
+validate_site.py — Automated pre-publish QA for the TOCF GitHub Pages site.
 
 Checks:
   1. All local relative links & media paths in index.html, site_data.json, and traces/*.json exist
   2. Zero absolute host paths (/home/user, /data/gzh) or secrets leaked into published web files
-  3. All MP4 videos use H.264 + yuv420p + faststart (moov before mdat), each < 25 MB
+  3. All MP4 videos use H.264 + yuv420p + faststart (moov before mdat) + AAC stereo audio, each < 25 MB
   4. exports/ral_supplementary_video.mp4 < 20 MB (IEEE RA-L limit)
   5. Total publishable repository size < 180 MB (GitHub Pages fast-load budget)
   6. Anonymous mode check (no personal GitHub username / author leakage when anonymous_mode=True)
+  7. Terminology consistency (zero stale GuardCompile / Oracle wording in published web files)
 """
 
 from __future__ import annotations
@@ -102,14 +103,18 @@ def main() -> None:
         for pat in forbidden:
             if pat in txt:
                 errors.append(f"Forbidden pattern '{pat}' found in {wf.relative_to(SITE_ROOT)}")
+        for stale in ("GuardCompile", "guardcompile", "Oracle"):
+            if stale in txt:
+                errors.append(f"Stale term '{stale}' found in {wf.relative_to(SITE_ROOT)}")
     if not errors:
-        print(f"[PASS] Privacy, host-path & anonymity scan clean across {len(web_files)} published files.")
+        print(f"[PASS] Privacy, host-path, anonymity & TOCF terminology scan clean across {len(web_files)} published files.")
 
-    # 3. Validate all MP4s
+    # 3. Validate all MP4s (H.264 + yuv420p + faststart + AAC audio)
     mp4s = sorted((SITE_ROOT / "media/videos").glob("*.mp4"))
     if not mp4s:
         errors.append("No MP4 files found in media/videos/")
     total_vid_mb = 0.0
+    audio_count = 0
     for mp4 in mp4s:
         mb = mp4.stat().st_size / (1024 * 1024)
         total_vid_mb += mb
@@ -121,14 +126,25 @@ def main() -> None:
             "-of", "default=noprint_wrappers=1:nokey=1", str(mp4)
         ]).decode().splitlines()
         codec = info[0] if len(info) > 0 else "?"
-        pix = info[3] if len(info) > 3 else (info[1] if len(info) > 1 else "?")
         if codec != "h264":
             errors.append(f"Non-H.264 codec in {mp4.name}: {codec}")
         if "yuv420p" not in "\n".join(info):
             errors.append(f"Non-yuv420p pixel format in {mp4.name}: {info}")
         if not check_moov_before_mdat(mp4):
             errors.append(f"Missing +faststart (moov after mdat) in {mp4.name}")
-    print(f"[PASS] Validated {len(mp4s)} MP4s (all H.264 yuv420p +faststart, total {total_vid_mb:.1f} MB).")
+        ainfo = subprocess.check_output([
+            "ffprobe", "-v", "error", "-select_streams", "a:0",
+            "-show_entries", "stream=codec_name,channels,sample_rate",
+            "-of", "default=noprint_wrappers=1:nokey=1", str(mp4)
+        ]).decode().splitlines()
+        if ainfo:
+            if ainfo[0] != "aac":
+                errors.append(f"Non-AAC audio codec in {mp4.name}: {ainfo}")
+            else:
+                audio_count += 1
+        else:
+            errors.append(f"Missing AAC audio stream in {mp4.name}")
+    print(f"[PASS] Validated {len(mp4s)} MP4s (all H.264 yuv420p +faststart + {audio_count}/{len(mp4s)} AAC audio, total {total_vid_mb:.1f} MB).")
 
     # 4. Check RA-L export
     ral_vid = SITE_ROOT / "exports/ral_supplementary_video.mp4"

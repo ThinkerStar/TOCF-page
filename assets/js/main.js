@@ -5,7 +5,7 @@ import { initCodeExplorer } from "./code_explorer.js";
 import { initResultsSection } from "./charts.js";
 
 const state = {
-  lang: localStorage.getItem("gc_lang") || "en",
+  lang: localStorage.getItem("tocf_lang") || localStorage.getItem("gc_lang") || "en",
   data: null,
   activeRaceIdx: 0,
   activeQuadIdx: 0,
@@ -15,16 +15,39 @@ const state = {
 
 const getLang = () => state.lang;
 
+function updateTeaserMuteButton() {
+  const btn = document.getElementById("teaser-mute-btn");
+  const teaser = document.getElementById("hero-teaser-video");
+  if (!btn || !teaser) return;
+  const muted = teaser.muted;
+  const icon = muted ? "🔇" : "🔊";
+  const key = muted ? "teaser_sound_off" : "teaser_sound_on";
+  btn.innerHTML = `${icon} <span data-i18n="${key}">${t(key, state.lang)}</span>`;
+  btn.style.borderColor = muted ? "rgba(255, 255, 255, 0.22)" : "#86efac";
+  btn.style.background = muted ? "rgba(11, 17, 32, 0.78)" : "rgba(22, 163, 74, 0.88)";
+}
+
 function openOverviewModal() {
   const modal = document.getElementById("overview-modal");
   const vid = document.getElementById("overview-modal-video");
   if (!modal || !vid) return;
+  // Pause teaser audio so two tracks never overlap
+  const teaser = document.getElementById("hero-teaser-video");
+  if (teaser && !teaser.muted) {
+    teaser.muted = true;
+    updateTeaserMuteButton();
+  }
   if (!vid.src && state.data) {
     vid.src = state.data.videos.overview_full.src;
     vid.poster = state.data.videos.overview_full.poster;
   }
   modal.classList.add("open");
-  vid.play().catch(() => {});
+  vid.muted = false;
+  vid.volume = 0.78;
+  vid.play().catch(() => {
+    vid.muted = true;
+    vid.play().catch(() => {});
+  });
 }
 
 function closeOverviewModal() {
@@ -194,7 +217,7 @@ function renderRealRobot() {
           <span class="badge badge-amber">0.59 ms Logic · 0.4% Steps</span>
         </div>
         <h4 class="video-title">${lang === "zh" ? "任务 R1：瓶口卡边本地推入 + 双腕相机视角" : "Task R1: Local Bin-Nudge Fix + Dual-Wrist Views"}</h4>
-        <p class="video-desc">${lang === "zh" ? "在布局 L3 上，A、G、E 三个基线全失手了；GuardCompile 在 0.59 毫秒内认出瓶口悬在桶沿边上，本地轻推两下直接投进，探索期调用 2 局回本。" : "On Layout L3, baselines A, G, and E all fail. GuardCompile spots the near-rim hover in 0.59 ms and nudges the bottle in locally (2-episode payback)."}</p>
+        <p class="video-desc">${lang === "zh" ? "在布局 L3 上，A、G、E 三个基线全失手了；TOCF 在 0.59 毫秒内认出瓶口悬在桶沿边上，本地轻推两下直接投进，探索期调用 2 局回本。" : "On Layout L3, baselines A, G, and E all fail. TOCF spots the near-rim hover in 0.59 ms and nudges the bottle in locally (2-episode payback)."}</p>
       </div>
     </div>
 
@@ -279,7 +302,7 @@ function renderRealRobot() {
     )
     .join("");
 
-  // Completed Real-Robot Mode C (GuardCompile-Local, 0 LLM) Showcase Cards
+  // Completed Real-Robot Mode C (TOCF-Local, 0 LLM) Showcase Cards
   const realCGrid = document.getElementById("real-c-grid");
   if (realCGrid && videos.real_c_videos) {
     realCGrid.innerHTML = videos.real_c_videos
@@ -293,7 +316,7 @@ function renderRealRobot() {
           <div class="video-body">
             <div class="video-meta-row">
               <span class="badge badge-teal">${lang === "zh" ? item.badge_zh : item.badge_en}</span>
-              <span class="badge badge-blue">GuardCompile-Local (C)</span>
+              <span class="badge badge-blue">TOCF-Local (C)</span>
             </div>
             <h4 class="video-title">${lang === "zh" ? item.task_zh : item.task_en}</h4>
             <p class="video-desc">${lang === "zh" ? item.desc_zh : item.desc_en}</p>
@@ -420,6 +443,7 @@ function renderLimitationsAndBibtex() {
 function refreshAll() {
   applyStaticI18n();
   renderHero();
+  updateTeaserMuteButton();
   renderRaceAndQuad();
   renderRealRobot();
   renderSimulation();
@@ -453,12 +477,21 @@ async function boot() {
   document.querySelectorAll(".lang-btn").forEach((btn) =>
     btn.addEventListener("click", () => {
       state.lang = btn.dataset.lang;
-      localStorage.setItem("gc_lang", state.lang);
+      localStorage.setItem("tocf_lang", state.lang);
       refreshAll();
     })
   );
 
   const teaser = document.getElementById("hero-teaser-video");
+  document.getElementById("teaser-mute-btn")?.addEventListener("click", () => {
+    if (!teaser) return;
+    teaser.muted = !teaser.muted;
+    if (!teaser.muted) {
+      teaser.volume = 0.72;
+      if (teaser.paused) teaser.play().catch(() => {});
+    }
+    updateTeaserMuteButton();
+  });
   document.getElementById("teaser-pause-btn")?.addEventListener("click", (e) => {
     if (!teaser) return;
     if (teaser.paused) {
@@ -492,7 +525,7 @@ async function boot() {
   });
 
   document.getElementById("fig1-overview-img")?.addEventListener("click", () => {
-    openLightbox("./media/figures/fig1_teaser_overview.webp", "Fig. 1 — Overview of GuardCompile (System 2 · 1 · 0)");
+    openLightbox("./media/figures/fig1_teaser_overview.webp", "Fig. 1 — Overview of TOCF (System 2 · 1 · 0)");
   });
 
   document.getElementById("copy-bibtex-btn")?.addEventListener("click", async (e) => {

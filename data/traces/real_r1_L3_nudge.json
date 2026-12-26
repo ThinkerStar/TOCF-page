@@ -6,8 +6,8 @@
     "task_zh": "真机任务 R1 · 模式 F（布局 L3 · L_r3）",
     "instruction_en": "Place both bottles into the 16 cm bin using both arms.",
     "instruction_zh": "双臂把两只瓶子投进 16 厘米高的桶里。",
-    "highlight_en": "Baselines A, G, and E all fail on L3; GuardCompile fires sk_nudge_into_bin twice in 0.59 ms and completes the drop.",
-    "highlight_zh": "A、G、E 三个基线在 L3 全失手了；GuardCompile 在 0.59 毫秒内触发两次本地轻推，顺利投进。"
+    "highlight_en": "Baselines A, G, and E all fail on L3; TOCF fires sk_nudge_into_bin twice in 0.59 ms and completes the drop.",
+    "highlight_zh": "A、G、E 三个基线在 L3 全失手了；TOCF 在 0.59 毫秒内触发两次本地轻推，顺利投进。"
   },
   "total_segments": 33,
   "success": true,

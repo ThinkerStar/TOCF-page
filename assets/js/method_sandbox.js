@@ -1,4 +1,4 @@
-// Interactive Three-Tier Runtime Sandbox + Offline Five-Gate Compiler (aligned with main_g3.pdf)
+// Interactive Three-Tier Runtime Sandbox + Offline Five-Gate Compiler (aligned with main_g5.pdf / TOCF)
 
 const ONLINE_SCENARIOS = [
   {
@@ -269,9 +269,9 @@ export function initMethodSandbox(root, getLang, openLightbox) {
     } else {
       bodyHtml = `
         <div class="card" style="padding:14px;text-align:center;">
-          <img src="./media/figures/fig3_system_architecture.webp" alt="GuardCompile Offline Compilation & Five-Gate Write-Back" style="width:100%;border-radius:10px;cursor:zoom-in;" data-zoom-src="./media/figures/fig3_system_architecture.webp" />
+          <img src="./media/figures/fig3_system_architecture.webp" alt="TOCF Offline Compilation & Five-Gate Write-Back" style="width:100%;border-radius:10px;cursor:zoom-in;" data-zoom-src="./media/figures/fig3_system_architecture.webp" />
           <div style="margin-top:10px;font-size:13px;color:var(--ink-muted);">
-            ${lang === "zh" ? "点击图片看高清大图：训练日志进沙箱代理生成候选包，过五道门后才进入活跃库 L4" : "Click to zoom: training logs feed the sandboxed coding agent, and updates enter L4 only after passing all five gates"}
+            ${lang === "zh" ? "点击图片看高清大图：训练日志进沙箱代理生成候选包，过五道门后才进入活跃库 L4，在线直接复用（Deploy → Compile → Reuse）" : "Click to zoom: training logs feed the sandboxed coding agent, and updates enter L4 only after passing all five gates (Deploy → Compile → Reuse)"}
           </div>
         </div>
       `;

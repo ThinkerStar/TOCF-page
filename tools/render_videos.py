@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 render_videos.py — Reproducible CPU-only video editing, color-grading, HUD composition,
-and web-optimized H.264 (+faststart) encoding pipeline for the GuardCompile website.
+web-optimized H.264 (+faststart) encoding, and original BGM muxing for the TOCF website.
 
 Strictly CPU-only (-c:v libx264, nice -n 10, capped threads) so GPUs stay 100% free
 for background simulation runs.
@@ -29,6 +29,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_bgm import mux_bgm_into_mp4
 from hud_renderer import (
     PALETTE,
     draw_callout_box,
@@ -682,9 +683,9 @@ def render_hero_teaser() -> tuple[str, float]:
 
     c1 = make_title_card(
         W, H,
-        kicker="IEEE RA-L 2026  ·  GUARDCOMPILE (SYSTEM 2 · 1 · 0)",
+        kicker="IEEE RA-L 2026  ·  TOCF (SYSTEM 2 · 1 · 0)",
         title="Teach Once, Compile Forever",
-        subtitle="Compiling LLM Supervision of Frozen VLA Policies into Executable Guards & Bounded Skills",
+        subtitle="Compiling LLM Supervision of VLA Policies into Guards and Skills",
         pills=[("58.3% Sim (n=60)", "blue"), ("Real F 100/80% · C 90/67%", "green"), ("5.6x-15.9x Faster", "amber")],
         accent_name="blue",
     )
@@ -723,7 +724,7 @@ def render_overview_full() -> tuple[str, float]:
     card(
         "IEEE ROBOTICS AND AUTOMATION LETTERS (RA-L)",
         "Teach Once, Compile Forever",
-        "Decoupled System 2 / 1 / 0 Coordination: Compiling LLM Supervision\ninto Executable Python Guards and Bounded Correction Skills",
+        "TOCF: Compiling LLM Supervision of VLA Policies\ninto Local Python Guards and Bounded Skills",
         [("4 Sim Tasks (n=60)", "blue"), ("211 Real Trials", "emerald"), ("5-Gate L0->L5", "violet")],
         "blue", 3.2,
     )
@@ -779,7 +780,7 @@ def render_overview_full() -> tuple[str, float]:
     card(
         "05  ·  PHYSICAL AGILEX PIPER X — TASK R2 (3-RULE SORT)",
         "Closing the Semantic Blind Spot: C 66.7% · F 80.0%",
-        "Zero-LLM C (Rules 5/2/3, 7.6x faster) Doubles G/E/S2R (33.3%, 0/5 Rule C) at $0.\n3-Tier F Reaches 80.0% (Rules 5/3/4, 98.5% Local) & Amortizes Exploration in 3 Episodes.",
+        "Zero-LLM C (Rules 5/2/3, 7.6x faster) Doubles G/E/S2R (33.3%, 0/5 Rule C) at $0.\n3-Tier F Reaches 80.0% (Rules 5/3/4, 98.5% Local) & Recovers Exploration in 3 Episodes.",
         [("0-LLM C: 66.7% (7.6x)", "teal"), ("3-Tier F: 80.0% (5.6x)", "amber"), ("vs 33.3% G/E/S2R", "slate")],
         "amber", 3.2,
     )
@@ -789,10 +790,10 @@ def render_overview_full() -> tuple[str, float]:
 
     # Closing card
     card(
-        "GUARDCOMPILE  ·  TEACH ONCE, COMPILE FOREVER",
+        "TOCF  ·  TEACH ONCE, COMPILE FOREVER",
         "Fast, Auditable, Decoupled System 2 / 1 / 0 Control",
         "58.3% Sim (n=60, 14.9x less wait) · 211 Real Trials: 0-LLM C 90%/67% (15.9x/7.6x) & F 100%/80%\nFull Compiled Libraries, Multi-View Traces & Audit Logs on Project Companion Page",
-        [("L4: 11 pkgs / 3,829 LOC", "violet"), ("0-LLM C: 80% Pooled", "teal"), ("2-3 Ep Real Break-Even", "emerald")],
+        [("L4: 11 pkgs / 3,829 LOC", "violet"), ("0-LLM C: 80% Pooled", "teal"), ("2-3 Ep Real Payback", "emerald")],
         "emerald", 3.5,
     )
 
@@ -814,8 +815,8 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "id": "real_r1_race_F_vs_B",
             "left": {
                 "source": str(EXT_CAM / "video9/L0/F.mp4"),
-                "label": "GuardCompile (Ours · lib.r3)",
-                "short": "GuardCompile (1:20)",
+                "label": "TOCF (Ours · L_r3)",
+                "short": "TOCF (1:20)",
                 "real_dur": 80.1,
                 "llm_calls": 2,
                 "success": True,
@@ -836,12 +837,12 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "color_grade": True,
         }),
 
-        # 1b. Zero-LLM Mode C 12.6x L0 (15.9x Mean) Speed Race vs Oracle B (Exact Same L0!)
+        # 1b. Zero-LLM Mode C 12.6x L0 (15.9x Mean) Speed Race vs Teacher B (Exact Same L0!)
         ("race", {
             "id": "real_r1_race_C_vs_B",
             "left": {
                 "source": str(EXT_CAM / "video13/task2_c/T2/L0.mp4"),
-                "label": "GuardCompile-Local C (0 LLM · L_r3)",
+                "label": "TOCF-Local C (0 LLM · L_r3)",
                 "short": "Mode C 0-LLM (1:04)",
                 "real_dur": 64.3,
                 "llm_calls": 0,
@@ -869,7 +870,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(EXT_CAM / "video13/task2_c/T2/L1.mp4"),
             "trim_start": 0.8,
             "speed": 5.5,
-            "badge_text": "GuardCompile-Local C (Real R1 · 0 LLM · L_r3)",
+            "badge_text": "TOCF-Local C (Real R1 · 0 LLM · L_r3)",
             "badge_color": "teal",
             "guard_ms": "0.57 ms",
             "llm_calls": 0,
@@ -901,7 +902,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(EXT_CAM / "video13/task1_c/ruleC/L1.mp4"),
             "trim_start": 0.8,
             "speed": 6.8,
-            "badge_text": "GuardCompile-Local C (Real R2 · Rule C · 0 LLM)",
+            "badge_text": "TOCF-Local C (Real R2 · Rule C · 0 LLM)",
             "badge_color": "teal",
             "rule_strip": "RULE C (0 LLM): Carton->Blue  |  Bottle->Yellow  |  Block->Red",
             "guard_ms": "0.92 ms",
@@ -934,7 +935,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(EXT_CAM / "video9/L3/F.mp4"),
             "trim_start": 1.0,
             "speed": 7.2,
-            "badge_text": "GuardCompile (Ours · Real R1 · lib.r3)",
+            "badge_text": "TOCF (Ours · Real R1 · L_r3)",
             "badge_color": "green",
             "guard_ms": "0.59 ms",
             "llm_calls": 3,
@@ -963,13 +964,13 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
         # 3. R1 Paired Quad L3 (A/G/E ALL FAIL, ONLY F SUCCEEDS!)
         ("quad", {
             "id": "real_r1_quad_L3",
-            "header": "Task R1 Paired Evaluation · Layout L3 (All 3 Baselines Fail -> GuardCompile Succeeds)",
+            "header": "Task R1 Paired Evaluation · Layout L3 (All 3 Baselines Fail -> TOCF Succeeds)",
             "speed": 7.0,
             "panels": [
                 {"source": str(EXT_CAM / "video9/L3/A.mp4"), "label": "A · Pure pi0.5 (LoRA)", "calls": 0, "success": False, "color": "slate", "done_text": "FAILED (Rim Drop)"},
                 {"source": str(EXT_CAM / "video9/L3/G.mp4"), "label": "G · VLA-Corrector (LVM)", "calls": 0, "success": False, "color": "violet", "done_text": "FAILED (Missed Rim)"},
                 {"source": str(EXT_CAM / "video9/L3/E.mp4"), "label": "E · Periodic Review (k=8)", "calls": 2, "success": False, "color": "amber", "done_text": "FAILED (Late Check)"},
-                {"source": str(EXT_CAM / "video9/L3/F.mp4"), "label": "F · GuardCompile (Ours)", "calls": 3, "success": True, "ours": True, "skill_note": "TIER-2: 2× sk_nudge_into_bin (0 LLM)", "done_text": "SUCCESS (100%)"},
+                {"source": str(EXT_CAM / "video9/L3/F.mp4"), "label": "F · TOCF (Ours)", "calls": 3, "success": True, "ours": True, "skill_note": "TIER-2: 2× sk_nudge_into_bin (0 LLM)", "done_text": "SUCCESS (100%)"},
             ],
         }),
 
@@ -982,7 +983,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 {"source": str(EXT_CAM / "video9/L4/A.mp4"), "label": "A · Pure pi0.5 (LoRA)", "calls": 0, "success": False, "color": "slate", "done_text": "FAILED"},
                 {"source": str(EXT_CAM / "video9/L4/G.mp4"), "label": "G · VLA-Corrector (LVM)", "calls": 0, "success": True, "color": "violet", "done_text": "SUCCESS"},
                 {"source": str(EXT_CAM / "video9/L4/E.mp4"), "label": "E · Periodic Review (k=8)", "calls": 3, "success": False, "color": "amber", "done_text": "FAILED"},
-                {"source": str(EXT_CAM / "video9/L4/F.mp4"), "label": "F · GuardCompile (Ours)", "calls": 3, "success": True, "ours": True, "skill_note": "TIER-2: reopen_v2 + nudge_into_bin", "done_text": "SUCCESS (100%)"},
+                {"source": str(EXT_CAM / "video9/L4/F.mp4"), "label": "F · TOCF (Ours)", "calls": 3, "success": True, "ours": True, "skill_note": "TIER-2: reopen_v2 + nudge_into_bin", "done_text": "SUCCESS (100%)"},
             ],
         }),
 
@@ -995,7 +996,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 {"source": str(EXT_CAM / "video10/b2/L3/A.mp4"), "label": "A · Pure pi0.5 (LoRA)", "calls": 0, "success": False, "color": "slate", "done_text": "FAILED"},
                 {"source": str(EXT_CAM / "video10/b2/L3/G.mp4"), "label": "G · VLA-Corrector (LVM)", "calls": 0, "success": False, "color": "violet", "done_text": "FAILED"},
                 {"source": str(EXT_CAM / "video10/b2/L3/E.mp4"), "label": "E · Periodic Review (k=8)", "calls": 3, "success": True, "color": "amber", "done_text": "SUCCESS"},
-                {"source": str(EXT_CAM / "video10/b2/L3/F.mp4"), "label": "F · GuardCompile (Ours)", "calls": 3, "success": True, "ours": True, "skill_note": "TIER-2: reopen_v2 + nudge_into_bin", "done_text": "SUCCESS (100%)"},
+                {"source": str(EXT_CAM / "video10/b2/L3/F.mp4"), "label": "F · TOCF (Ours)", "calls": 3, "success": True, "ours": True, "skill_note": "TIER-2: reopen_v2 + nudge_into_bin", "done_text": "SUCCESS (100%)"},
             ],
         }),
 
@@ -1005,7 +1006,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(v12 / "2fc3b906d7b92998fed08eb8bb12825c.mp4"),
             "trim_start": 1.0,
             "speed": 7.0,
-            "badge_text": "GuardCompile (Ours · Real R2 · Rule A)",
+            "badge_text": "TOCF (Ours · Real R2 · Rule A)",
             "badge_color": "green",
             "rule_strip": "RULE A: Carton->Blue  |  Bottle->Red  |  Block->Yellow",
             "guard_ms": "0.94 ms",
@@ -1029,7 +1030,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(v12 / "f61833a855e5c2b5b837b5b3b127771d.mp4"),
             "trim_start": 1.0,
             "speed": 6.5,
-            "badge_text": "GuardCompile (Ours · Real R2 · Rule B)",
+            "badge_text": "TOCF (Ours · Real R2 · Rule B)",
             "badge_color": "blue",
             "rule_strip": "RULE B: Carton->Red  |  Bottle->Blue  |  Block->Yellow",
             "guard_ms": "0.94 ms",
@@ -1062,7 +1063,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(v12 / "aaf45bf1085b984a10f35112f85e9f70.mp4"),
             "trim_start": 1.0,
             "speed": 7.0,
-            "badge_text": "GuardCompile (Ours · Real R2 · Rule C)",
+            "badge_text": "TOCF (Ours · Real R2 · Rule C)",
             "badge_color": "amber",
             "rule_strip": "RULE C: Carton->Blue  |  Bottle->Yellow  |  Block->Red",
             "guard_ms": "0.94 ms",
@@ -1095,7 +1096,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(v12 / "3ee88413c1afec3fdcdac62be4786c26.mp4"),
             "trim_start": 1.0,
             "speed": 6.0,
-            "badge_text": "GuardCompile · Rule A Fast Path (69 s)",
+            "badge_text": "TOCF · Rule A Fast Path (69 s)",
             "badge_color": "green",
             "rule_strip": "RULE A: Carton->Blue  |  Bottle->Red  |  Block->Yellow",
             "guard_ms": "0.94 ms",
@@ -1139,7 +1140,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "source": str(EXT_CAM / "video11/L0_1.mp4"),
             "trim_start": 2.0,
             "speed": 11.0,
-            "badge_text": "Zero-Shot Sim-to-Real (robodojo.v5 -> PiPER X)",
+            "badge_text": "Zero-Shot Sim-to-Real (L_sim -> PiPER X)",
             "badge_color": "teal",
             "guard_ms": "0.64 ms",
             "llm_calls": 3,
@@ -1237,8 +1238,8 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "color_grade": False,
             "left": {
                 "source": str(SITE_ROOT / "work/sim_replays/cover_blocks_F_s4/sensors.mp4"),
-                "label": "GuardCompile F (4 calls · 16 skills)",
-                "short": "GuardCompile F (8/15 · 53%)",
+                "label": "TOCF F (4 calls · 16 skills)",
+                "short": "TOCF F (8/15 · 53%)",
                 "real_dur": 24.6,
                 "llm_calls": 4,
                 "success": True,
@@ -1265,8 +1266,8 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "color_grade": False,
             "left": {
                 "source": str(SITE_ROOT / "work/sim_replays/general_pickup_F_s4/sensors.mp4"),
-                "label": "GuardCompile F (Listing 1 · 1 call)",
-                "short": "GuardCompile F (8/15 · 53%)",
+                "label": "TOCF F (Listing 1 · 1 call)",
+                "short": "TOCF F (8/15 · 53%)",
                 "real_dur": 5.5,
                 "llm_calls": 1,
                 "success": True,
@@ -1302,9 +1303,10 @@ def dispatch(kind: str, spec: dict[str, Any]) -> tuple[str, float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", type=str, default=None, help="Render only a single video id")
+    parser.add_argument("--only", type=str, default=None, help="Render only a single video id (comma-separated allowed)")
     parser.add_argument("--group", choices=["all", "base", "reels"], default="all")
     parser.add_argument("--workers", type=int, default=4, help="Parallel CPU render workers (4 workers x 4 threads = 16/96 cores, 0 GPU)")
+    parser.add_argument("--no-bgm", action="store_true", help="Skip automatic BGM muxing after rendering")
     args = parser.parse_args()
 
     OUT_VID.mkdir(parents=True, exist_ok=True)
@@ -1312,20 +1314,35 @@ def main() -> None:
 
     base_specs = get_base_specs()
 
+    def maybe_mux(vid_id: str) -> float:
+        p = OUT_VID / f"{vid_id}.mp4"
+        if args.no_bgm:
+            return p.stat().st_size / (1024 * 1024)
+        mb = mux_bgm_into_mp4(p)
+        if vid_id == "overview_full":
+            import shutil
+            OUT_EXPORT.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, OUT_EXPORT / "ral_supplementary_video.mp4")
+        return mb
+
     if args.only:
-        if args.only == "hero_teaser":
-            vid_id, mb = render_hero_teaser()
-            print(f"[OK] {vid_id}.mp4 -> {mb:.2f} MB")
-            return
-        if args.only == "overview_full":
-            vid_id, mb = render_overview_full()
-            print(f"[OK] {vid_id}.mp4 -> {mb:.2f} MB")
-            return
-        matched = [(k, s) for k, s in base_specs if s["id"] == args.only]
-        if not matched:
-            raise SystemExit(f"Unknown video id: {args.only}")
-        vid_id, mb = dispatch(*matched[0])
-        print(f"[OK] {vid_id}.mp4 -> {mb:.2f} MB")
+        targets = [x.strip() for x in args.only.split(",") if x.strip()]
+        spec_map = {s["id"]: (k, s) for k, s in base_specs}
+        for tid in targets:
+            if tid == "hero_teaser":
+                vid_id, _ = render_hero_teaser()
+                mb = maybe_mux(vid_id)
+                print(f"[OK] {vid_id}.mp4 -> {mb:.2f} MB", flush=True)
+            elif tid == "overview_full":
+                vid_id, _ = render_overview_full()
+                mb = maybe_mux(vid_id)
+                print(f"[OK] {vid_id}.mp4 -> {mb:.2f} MB", flush=True)
+            elif tid in spec_map:
+                vid_id, _ = dispatch(*spec_map[tid])
+                mb = maybe_mux(vid_id)
+                print(f"[OK] {vid_id}.mp4 -> {mb:.2f} MB", flush=True)
+            else:
+                raise SystemExit(f"Unknown video id: {tid}")
         return
 
     if args.group in ("all", "base"):
@@ -1335,7 +1352,8 @@ def main() -> None:
             for fut in as_completed(futs):
                 vid_id = futs[fut]
                 try:
-                    _, mb = fut.result()
+                    _, _ = fut.result()
+                    mb = maybe_mux(vid_id)
                     print(f"  [OK] {vid_id}.mp4 ({mb:.2f} MB)", flush=True)
                 except Exception as e:
                     print(f"  [ERR] {vid_id}: {e}", flush=True)
@@ -1344,7 +1362,8 @@ def main() -> None:
     if args.group in ("all", "reels"):
         print("[INFO] Rendering hero_teaser.mp4 & overview_full.mp4 (and RA-L <=20 MB export)...", flush=True)
         for fn in (render_hero_teaser, render_overview_full):
-            vid_id, mb = fn()
+            vid_id, _ = fn()
+            mb = maybe_mux(vid_id)
             print(f"  [OK] {vid_id}.mp4 ({mb:.2f} MB)", flush=True)
 
     total_mb = sum(p.stat().st_size for p in OUT_VID.glob("*.mp4")) / (1024 * 1024)
