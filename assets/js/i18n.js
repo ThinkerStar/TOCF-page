@@ -9,13 +9,11 @@ export const I18N = {
     nav_sim: "Simulation",
     nav_code: "Compiled Code",
     nav_results: "Results",
-    nav_bibtex: "BibTeX",
 
     btn_paper: "Paper (PDF Soon)",
     btn_video: "Watch 2-Min Video",
     btn_code: "Inspect Compiled Code",
     btn_race: "Watch Speed Race",
-    btn_bibtex: "BibTeX",
     teaser_watch_full: "Watch Full 2-Min Overview",
     teaser_sound_off: "Music Off",
     teaser_sound_on: "Music On",
@@ -85,10 +83,6 @@ export const I18N = {
     lim_title: "Limitations & Future Work",
     lim_desc: "What the current system cannot handle yet, and what we plan to evaluate next.",
 
-    bib_kicker: "Citation",
-    bib_title: "BibTeX & Keywords",
-    bib_copy: "Copy BibTeX",
-    bib_copied: "Copied!",
     footer_note:
       "TOCF (Teach Once, Compile Forever) Project Page · Self-hosted with zero external CDN dependencies.",
   },
@@ -102,13 +96,11 @@ export const I18N = {
     nav_sim: "仿真实验",
     nav_code: "编译代码",
     nav_results: "实验数据",
-    nav_bibtex: "引用",
 
     btn_paper: "论文 PDF（待放）",
     btn_video: "看 2 分钟演示视频",
     btn_code: "看编译出来的代码",
     btn_race: "看真机速度对比",
-    btn_bibtex: "BibTeX",
     teaser_watch_full: "观看完整 2 分钟介绍",
     teaser_sound_off: "开启音乐",
     teaser_sound_on: "音乐已开",
@@ -178,10 +170,6 @@ export const I18N = {
     lim_title: "现在还做不到什么",
     lim_desc: "如实列出当前框架的边界，以及接下来打算补齐的方向。",
 
-    bib_kicker: "引用格式",
-    bib_title: "BibTeX 与关键词",
-    bib_copy: "复制 BibTeX",
-    bib_copied: "已复制",
     footer_note:
       "TOCF（Teach Once, Compile Forever）项目主页 · 全站自托管，不依赖外部 CDN。",
   },

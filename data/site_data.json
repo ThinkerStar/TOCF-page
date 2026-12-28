@@ -34,8 +34,7 @@
         "en": "Code, compiled libraries, and hardware videos accompany the paper",
         "zh": "代码、编译库与真机视频随论文一并公开"
       }
-    ],
-    "bibtex": "@article{tocf2026,\n  title   = {Teach Once, Compile Forever: Compiling LLM Supervision of VLA Policies\n             into Guards and Skills},\n  author  = {To Be Released},\n  journal = {IEEE Robotics and Automation Letters (RA-L)},\n  year    = {2026}\n}"
+    ]
   },
   "headline_stats": [
     {

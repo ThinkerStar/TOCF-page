@@ -387,7 +387,7 @@ function renderSimulation() {
     .join("");
 }
 
-function renderLimitationsAndBibtex() {
+function renderLimitations() {
   const lang = state.lang;
   const lims = [
     {
@@ -430,14 +430,6 @@ function renderLimitationsAndBibtex() {
       </div>`
     )
     .join("");
-
-  document.getElementById("bibtex-code").textContent = state.data.meta.bibtex;
-  const kwEl = document.getElementById("keywords-strip");
-  if (kwEl && state.data.meta.keywords) {
-    kwEl.innerHTML = state.data.meta.keywords
-      .map((k) => `<span class="badge badge-blue">${k}</span>`)
-      .join("");
-  }
 }
 
 function refreshAll() {
@@ -447,7 +439,7 @@ function refreshAll() {
   renderRaceAndQuad();
   renderRealRobot();
   renderSimulation();
-  renderLimitationsAndBibtex();
+  renderLimitations();
   state.controllers.forEach((c) => c.refresh());
   observeAutoplayVideos();
 }
@@ -526,17 +518,6 @@ async function boot() {
 
   document.getElementById("fig1-overview-img")?.addEventListener("click", () => {
     openLightbox("./media/figures/fig1_teaser_overview.webp", "Fig. 1 — Overview of TOCF (System 2 · 1 · 0)");
-  });
-
-  document.getElementById("copy-bibtex-btn")?.addEventListener("click", async (e) => {
-    const btn = e.currentTarget;
-    try {
-      await navigator.clipboard.writeText(state.data.meta.bibtex);
-      btn.textContent = t("bib_copied", state.lang);
-      setTimeout(() => (btn.textContent = t("bib_copy", state.lang)), 1800);
-    } catch {
-      btn.textContent = "Ctrl+C";
-    }
   });
 
   state.controllers.push(

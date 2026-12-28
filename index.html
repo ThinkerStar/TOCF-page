@@ -29,7 +29,6 @@
         <a class="nav-link" href="#simulation" data-i18n="nav_sim">Simulation</a>
         <a class="nav-link" href="#compiler-audit" data-i18n="nav_code">Compiled Code</a>
         <a class="nav-link" href="#results" data-i18n="nav_results">Results</a>
-        <a class="nav-link" href="#bibtex" data-i18n="nav_bibtex">BibTeX</a>
       </nav>
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language toggle">
@@ -70,13 +69,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             <span data-i18n="btn_code">Compiled Library</span>
           </a>
-          <a class="btn" href="#bibtex">
+          <a class="btn" href="#abstract">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <span data-i18n="btn_paper">Paper (PDF Soon)</span>
-          </a>
-          <a class="btn" href="#bibtex">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span data-i18n="btn_bibtex">BibTeX</span>
           </a>
         </div>
       </div>
@@ -267,7 +262,7 @@
     </div>
   </section>
 
-  <!-- 10. LIMITATIONS & BIBTEX -->
+  <!-- 10. LIMITATIONS -->
   <section id="limitations" class="section">
     <div class="container">
       <div class="section-header">
@@ -276,20 +271,6 @@
         <p class="section-desc" data-i18n="lim_desc"></p>
       </div>
       <div id="limitations-grid" class="grid-4"></div>
-    </div>
-  </section>
-
-  <section id="bibtex" class="section section-alt">
-    <div class="container-narrow">
-      <div class="section-header" style="margin-bottom:20px;">
-        <div class="section-kicker" data-i18n="bib_kicker">Citation &amp; Reproducibility</div>
-        <h2 class="section-title" data-i18n="bib_title">BibTeX &amp; Official IEEE RA-L Keywords</h2>
-        <div id="keywords-strip" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;"></div>
-      </div>
-      <div class="bibtex-box">
-        <button id="copy-bibtex-btn" class="copy-btn" data-i18n="bib_copy">Copy BibTeX</button>
-        <pre style="margin:0;white-space:pre-wrap;"><code id="bibtex-code"></code></pre>
-      </div>
     </div>
   </section>
 
