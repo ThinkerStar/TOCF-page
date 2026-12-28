@@ -25,11 +25,12 @@ python3 -m http.server 8090
    /home/user/gzh/algosim/.venv/bin/python tools/replay_robodojo_videos.py
    python3 tools/build_traces.py
    ```
-3. **Re-render a single showcase video or the full video suite with original BGM (CPU-only, 0 GPU usage)**:
+3. **Re-render showcase videos, BGM, or the narrated English overview video (CPU-only, 0 GPU usage)**:
    ```bash
    python3 tools/render_videos.py --only real_r1_modeC
    python3 tools/render_videos.py --group reels
    python3 tools/make_bgm.py --mux-all
+   python3 tools/render_narrated_overview.py
    ```
 4. **De-anonymizing for camera-ready release**:
    - Update `meta.anonymous_mode`, `meta.authors`, `meta.affiliations`, and `meta.links` in `tools/sync_from_paper.py` (or directly in `data/site_data.json`).

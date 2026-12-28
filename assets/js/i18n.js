@@ -11,10 +11,10 @@ export const I18N = {
     nav_results: "Results",
 
     btn_paper: "Paper (PDF Soon)",
-    btn_video: "Watch 2-Min Video",
+    btn_video: "Watch Narrated Video",
     btn_code: "Inspect Compiled Code",
     btn_race: "Watch Speed Race",
-    teaser_watch_full: "Watch Full 2-Min Overview",
+    teaser_watch_full: "Watch Narrated Overview (Subtitles)",
     teaser_sound_off: "Music Off",
     teaser_sound_on: "Music On",
 
@@ -98,10 +98,10 @@ export const I18N = {
     nav_results: "实验数据",
 
     btn_paper: "论文 PDF（待放）",
-    btn_video: "看 2 分钟演示视频",
+    btn_video: "看英文讲解视频（带字幕）",
     btn_code: "看编译出来的代码",
     btn_race: "看真机速度对比",
-    teaser_watch_full: "观看完整 2 分钟介绍",
+    teaser_watch_full: "观看英文配音讲解（带字幕）",
     teaser_sound_off: "开启音乐",
     teaser_sound_on: "音乐已开",
 
