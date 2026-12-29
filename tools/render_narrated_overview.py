@@ -66,10 +66,10 @@ STAGE_X = (W - STAGE_W) // 2
 TTS_BIN = SITE_ROOT / "work/tts_venv/bin/edge-tts"
 NARR_DIR = SITE_ROOT / "work/narration"
 VOICE_NAME = "en-US-AndrewNeural"
-VOICE_RATE = "-5%"  # Calm, natural, unhurried academic keynote pacing (~140 WPM)
+VOICE_RATE = "+2%"  # Crisp, natural, unhurried academic keynote pacing (~152 WPM)
 
 # ------------------------------------------------------------------------------
-# Narrated Scene & Cue Script (~3 min 15 s total, calm unhurried pacing)
+# Narrated Scene & Cue Script (~2 min 35 s total, crisp well-paced delivery)
 # Separate spoken text (for crisp TTS pronunciation) and subtitle lines (2 lines max)
 # ------------------------------------------------------------------------------
 SCENES: list[dict[str, Any]] = [
@@ -77,8 +77,8 @@ SCENES: list[dict[str, Any]] = [
         "id": "s01_title",
         "chapter": "TOCF · OVERVIEW",
         "accent": "blue",
-        "lead_in": 0.9,
-        "tail_pad": 0.7,
+        "lead_in": 0.6,
+        "tail_pad": 0.55,
         "visual": {
             "kind": "card",
             "kicker": "TEACH ONCE, COMPILE FOREVER  ·  SYSTEM 2 · 1 · 0",
@@ -90,19 +90,10 @@ SCENES: list[dict[str, Any]] = [
         "cues": [
             {
                 "id": "c01",
-                "speech": "We present T O C F, Teach Once, Compile Forever: turning repeated V L M supervision of a frozen V L A policy into fast local code.",
+                "speech": "We present T O C F, Teach Once, Compile Forever: turning repeated V L M supervision of a frozen V L A into fast local code, keeping large-model reasoning without slowing control.",
                 "sub": [
-                    "We present TOCF (Teach Once, Compile Forever): turning",
+                    "We present TOCF (Teach Once, Compile Forever): compiling",
                     "repeated VLM supervision of a frozen VLA into fast local code.",
-                ],
-                "gap_after": 0.55,
-            },
-            {
-                "id": "c02",
-                "speech": "Our goal is simple: keep large-model reasoning and recovery, without slowing down real-time robot control.",
-                "sub": [
-                    "Our goal is simple: keep large-model reasoning and recovery,",
-                    "without slowing down real-time robot control.",
                 ],
                 "gap_after": 0.0,
             },
@@ -112,8 +103,8 @@ SCENES: list[dict[str, Any]] = [
         "id": "s02_motivation",
         "chapter": "01 · MOTIVATION",
         "accent": "red",
-        "lead_in": 0.5,
-        "tail_pad": 0.8,
+        "lead_in": 0.35,
+        "tail_pad": 0.55,
         "visual": {
             "kind": "clip",
             "source": str(OUT_VID / "real_r1_race_F_vs_B.mp4"),
@@ -121,29 +112,20 @@ SCENES: list[dict[str, Any]] = [
         },
         "cues": [
             {
+                "id": "c02",
+                "speech": "Fast policies like pi zero point five still make recurring physical and semantic mistakes, yet three quarters of per-chunk V L M calls simply confirm what the robot already proposed.",
+                "sub": [
+                    "Fast VLAs like π0.5 still make recurring mistakes, yet three quarters",
+                    "of per-chunk VLM calls merely confirm what π0.5 already proposed.",
+                ],
+                "gap_after": 0.38,
+            },
+            {
                 "id": "c03",
-                "speech": "Fast policies like pi zero point five act smoothly at high frequency, yet still make recurring physical and semantic mistakes.",
+                "speech": "Checking every boundary turns a one-minute task into over ten minutes of waiting. T O C F removes this bottleneck.",
                 "sub": [
-                    "Fast VLAs like π0.5 act smoothly at high frequency,",
-                    "yet still make recurring physical and semantic mistakes.",
-                ],
-                "gap_after": 0.55,
-            },
-            {
-                "id": "c04",
-                "speech": "Reviewing every chunk with a V L M teacher catches these faults, but three quarters of those calls simply confirm what the robot already proposed.",
-                "sub": [
-                    "Always-on VLM review catches faults, yet three quarters",
-                    "of those calls merely confirm what π0.5 already proposed.",
-                ],
-                "gap_after": 0.55,
-            },
-            {
-                "id": "c05",
-                "speech": "That turns a one-minute task into over ten minutes of waiting. T O C F removes this bottleneck.",
-                "sub": [
-                    "That turns a 1-minute task into over 10 minutes of waiting—",
-                    "TOCF eliminates this latency bottleneck.",
+                    "Checking every chunk turns a 1-minute task into over",
+                    "10 minutes of waiting—TOCF removes this bottleneck.",
                 ],
                 "gap_after": 0.0,
             },
@@ -153,41 +135,30 @@ SCENES: list[dict[str, Any]] = [
         "id": "s03_framework",
         "chapter": "02 · SYSTEM 2 · 1 · 0",
         "accent": "blue",
-        "lead_in": 0.55,
-        "tail_pad": 0.75,
+        "lead_in": 0.35,
+        "tail_pad": 0.50,
         "visual": {
             "kind": "figure",
             "path": str(SITE_ROOT / "media/figures/fig1_teaser_overview.webp"),
             "header_left": "02 · ONLINE LOOP: SYSTEM 2 · 1 · 0",
             "header_right": "Frozen π0.5  ·  Sub-2 ms Local Guards  ·  Sparse VLM",
-            "zoom_from": 1.00,
-            "zoom_to": 1.035,
         },
         "cues": [
             {
-                "id": "c06",
-                "speech": "T O C F inserts a deterministic System zero layer between frozen pi zero point five as System one, and a V L M teacher as System two.",
+                "id": "c04",
+                "speech": "T O C F inserts a deterministic System zero layer between frozen pi zero point five and a V L M teacher, checking cameras and kinematics in under two milliseconds without touching policy weights.",
                 "sub": [
-                    "TOCF places a deterministic System 0 layer between",
-                    "frozen π0.5 (System 1) and a VLM teacher (System 2).",
+                    "TOCF places a deterministic System 0 layer between frozen π0.5",
+                    "and a VLM teacher, checking sensors in <2 ms without editing weights.",
                 ],
-                "gap_after": 0.55,
+                "gap_after": 0.38,
             },
             {
-                "id": "c07",
-                "speech": "Online, lightweight Python guards check onboard cameras and kinematics in under two milliseconds, without touching policy weights.",
+                "id": "c05",
+                "speech": "Known faults trigger bounded local skills at zero API cost, reserving the V L M for uncertainty, stalls, or sparse checks.",
                 "sub": [
-                    "Online, lightweight Python guards check cameras and kinematics",
-                    "in under 2 ms—without modifying policy weights.",
-                ],
-                "gap_after": 0.55,
-            },
-            {
-                "id": "c08",
-                "speech": "Known mistakes trigger bounded local skills at zero API cost, while the V L M steps in only when uncertainty persists, progress stalls, or a sparse check expires.",
-                "sub": [
-                    "Known mistakes trigger bounded local skills at zero API cost;",
-                    "Tier 3 calls the VLM only on uncertainty, stalls, or sparse checks.",
+                    "Known faults trigger bounded local skills at zero API cost,",
+                    "reserving the VLM for uncertainty, stalls, or sparse checks.",
                 ],
                 "gap_after": 0.0,
             },
@@ -197,41 +168,21 @@ SCENES: list[dict[str, Any]] = [
         "id": "s04_compiler",
         "chapter": "03 · FIVE-GATE COMPILER",
         "accent": "violet",
-        "lead_in": 0.55,
-        "tail_pad": 0.75,
+        "lead_in": 0.35,
+        "tail_pad": 0.50,
         "visual": {
             "kind": "figure",
             "path": str(SITE_ROOT / "media/figures/fig3_system_architecture.webp"),
             "header_left": "03 · OFFLINE COMPILATION & FIVE-GATE FILTER",
             "header_right": "Deploy  →  Compile  →  Reuse (Zero Manual Sim Edits)",
-            "zoom_from": 1.00,
-            "zoom_to": 1.035,
         },
         "cues": [
             {
-                "id": "c09",
-                "speech": "Instead of writing fragile controllers from scratch, an offline coding agent learns strictly from teacher logs, preserving the V L A's dexterity.",
+                "id": "c06",
+                "speech": "Offline, a coding agent compiles logged teacher fixes into Python code while preserving V L A dexterity, and five validation gates block bad patches before reuse.",
                 "sub": [
-                    "Instead of writing fragile controllers from scratch, an offline",
-                    "compiler learns from teacher logs while preserving VLA dexterity.",
-                ],
-                "gap_after": 0.55,
-            },
-            {
-                "id": "c10",
-                "speech": "Because even strong teachers sometimes make bad edits, every candidate update must clear five validation gates: provenance, unit tests, replay scope, full validation, and safety.",
-                "sub": [
-                    "Every candidate update must clear five validation gates:",
-                    "provenance, unit tests, replay scope, full validation, and safety.",
-                ],
-                "gap_after": 0.55,
-            },
-            {
-                "id": "c11",
-                "speech": "This prevents bad patches from polluting the library, turning repeated fixes into compact, auditable code reused across future runs.",
-                "sub": [
-                    "Gating prevents library pollution, turning repeated fixes",
-                    "into compact, auditable code reused across future runs.",
+                    "Offline, a coding agent compiles teacher logs into Python code,",
+                    "and five validation gates block bad patches before reuse.",
                 ],
                 "gap_after": 0.0,
             },
@@ -241,41 +192,41 @@ SCENES: list[dict[str, Any]] = [
         "id": "s05_sim_memory",
         "chapter": "04 · SIMULATION & MEMORY",
         "accent": "blue",
-        "lead_in": 0.5,
-        "tail_pad": 0.75,
+        "lead_in": 0.35,
+        "tail_pad": 0.55,
         "visual": {
             "kind": "clip_seq",
             "clips": [
-                {"source": str(OUT_VID / "sim_cover_blocks.mp4"), "weight": 0.34},
+                {"source": str(OUT_VID / "sim_cover_blocks.mp4"), "weight": 0.32},
                 {"source": str(OUT_VID / "sim_compare_cover_F_vs_D.mp4"), "weight": 0.36},
-                {"source": str(OUT_VID / "sim_general_pickup.mp4"), "weight": 0.30},
+                {"source": str(OUT_VID / "sim_general_pickup.mp4"), "weight": 0.32},
             ],
         },
         "cues": [
             {
-                "id": "c12",
+                "id": "c07",
                 "speech": "Across four bimanual Robo-Dojo tasks, T O C F clearly outperforms frozen pi zero point five and five active baselines.",
                 "sub": [
                     "Across four bimanual RoboDojo tasks, TOCF clearly outperforms",
                     "frozen π0.5 and five active supervision baselines.",
                 ],
-                "gap_after": 0.55,
+                "gap_after": 0.38,
             },
             {
-                "id": "c13",
-                "speech": "Here is a key advantage over uncertainty triggers. On Cover Blocks, uncertainty methods react only after bowls hide the blocks, when the layout is already lost.",
+                "id": "c08",
+                "speech": "Unlike uncertainty triggers that react only after bowls hide the blocks, T O C F compiles working-memory and open-vocabulary guards that track targets from step zero.",
                 "sub": [
-                    "Key advantage: uncertainty triggers react after bowls hide",
-                    "the blocks, when the initial layout is already lost.",
+                    "Unlike uncertainty triggers that fire after bowls hide the blocks,",
+                    "TOCF tracks working memory and targets from step 0.",
                 ],
-                "gap_after": 0.55,
+                "gap_after": 0.38,
             },
             {
-                "id": "c14",
-                "speech": "T O C F tracks working memory and open-vocabulary targets from step zero, cutting V L M calls by over eighty five percent and wait time by nearly fifteen times.",
+                "id": "c09",
+                "speech": "This cuts V L M calls by over eighty five percent and wait time by nearly fifteen times compared with always-on review.",
                 "sub": [
-                    "TOCF tracks memory and targets from step 0—cutting VLM calls",
-                    "by over 85% and wait time by nearly 15× vs. always-on review.",
+                    "This cuts VLM calls by over 85% and wait time",
+                    "by nearly 15× compared with always-on review.",
                 ],
                 "gap_after": 0.0,
             },
@@ -285,8 +236,8 @@ SCENES: list[dict[str, Any]] = [
         "id": "s06_transfer",
         "chapter": "05 · ZERO-SHOT TRANSFER",
         "accent": "teal",
-        "lead_in": 0.5,
-        "tail_pad": 0.75,
+        "lead_in": 0.35,
+        "tail_pad": 0.55,
         "visual": {
             "kind": "clip_seq",
             "clips": [
@@ -305,17 +256,17 @@ SCENES: list[dict[str, Any]] = [
         },
         "cues": [
             {
-                "id": "c15",
-                "speech": "Because System zero relies only on cameras, kinematics, and bounded offsets, compiled rim guards generalize zero-shot to unseen box-packing tasks at zero API cost.",
+                "id": "c10",
+                "speech": "Because System zero relies only on cameras and kinematics, generic rim guards generalize zero-shot to unseen box packing at zero API cost.",
                 "sub": [
                     "Because System 0 uses only sensors and kinematics, generic",
                     "rim guards generalize zero-shot to unseen box packing at $0.",
                 ],
-                "gap_after": 0.55,
+                "gap_after": 0.38,
             },
             {
-                "id": "c16",
-                "speech": "The same simulation library even transfers directly across different dual-arm robots onto real AgileX Piper X hardware, with zero real-world compilation.",
+                "id": "c11",
+                "speech": "The same simulation library even transfers directly across different dual-arm robots onto real Piper X hardware, with zero real compilation.",
                 "sub": [
                     "The same simulation library even transfers cross-embodiment",
                     "onto real AgileX PiPER X hardware with zero real compilation.",
@@ -328,8 +279,8 @@ SCENES: list[dict[str, Any]] = [
         "id": "s07_real_r1",
         "chapter": "06 · REAL ROBOT R1 (BIN-DROP)",
         "accent": "green",
-        "lead_in": 0.5,
-        "tail_pad": 0.75,
+        "lead_in": 0.35,
+        "tail_pad": 0.55,
         "visual": {
             "kind": "clip_seq",
             "clips": [
@@ -354,29 +305,29 @@ SCENES: list[dict[str, Any]] = [
         },
         "cues": [
             {
-                "id": "c17",
-                "speech": "On physical Piper X hardware, we ran over two hundred blind trials with zero human help. Running purely locally without any V L M calls, Mode C is up to sixteen times faster than always-on review.",
+                "id": "c12",
+                "speech": "In over two hundred blind Piper X trials with zero human help, local Mode C runs up to sixteen times faster than always-on review with zero V L M calls.",
                 "sub": [
                     "Across 200+ blind PiPER X trials with zero human help,",
                     "local zero-LLM Mode C runs up to 16× faster than Teacher B.",
                 ],
-                "gap_after": 0.55,
+                "gap_after": 0.38,
             },
             {
-                "id": "c18",
-                "speech": "On this layout, pure pi zero point five, latent visual monitoring, and periodic review all fail. T O C F catches the near-rim hover in under a millisecond and nudges the bottle in.",
+                "id": "c13",
+                "speech": "On this layout, pure pi zero point five, latent visual monitoring, and periodic review all fail, while T O C F catches the rim hover in under a millisecond and nudges the bottle in.",
                 "sub": [
-                    "Here A, G, and E all drop the bottle; TOCF detects the near-rim",
-                    "hover in under 1 ms and nudges it cleanly into the bin.",
+                    "Here A, G, and E all drop the bottle; TOCF detects the rim",
+                    "hover in <1 ms and nudges it cleanly into the bin.",
                 ],
-                "gap_after": 0.55,
+                "gap_after": 0.38,
             },
             {
-                "id": "c19",
-                "speech": "Local Mode C reaches ninety percent success at zero API cost, and adding sparse Tier three reaches one hundred percent.",
+                "id": "c14",
+                "speech": "Local Mode C reaches ninety percent on bin-drop, and sparse Tier three reaches one hundred percent.",
                 "sub": [
-                    "Zero-LLM Mode C reaches 90% on bin-drop at $0 API cost;",
-                    "enabling sparse Tier 3 raises success to 100%.",
+                    "Zero-LLM Mode C reaches 90% on bin-drop at $0 API cost,",
+                    "and sparse Tier 3 raises success to 100%.",
                 ],
                 "gap_after": 0.0,
             },
@@ -386,8 +337,8 @@ SCENES: list[dict[str, Any]] = [
         "id": "s08_real_r2",
         "chapter": "07 · REAL ROBOT R2 (3-RULE SORT)",
         "accent": "amber",
-        "lead_in": 0.5,
-        "tail_pad": 0.75,
+        "lead_in": 0.35,
+        "tail_pad": 0.55,
         "visual": {
             "kind": "clip_seq",
             "clips": [
@@ -402,7 +353,7 @@ SCENES: list[dict[str, Any]] = [
                     "llm_calls": 4,
                     "freeze": {
                         "at_frac": 0.48,
-                        "dur_s": 1.1,
+                        "dur_s": 0.9,
                         "box_norm": [0.45, 0.44, 0.62, 0.72],
                         "label": "SEMANTIC GUARD: Rule-A Slip → Reroute Carton to RED Bin",
                         "color": "amber",
@@ -425,7 +376,7 @@ SCENES: list[dict[str, Any]] = [
                     "llm_calls": 0,
                     "freeze": {
                         "at_frac": 0.78,
-                        "dur_s": 1.1,
+                        "dur_s": 0.9,
                         "box_norm": [0.34, 0.42, 0.50, 0.72],
                         "label": "0-LLM SEMANTIC GUARD → Local Reroute (0 API Calls)",
                         "color": "emerald",
@@ -441,17 +392,17 @@ SCENES: list[dict[str, Any]] = [
         },
         "cues": [
             {
-                "id": "c20",
-                "speech": "Three-rule sorting reveals a blind spot that latent visual monitors miss. When the policy slips back to an old habit, its motion still looks smooth in feature space, so neural monitors stay silent.",
+                "id": "c15",
+                "speech": "On three-rule sorting, slipping back to an old habit still looks smooth in feature space, so latent visual monitors stay silent.",
                 "sub": [
                     "On three-rule sorting, slipping back to an old habit looks",
                     "smooth in feature space—so latent visual monitors stay silent.",
                 ],
-                "gap_after": 0.55,
+                "gap_after": 0.38,
             },
             {
-                "id": "c21",
-                "speech": "T O C F checks the active rule and target basket in under a millisecond and reroutes locally. Local Mode C doubles the baselines, while three-tier F reaches eighty percent and pays back exploration in two to three episodes.",
+                "id": "c16",
+                "speech": "T O C F checks task rules directly and reroutes locally: Mode C doubles the baselines at sixty seven percent, while three-tier F reaches eighty percent with payback in two to three episodes.",
                 "sub": [
                     "TOCF checks task rules in <1 ms and reroutes locally: Mode C",
                     "doubles baselines (67%), F reaches 80%, payback in 2–3 runs.",
@@ -464,8 +415,8 @@ SCENES: list[dict[str, Any]] = [
         "id": "s09_closing",
         "chapter": "TOCF · SUMMARY",
         "accent": "emerald",
-        "lead_in": 0.6,
-        "tail_pad": 2.0,
+        "lead_in": 0.4,
+        "tail_pad": 1.6,
         "visual": {
             "kind": "card",
             "kicker": "TOCF  ·  TEACH ONCE, COMPILE FOREVER",
@@ -476,11 +427,11 @@ SCENES: list[dict[str, Any]] = [
         },
         "cues": [
             {
-                "id": "c22",
-                "speech": "Because T O C F never alters policy weights, stronger future V L A policies and V L M teachers plug straight in. Teach once, compile forever: fast, auditable supervision ready for real hardware.",
+                "id": "c17",
+                "speech": "Because policy weights stay untouched, stronger future V L As and V L Ms plug straight in. Teach once, compile forever.",
                 "sub": [
-                    "Because TOCF leaves policy weights untouched, stronger future",
-                    "VLAs and VLMs plug straight in—Teach Once, Compile Forever.",
+                    "Because policy weights stay untouched, stronger future VLAs",
+                    "and VLMs plug straight in—Teach Once, Compile Forever.",
                 ],
                 "gap_after": 0.0,
             },
@@ -777,52 +728,33 @@ def render_clip_fitted(mp4_path: Path, target_dur: float, t0: float = 0.0) -> li
 
 
 def render_figure_stage(vis: dict[str, Any], target_dur: float) -> list[np.ndarray]:
-    """Render a crisp publication figure on a clean bright editorial stage (1280x630) with gentle Ken-Burns zoom."""
+    """Render a rock-solid, 100% jitter-free publication figure on a clean editorial stage (1280x630)."""
     fig_im = Image.open(vis["path"]).convert("RGB")
-    base = Image.new("RGBA", (W, STAGE_H), (248, 250, 252, 255))
     top_bar = 62
-    pad_x, pad_b = 34, 16
-    scale = min((W - pad_x * 2) / fig_im.width, (STAGE_H - top_bar - pad_b) / fig_im.height)
+    pad_x, pad_b = 30, 14
+    panel_h = STAGE_H - top_bar
+    scale = min((W - pad_x * 2) / fig_im.width, (panel_h - pad_b) / fig_im.height)
     nw, nh = int(fig_im.width * scale), int(fig_im.height * scale)
-    fig_resized = fig_im.resize((nw, nh), Image.LANCZOS).convert("RGBA")
+    fig_resized = fig_im.resize((nw, nh), Image.LANCZOS)
 
-    # Pre-build header bar overlay
     hdr = Image.new("RGBA", (W, top_bar), (11, 17, 32, 255))
     hd = ImageDraw.Draw(hdr)
     draw_pill(hd, 24, 13, vis["header_left"], font_size=16, dot_color=PALETTE["blue"], border_color=PALETTE["blue"])
     draw_pill(hd, W - 24, 13, vis["header_right"], font_style="mono", font_size=13, align_right=True)
 
-    # Render gentle smooth zoom on the figure area
+    stage = Image.new("RGB", (W, STAGE_H), (248, 250, 252))
+    stage.paste(hdr.convert("RGB"), (0, 0))
+    stage.paste(fig_resized, ((W - nw) // 2, top_bar + (panel_h - nh) // 2))
+    frame = np.asarray(stage)
+
     n = max(1, int(round(target_dur * FPS)))
-    z0 = float(vis.get("zoom_from", 1.00))
-    z1 = float(vis.get("zoom_to", 1.03))
-
-    # Build clean full-resolution figure panel at 1.05x to avoid upscaling blur
-    panel_h = STAGE_H - top_bar
-    base_panel = Image.new("RGB", (W, panel_h), (248, 250, 252))
-    base_panel.paste(fig_resized.convert("RGB"), ((W - nw) // 2, (panel_h - nh) // 2))
-    panel_arr = np.asarray(base_panel)
-    hdr_arr = np.asarray(hdr.convert("RGB"))
-
-    frames: list[np.ndarray] = []
-    for i in range(n):
-        prog = i / max(1, n - 1)
-        z = z0 + (z1 - z0) * (0.5 - 0.5 * np.cos(np.pi * prog))
-        cw = int(round(W / z))
-        ch = int(round(panel_h / z))
-        x0 = (W - cw) // 2
-        y0 = (panel_h - ch) // 2
-        cropped = panel_arr[y0 : y0 + ch, x0 : x0 + cw]
-        zoomed = cv2.resize(cropped, (W, panel_h), interpolation=cv2.INTER_LINEAR)
-        frame = np.vstack([hdr_arr, zoomed])
-        frames.append(frame)
-    return frames
+    return [frame] * n
 
 
-def render_scene_stage(sc: dict[str, Any]) -> list[np.ndarray]:
-    """Build exact-duration stage frames for one scene (either 1280x630 or 1120x630 centered)."""
+def render_scene_stage(sc: dict[str, Any], extra_frames: int = 0) -> list[np.ndarray]:
+    """Build exact-duration stage frames for one scene (plus optional overlap frames for drift-free crossfades)."""
     vis = sc["visual"]
-    dur = float(sc["dur"])
+    dur = float(sc["dur"]) + extra_frames / FPS
     n_total = max(1, int(round(dur * FPS)))
     kind = vis["kind"]
 
@@ -964,20 +896,21 @@ def main() -> None:
     # 1. Master mixed audio (voice + smoothly ducked original BGM)
     master_wav = mix_voice_and_ducked_bgm(timeline_cues, total_dur)
 
-    # 2. Render all scene stages
+    # 2. Render all scene stages (add xf overlap frames to scenes after the first so crossfades cause 0.00s A/V drift!)
+    xf = 10
     print("\n[VIDEO] Rendering visual stages (CPU-only, 0 GPU)...", flush=True)
     scene_stages: list[tuple[dict[str, Any], list[np.ndarray]]] = []
-    for sc in timeline_scenes:
+    for si, sc in enumerate(timeline_scenes):
         print(f"  -> {sc['id']} ({sc['dur']:.1f}s)...", flush=True)
-        frames = render_scene_stage(sc)
+        frames = render_scene_stage(sc, extra_frames=(xf if si > 0 else 0))
         scene_stages.append((sc, frames))
 
     # 3. Stitch scenes with crisp 10-frame crossfades and burn exact time-synced cinema subtitles
+    # Use clean CRF without tight 1s VBV choking so static figures use pure P-skip blocks (0.00 jitter!)
     video_only = NARR_DIR / "overview_video_only.mp4"
-    enc = VideoEncoder(video_only, width=W, height=H, fps=FPS, crf=24, maxrate="680k", threads=8)
+    enc = VideoEncoder(video_only, width=W, height=H, fps=FPS, crf=24, maxrate=None, threads=8)
 
     # Flatten stage frames with crossfades while tracking exact time & chapter
-    xf = 10
     all_stage: list[tuple[np.ndarray, str, str]] = []
     for si, (sc, frames) in enumerate(scene_stages):
         ch = sc["chapter"]
