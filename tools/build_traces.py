@@ -52,9 +52,9 @@ def classify_tier(rec: dict[str, Any]) -> tuple[str, str]:
         return "tier2", f"Tier-2 Skill ({sk or mode})"
     if called:
         if mode in ("edit", "eef"):
-            return "tier3_edit", f"Tier-3 LLM ({mode})"
+            return "tier3_edit", f"Tier-3 VLM ({mode})"
         return "tier3_ok", "Tier-3 Heartbeat / Verify (OK)"
-    return "fast", "Tier-1 Fast Path (0 LLM)"
+    return "fast", "Tier-1 Nominal Path (0 VLM)"
 
 
 def build_real_trace(trace_id: str, session_name: str, meta: dict[str, Any], max_frames: int = 36) -> None:
@@ -315,11 +315,11 @@ def main() -> None:
         "real_r1_modeC_L1",
         "real_bottles_into_bin_review_then_execute_20261224_100541",
         {
-            "task_en": "Real Task R1 · Zero-LLM Mode C (Layout L1 · 0 Calls)",
+            "task_en": "Real Task R1 · Zero-VLM Mode C (Layout L1 · 0 Calls)",
             "task_zh": "真机任务 R1 · 零调用模式 C（布局 L1 · 0 次大模型）",
-            "instruction_en": "Drop both bottles into the 16 cm bin using only compiled L_r3 (0 LLM calls).",
+            "instruction_en": "Drop both bottles into the 16 cm bin using only compiled L_r3 (0 VLM calls).",
             "instruction_zh": "彻底关掉大模型，纯靠编译库 L_r3 把两只瓶子投进 16 厘米高桶。",
-            "highlight_en": "Zero LLM calls across all 27 chunks (68.2 s, 0.57 ms logic): 1 bin nudge and 2 rim lifts finish cleanly.",
+            "highlight_en": "Zero VLM calls across all 27 chunks (68.2 s, 0.57 ms logic): 1 bin nudge and 2 rim lifts finish cleanly.",
             "highlight_zh": "27 段全程 0 次调用大模型（耗时 68.2 秒，守卫 0.57 ms）：本地 1 次推入 + 2 次抬升直接搞定。",
         },
     )

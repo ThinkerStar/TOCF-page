@@ -63,7 +63,7 @@ export function initTracePlayer(root, tracesIndex, getLang) {
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;font-family:var(--font-mono);font-size:12px;">
             <span class="badge" style="background:rgba(34,197,94,0.18);color:#86efac;">${tr.success ? (lang === "zh" ? "✓ 原生成功" : "✓ NATIVE SUCCESS") : "✗ FAIL"}</span>
-            <span class="badge" style="background:rgba(59,130,246,0.18);color:#93c5fd;">LLM: ${tr.total_llm_calls}</span>
+            <span class="badge" style="background:rgba(59,130,246,0.18);color:#93c5fd;">VLM: ${tr.total_llm_calls}</span>
             <span class="badge" style="background:rgba(245,158,11,0.18);color:#fcd34d;">SKILLS: ${tr.total_skill_uses}</span>
             <span class="badge" style="background:rgba(255,255,255,0.1);color:#e2e8f0;">${tr.wall_clock_s}s</span>
           </div>
@@ -95,7 +95,7 @@ export function initTracePlayer(root, tracesIndex, getLang) {
             <div class="trace-kv"><span style="color:#94a3b8;">${lang === "zh" ? "意图守卫" : "Intent Guard"}</span><strong style="font-family:var(--font-mono);">${seg.guard_intent}</strong></div>
             <div class="trace-kv"><span style="color:#94a3b8;">${lang === "zh" ? "守卫延迟" : "Guard Latency"}</span><strong style="font-family:var(--font-mono);color:#fcd34d;">${seg.guard_ms != null ? seg.guard_ms + " ms" : "—"}</strong></div>
             <div class="trace-kv"><span style="color:#94a3b8;">${lang === "zh" ? "执行模式 / 步数" : "Mode / Steps"}</span><strong style="font-family:var(--font-mono);">${seg.mode} (${seg.steps})</strong></div>
-            <div class="trace-kv"><span style="color:#94a3b8;">${lang === "zh" ? "累计 LLM / 技能" : "Cum. LLM / Skills"}</span><strong style="font-family:var(--font-mono);">${seg.llm_cum} / ${seg.skill_cum}</strong></div>
+            <div class="trace-kv"><span style="color:#94a3b8;">${lang === "zh" ? "累计 VLM / 技能" : "Cum. VLM / Skills"}</span><strong style="font-family:var(--font-mono);">${seg.llm_cum} / ${seg.skill_cum}</strong></div>
             ${
               seg.skill_id
                 ? `<div style="margin-top:4px;padding:8px 10px;border-radius:8px;background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.35);font-family:var(--font-mono);font-size:11.5px;color:#bfdbfe;word-break:break-all;">

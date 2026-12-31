@@ -82,7 +82,7 @@ SCENES: list[dict[str, Any]] = [
         "visual": {
             "kind": "card",
             "kicker": "TEACH ONCE, COMPILE FOREVER  ·  SYSTEM 2 · 1 · 0",
-            "title": "TOCF: Compiling LLM Supervision\ninto Guards and Skills",
+            "title": "TOCF: Compiling VLM Supervision\ninto Failure Detectors and Recovery Skills",
             "subtitle": "Fast, Auditable Real-Time Supervision Without Modifying VLA Policy Weights",
             "pills": [("Frozen π0.5 + System 0", "blue"), ("5-Gate Compiler", "violet"), ("Sim & Real Hardware", "emerald")],
             "accent": "blue",
@@ -90,10 +90,10 @@ SCENES: list[dict[str, Any]] = [
         "cues": [
             {
                 "id": "c01",
-                "speech": "We present T O C F, Teach Once, Compile Forever: turning repeated V L M supervision of a frozen V L A into fast local code, keeping large-model reasoning without slowing control.",
+                "speech": "We present T O C F, Teach Once, Compile Forever: compiling repeated V L M supervision of a frozen V L A into fast local failure detectors and recovery skills, keeping large-model reasoning without slowing control.",
                 "sub": [
-                    "We present TOCF (Teach Once, Compile Forever): compiling",
-                    "repeated VLM supervision of a frozen VLA into fast local code.",
+                    "We present TOCF (Teach Once, Compile Forever): compiling VLM",
+                    "supervision into local failure detectors and recovery skills.",
                 ],
                 "gap_after": 0.0,
             },
@@ -113,9 +113,9 @@ SCENES: list[dict[str, Any]] = [
         "cues": [
             {
                 "id": "c02",
-                "speech": "Fast policies like pi zero point five still make recurring physical and semantic mistakes, yet three quarters of per-chunk V L M calls simply confirm what the robot already proposed.",
+                "speech": "Fast policies like pi zero point five still make recurring physical and semantic mistakes, yet over seventy percent of per-chunk V L M calls simply confirm what the robot already proposed.",
                 "sub": [
-                    "Fast VLAs like π0.5 still make recurring mistakes, yet three quarters",
+                    "Fast VLAs like π0.5 still make recurring mistakes, yet over 70%",
                     "of per-chunk VLM calls merely confirm what π0.5 already proposed.",
                 ],
                 "gap_after": 0.38,
@@ -223,10 +223,10 @@ SCENES: list[dict[str, Any]] = [
             },
             {
                 "id": "c09",
-                "speech": "This cuts V L M calls by over eighty five percent and wait time by nearly fifteen times compared with always-on review.",
+                "speech": "This cuts V L M calls by over eighty seven percent and wait time by nearly twelve times compared with always-on review.",
                 "sub": [
-                    "This cuts VLM calls by over 85% and wait time",
-                    "by nearly 15× compared with always-on review.",
+                    "This cuts VLM calls by over 87% and wait time",
+                    "by nearly 12× compared with always-on review.",
                 ],
                 "gap_after": 0.0,
             },
@@ -290,7 +290,7 @@ SCENES: list[dict[str, Any]] = [
                     "kind": "clean_real",
                     "source": str(EXT_CAM / "video13/task2_c/T2/L1.mp4"),
                     "trim_start": 0.8,
-                    "badge_text": "TOCF-Local Mode C (Real R1 · 0 LLM · L_r3)",
+                    "badge_text": "TOCF-Local Mode C (Real R1 · 0 VLM · L_r3)",
                     "badge_color": "teal",
                     "guard_ms": "0.57 ms",
                     "llm_calls": 0,
@@ -306,10 +306,10 @@ SCENES: list[dict[str, Any]] = [
         "cues": [
             {
                 "id": "c12",
-                "speech": "In over two hundred blind Piper X trials with zero human help, local Mode C runs up to sixteen times faster than always-on review with zero V L M calls.",
+                "speech": "In two hundred forty five paired blind Piper X trials with zero human help, local Mode C runs up to sixteen times faster than always-on review with zero V L M calls.",
                 "sub": [
-                    "Across 200+ blind PiPER X trials with zero human help,",
-                    "local zero-LLM Mode C runs up to 16× faster than Teacher B.",
+                    "Across 245 paired blind PiPER X trials with zero human help,",
+                    "local zero-VLM Mode C runs up to 16.1× faster than Teacher B.",
                 ],
                 "gap_after": 0.38,
             },
@@ -326,7 +326,7 @@ SCENES: list[dict[str, Any]] = [
                 "id": "c14",
                 "speech": "Local Mode C reaches ninety percent on bin-drop, and sparse Tier three reaches one hundred percent.",
                 "sub": [
-                    "Zero-LLM Mode C reaches 90% on bin-drop at $0 API cost,",
+                    "Zero-VLM Mode C reaches 90% on bin-drop at $0 API cost,",
                     "and sparse Tier 3 raises success to 100%.",
                 ],
                 "gap_after": 0.0,
@@ -369,16 +369,16 @@ SCENES: list[dict[str, Any]] = [
                     "kind": "clean_real",
                     "source": str(EXT_CAM / "video13/task1_c/ruleC/L1.mp4"),
                     "trim_start": 0.8,
-                    "badge_text": "TOCF-Local Mode C (Real R2 · Rule C · 0 LLM)",
+                    "badge_text": "TOCF-Local Mode C (Real R2 · Rule C · 0 VLM)",
                     "badge_color": "teal",
-                    "rule_strip": "RULE C (0 LLM): Carton→Blue  |  Bottle→Yellow  |  Block→Red",
+                    "rule_strip": "RULE C (0 VLM): Carton→Blue  |  Bottle→Yellow  |  Block→Red",
                     "guard_ms": "0.92 ms",
                     "llm_calls": 0,
                     "freeze": {
                         "at_frac": 0.78,
                         "dur_s": 0.9,
                         "box_norm": [0.34, 0.42, 0.50, 0.72],
-                        "label": "0-LLM SEMANTIC GUARD → Local Reroute (0 API Calls)",
+                        "label": "0-VLM SEMANTIC GUARD → Local Reroute (0 API Calls)",
                         "color": "emerald",
                     },
                     "pip": {
@@ -422,7 +422,7 @@ SCENES: list[dict[str, Any]] = [
             "kicker": "TOCF  ·  TEACH ONCE, COMPILE FOREVER",
             "title": "Fast, Auditable System 2 · 1 · 0 Control",
             "subtitle": "Frozen VLA Weights  ·  Five-Gate Compiled Python Code  ·  Plug-and-Play Future Models",
-            "pills": [("0-LLM C: 90% / 67%", "teal"), ("3-Tier F: 100% / 80%", "emerald"), ("Up to 16× Faster", "amber")],
+            "pills": [("0-VLM C: 90% / 67%", "teal"), ("3-Tier F: 100% / 80%", "emerald"), ("Up to 16.1× Faster", "amber")],
             "accent": "emerald",
         },
         "cues": [
@@ -672,7 +672,7 @@ def render_clean_real_frames(cfg: dict[str, Any], target_dur: float) -> list[np.
         b2 = draw_pill(draw, b1[0] - 8, 20, f"REAL {format_mmss(elapsed_real)}", font_style="mono", font_size=16, align_right=True)
         cur_llm = min(llm_total, int(round(prog * llm_total)))
         llm_col = PALETTE["green"] if cur_llm == 0 else PALETTE["amber"]
-        b3 = draw_pill(draw, b2[0] - 8, 20, f"LLM: {cur_llm}", font_style="mono", font_size=16, dot_color=llm_col, align_right=True)
+        b3 = draw_pill(draw, b2[0] - 8, 20, f"VLM: {cur_llm}", font_style="mono", font_size=16, dot_color=llm_col, align_right=True)
         if guard_ms:
             draw_pill(draw, b3[0] - 8, 20, f"GUARD {guard_ms}", font_style="mono", font_size=15, dot_color=PALETTE["amber"], align_right=True)
 

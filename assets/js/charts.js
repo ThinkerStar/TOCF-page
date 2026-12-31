@@ -1,4 +1,4 @@
-// Interactive SVG Charts & Paper Tables (aligned with main_g5.pdf — zero external CDNs, TOCF & Teacher B naming)
+// Interactive SVG Charts & Paper Tables (aligned with main_g7.pdf — zero external CDNs, unified n=60 & 245 real trials)
 
 let tooltipEl = null;
 function ensureTooltip() {
@@ -46,15 +46,15 @@ function renderSimParetoChart(sim, lang) {
     const x = xOf(xv);
     grid += `<text x="${x}" y="${H - 22}" text-anchor="middle" font-size="11" fill="#64748b" font-family="var(--font-mono)">${xv}</text>`;
   }
-  grid += `<text x="${padL + cw / 2}" y="${H - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${lang === "zh" ? "平均每局调用大模型次数 ↓" : "Mean LLM Calls / Episode ↓"}</text>`;
+  grid += `<text x="${padL + cw / 2}" y="${H - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${lang === "zh" ? "平均每局调用 VLM 次数 ↓" : "Mean VLM Calls / Episode ↓"}</text>`;
 
-  const tb = sim.teacher_b_subset.B;
+  const tb = sim.teacher_b_n60;
   const yCeil = yOf(tb.sr);
   grid += `<line x1="${padL}" y1="${yCeil}" x2="${W - padR}" y2="${yCeil}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 4"/>`;
-  grid += `<text x="${W - padR - 4}" y="${yCeil - 6}" text-anchor="end" font-size="10.5" fill="#475569" font-style="italic">Teacher B Ceiling (${tb.sr}%, n=24)</text>`;
+  grid += `<text x="${W - padR - 4}" y="${yCeil - 6}" text-anchor="end" font-size="10.5" fill="#475569" font-style="italic">Teacher B Ceiling (${tb.sr}%, n=60)</text>`;
 
-  grid += `<line x1="${xOf(7.8)}" y1="${yOf(77.5)}" x2="${xOf(43.5)}" y2="${yOf(77.5)}" stroke="#228652" stroke-width="2"/>`;
-  grid += `<text x="${xOf(25.6)}" y="${yOf(79.2)}" text-anchor="middle" font-size="11" font-weight="800" fill="#228652">−85.5% Calls · 14.9× Less Wait (vs. B)</text>`;
+  grid += `<line x1="${xOf(7.8)}" y1="${yOf(83.5)}" x2="${xOf(46.8)}" y2="${yOf(83.5)}" stroke="#228652" stroke-width="2"/>`;
+  grid += `<text x="${xOf(27.3)}" y="${yOf(85.2)}" text-anchor="middle" font-size="11" font-weight="800" fill="#228652">−${tb.f_calls_saved_pct}% VLM Calls · ${tb.f_wait_speedup_x}× Less Wait (vs. B)</text>`;
 
   const colorMap = { A: "#64748b", "G+": "#a855f7", G: "#8b5cf6", E: "#eab308", C: "#14b8a6", D: "#f97316", F: "#245fa0", B: "#0f172a" };
   const allPts = [...sim.main_table, tb];
@@ -66,17 +66,17 @@ function renderSimParetoChart(sim, lang) {
     const tip = `<strong>${m.grp} · ${lang === "zh" ? m.name_zh : m.name_en}</strong><br/>Success: ${m.sr}% (${m.wins}/${m.n}) · Score: ${m.score}<br/>Calls/ep: ${m.calls} · Wait: ${m.wait_s}s · Cost: $${m.cost.toFixed(3)}`;
     pts += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="2" data-tip="${tip.replace(/"/g, "&quot;")}"/>`;
     const offsets = {
-      A: [9, 4], C: [9, -9], G: [9, 13], E: [-14, -10], D: [10, -8], "G+": [9, 5], F: [12, -8], B: [-58, 17],
+      A: [9, 4], C: [9, -9], G: [9, 13], E: [-14, -10], D: [10, -8], "G+": [9, 5], F: [12, -8], B: [-72, 18],
     };
     const [dx, dy] = offsets[m.grp] || [8, -8];
-    const lbl = m.ours ? "F (Ours · 58.3%)" : m.teacher_b ? "Teacher B*" : m.grp;
+    const lbl = m.ours ? "F (Ours · 58.3%)" : m.teacher_b ? "Teacher B (n=60)" : m.grp;
     pts += `<text x="${x + dx}" y="${y + dy}" font-size="${m.ours ? "12" : "10.8"}" font-weight="${m.ours ? "800" : "700"}" fill="${col}">${lbl}</text>`;
   });
 
   return `
     <div class="chart-card">
-      <h4 class="chart-title">${lang === "zh" ? "四任务仿真：成功率与大模型调用次数（每组 60 局，*B 为 24 局）" : "Four-Task Simulation: Success vs. LLM Calls (60 runs; *B: 24)"}</h4>
-      <p class="chart-sub">${lang === "zh" ? "TOCF F (L4) 做到 58.3%（每局约 6 次调用、$0.15），比五种活跃基线高 13.3 到 16.7 个百分点" : "TOCF F reaches 58.3% at 6.0 calls ($0.15), well above pure π0.5 and all five active baselines"}</p>
+      <h4 class="chart-title">${lang === "zh" ? "四任务仿真：成功率与 VLM 调用次数（全部 8 组均 60 局）" : "Four-Task Simulation: Success vs. VLM Calls (All 8 Groups · n=60)"}</h4>
+      <p class="chart-sub">${lang === "zh" ? "TOCF F (L4) 做到 58.3%（每局约 6 次调用、$0.15），比 Teacher B 少调 87.5%、等待少 11.8 倍" : "TOCF F reaches 58.3% at 6.0 calls ($0.15), cutting calls by 87.5% and wait by 11.8× vs. Teacher B"}</p>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${grid}${pts}</svg>
     </div>
   `;
@@ -125,18 +125,18 @@ function renderRealBarChart(real, lang) {
     bars += `<text x="${x2 + barW / 2}" y="${y2 - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${isModeC ? "#0d9488" : "#cc6618"}">${Math.round(d2.sr)}%</text>`;
 
     bars += `<text x="${cx}" y="${H - 34}" text-anchor="middle" font-size="12" font-weight="${isOurs || isModeC ? "800" : "700"}" fill="${isOurs ? "#245fa0" : isModeC ? "#0284c7" : "#0f172a"}">${g}</text>`;
-    const shortLbl = { A: "π0.5", G: "LVM", E: "Per.", S2R: "S2R", C: "0-LLM", F: "Ours", B: "Teacher" }[g];
+    const shortLbl = { A: "π0.5", G: "LVM", E: "Per.", S2R: "S2R", C: "0-VLM", F: "Ours", B: "Teacher" }[g];
     bars += `<text x="${cx}" y="${H - 18}" text-anchor="middle" font-size="10" fill="#64748b">${shortLbl}</text>`;
   });
 
   return `
     <div class="chart-card">
-      <h4 class="chart-title">${lang === "zh" ? "双臂 PiPER X 真机盲测（211 局 · 含零调用模式 C）" : "Dual-Arm PiPER X Blind Trials (211 Runs · Modes C & F)"}</h4>
-      <p class="chart-sub">${lang === "zh" ? "本地零调用模式 C 做到 90%/67%（快 7.6–15.9 倍）；三层 F 做到 100%/80%，对 A/E/G 零配对败场" : "Zero-LLM mode C hits 90%/67% (7.6×–15.9× faster); 3-Tier F hits 100%/80% with zero paired losses to A, E, and G"}</p>
+      <h4 class="chart-title">${lang === "zh" ? "双臂 PiPER X 真机全配对盲测（245 局 · 含零调用模式 C）" : "Dual-Arm PiPER X Paired Blind Trials (245 Runs · Modes C & F)"}</h4>
+      <p class="chart-sub">${lang === "zh" ? "本地零 VLM 模式 C 做到 90%/67%（快 8.5–16.1 倍）；三层 F 做到 100%/80%，对 A/G/E/S2R 零配对败场" : "Zero-VLM mode C hits 90%/67% (8.5×–16.1× faster); 3-Tier F hits 100%/80% with zero paired losses to A, G, E, and S2R"}</p>
       <div style="display:flex;gap:14px;font-size:12px;margin-bottom:8px;flex-wrap:wrap;">
-        <span><i style="color:#245fa0;">■</i> Task R1 (Bin-Drop, n=115)</span>
-        <span><i style="color:#cc6618;">■</i> Task R2 (3-Rule Sort, n=96)</span>
-        <span><i style="color:#0284c7;">■</i> ${lang === "zh" ? "模式 C 零调用（90% / 67%）" : "Mode C 0-LLM (90% / 67%)"}</span>
+        <span><i style="color:#245fa0;">■</i> Task R1 (Bin-Drop, n=140)</span>
+        <span><i style="color:#cc6618;">■</i> Task R2 (3-Rule Sort, n=105)</span>
+        <span><i style="color:#0284c7;">■</i> ${lang === "zh" ? "模式 C 零 VLM（90% / 67%）" : "Mode C 0-VLM (90% / 67%)"}</span>
       </div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${grid}${bars}</svg>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
@@ -187,7 +187,7 @@ function renderAmortizationAndLatency(sim, lat, lang) {
 
   const latItems = [
     { label_en: "Python Guard Logic (Hardware R1 / R2)", label_zh: "Python 守卫判断（真机 R1 / R2）", ms: 0.77, txt: "0.57–0.94 ms", color: "#228652" },
-    { label_en: "Python Guard Logic (Sim L4 · 22 guards)", label_zh: "Python 守卫判断（仿真 L4 · 22 个）", ms: lat.sim_guard_l4_ms, txt: "1.36 ms", color: "#167c8a" },
+    { label_en: "Python Guard Logic (Sim L4 · 22 guards)", label_zh: "Python 守卫判断（仿真 L4 · 22 个）", ms: lat.sim_guard_l4_ms, txt: "1.38 ms", color: "#167c8a" },
     { label_en: "Hardware Boundary (π0.5 ∥ DINO-tiny)", label_zh: "真机并行总耗时（π0.5 ∥ DINO）", ms: lat.real_parallel_ms, txt: "~167 ms (<2 ms overhead)", color: "#245fa0" },
     { label_en: "Sim Boundary (π0.5 ∥ 3-View DINO)", label_zh: "仿真并行总耗时（π0.5 ∥ 三视角 DINO）", ms: simB.parallel_total_ms?.mean || 332.3, txt: "332 ms (>50× faster than VLM)", color: "#6a3ea5" },
     { label_en: "One VLM Teacher Call (System 2)", label_zh: "调用一次大模型（System 2）", ms: 17000, txt: "14–20 s", color: "#bc3434" },
@@ -226,7 +226,7 @@ function renderAmortizationAndLatency(sim, lat, lang) {
         </div>
         <div style="background:var(--blue-soft);border:1px solid #bfdbfe;padding:9px 10px;border-radius:10px;">
           <div style="font-size:10px;color:var(--blue);font-weight:700;">${lang === "zh" ? "仿真回本" : "SIM PAYBACK"}</div>
-          <div style="font-size:16px;font-weight:900;color:var(--blue);">~10 / ~77 eps</div>
+          <div style="font-size:16px;font-weight:900;color:var(--blue);">~${am.sim_synth_breakeven_eps || 14} / ~${am.sim_calls_breakeven_eps || 70} eps</div>
           <div style="font-size:10.5px;color:var(--ink-secondary);">2.6h synth / 2,952c</div>
         </div>
         <div style="background:var(--teal-soft);border:1px solid #99f6e4;padding:9px 10px;border-radius:10px;">
@@ -261,17 +261,16 @@ export function initResultsSection(root, data, getLang, openLightbox) {
         </div>
       `;
     } else if (activeTab === "tables") {
-      const tb = data.simulation.teacher_b_subset.B;
-      const f24 = data.simulation.teacher_b_subset.F;
+      const tb = data.simulation.teacher_b_n60;
       content = `
         <div style="display:flex;flex-direction:column;gap:30px;">
-          <!-- Table I: Main 4-Task Simulation -->
+          <!-- Table I: Unified 8-Group Main 4-Task Simulation (n=60 across ALL 8 groups) -->
           <div>
             <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;">
-              ${lang === "zh" ? "表 I · RoboDojo 四任务测试集结果（每组 60 局；底部为与 Teacher B 配对的 24 局子集）" : "Table I · Four-Task RoboDojo Test Results (60 Runs / Method; Bottom: 24-Run Teacher B Subset)"}
+              ${lang === "zh" ? "表 I · RoboDojo 四任务测试集结果（全部 8 组均完成 60 局配对评测）" : "Table I · Four-Task RoboDojo Test Results (60 Paired Runs Across All 8 Groups)"}
             </h3>
             <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted);">
-              ${lang === "zh" ? "所有用到大模型的仿真方法都共用同一个有状态 GPT-6.3 Astra 在线教师。右列给出 F 对每一行的配对胜负与 McNemar p 值。" : "All LLM-assisted methods share the same stateful GPT-6.3 Astra online teacher. The right column gives paired win–loss counts for F against each row (McNemar p)."}
+              ${lang === "zh" ? "所有 VLM 组均共用同一个有状态 GPT-6.3 Astra 在线教师。F 相对逐段教师 B 减少 87.5% VLM 调用、等待缩减 11.8 倍、API 成本降 82.6%。右列为 F 对各行的配对胜负与 McNemar p 值。" : "All VLM-assisted methods share the same stateful GPT-6.3 Astra online teacher. Relative to Teacher B (n=60), F cuts calls by 87.5%, wait by 11.8×, and API cost by 82.6%. Right column: paired W–L (McNemar p)."}
             </p>
             <div class="table-wrap">
               <table class="pub-table">
@@ -284,7 +283,7 @@ export function initResultsSection(root, data, getLang, openLightbox) {
                     <th class="num">Bottles / Classify / Cover / Pickup</th>
                     <th class="num">Calls</th>
                     <th class="num">Skills</th>
-                    <th class="num">Wait (s)</th>
+                    <th class="num">VLM Wait (s)</th>
                     <th class="num">Cost</th>
                     <th class="num">F vs Row (p)</th>
                   </tr>
@@ -308,50 +307,38 @@ export function initResultsSection(root, data, getLang, openLightbox) {
                     )
                     .join("")}
                   <tr style="background:#f8fafc;border-top:2px solid var(--border-mid);">
-                    <td style="font-family:var(--font-mono);font-weight:800;">F*</td>
-                    <td>${lang === "zh" ? "TOCF 3-Tier（24 局配对子集）" : "TOCF 3-Tier (24-run paired subset)"}</td>
-                    <td class="num"><strong>${f24.sr.toFixed(1)} (${f24.wins}/24)</strong></td>
-                    <td class="num">${f24.score.toFixed(1)}</td>
-                    <td class="num">6/6 · 2/6 · 3/6 · 3/6</td>
-                    <td class="num"><strong>${f24.calls.toFixed(2)} (−${f24.calls_saved_pct}%)</strong></td>
-                    <td class="num">${f24.skills.toFixed(2)}</td>
-                    <td class="num"><strong>${f24.wait_s.toFixed(1)} (${f24.wait_speedup_x}×)</strong></td>
-                    <td class="num">$${f24.cost.toFixed(3)}</td>
-                    <td class="num">vs B</td>
-                  </tr>
-                  <tr>
-                    <td style="font-family:var(--font-mono);font-weight:800;">B*</td>
+                    <td style="font-family:var(--font-mono);font-weight:800;">${tb.grp}</td>
                     <td>${lang === "zh" ? tb.name_zh : tb.name_en}</td>
-                    <td class="num">${tb.sr.toFixed(1)} (${tb.wins}/24)</td>
+                    <td class="num">${tb.sr.toFixed(1)} [${tb.ci[0]}, ${tb.ci[1]}]</td>
                     <td class="num">${tb.score.toFixed(1)}</td>
                     <td class="num">${tb.tasks_counts.join(" · ")}</td>
                     <td class="num">${tb.calls.toFixed(2)}</td>
                     <td class="num">0.00</td>
                     <td class="num">${tb.wait_s.toFixed(1)}</td>
                     <td class="num">$${tb.cost.toFixed(3)}</td>
-                    <td class="num">Teacher B</td>
+                    <td class="num">${tb.wl_p}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <!-- Table II: Guard Accuracy & Speed L0 -> L4 -->
+          <!-- Table II: Simplified Guard Accuracy & Runtime L0 -> L4 (2,898 unseen Teacher B chunks) -->
           <div>
             <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;">
-              ${lang === "zh" ? "表 II · 守卫离线准确度与速度（L0→L4，1,076 条未见 Teacher B 片段）" : "Table II · Offline Guard Accuracy and Speed (L0→L4 on 1,076 Unseen Teacher B Segments)"}
+              ${lang === "zh" ? "表 II · 守卫离线准确度与耗时（L0→L4，全部 2,898 条未见 Teacher B 片段 / 52 个异常局）" : "Table II · Offline Guard Accuracy & Runtime (L0→L4 on All 2,898 Unseen Teacher B Chunks)"}
             </h3>
             <div class="table-wrap">
               <table class="pub-table">
                 <thead>
                   <tr>
-                    <th>${lang === "zh" ? "库版本 / 守卫类型" : "Library / Guard Type"}</th>
+                    <th>${lang === "zh" ? "库版本" : "Library"}</th>
+                    <th class="num">#G</th>
                     <th class="num">Recall ↑</th>
-                    <th class="num">Precision ↑</th>
+                    <th class="num">Prec. ↑</th>
                     <th class="num">FAR ↓</th>
-                    <th class="num">Pre-Irrec. ↑</th>
-                    <th class="num">Delay (Mean/Med)</th>
-                    <th class="num">Logic (ms) ↓</th>
+                    <th class="num">${lang === "zh" ? "提前拦住 (Early Catch) ↑" : "Early Catch ↑"}</th>
+                    <th class="num">Time (ms) ↓</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -360,11 +347,11 @@ export function initResultsSection(root, data, getLang, openLightbox) {
                       (g) => `
                     <tr class="${g.ours ? "row-ours" : ""}">
                       <td>${lang === "zh" ? g.label_zh : g.label_en}</td>
+                      <td class="num">${g.n_guards}</td>
                       <td class="num">${g.rec.toFixed(1)}%</td>
-                      <td class="num">${g.prec.toFixed(1)}%</td>
+                      <td class="num">${g.prec != null ? g.prec.toFixed(1) + "%" : "—"}</td>
                       <td class="num">${g.far.toFixed(2)}%</td>
-                      <td class="num">${g.pre_irrec != null ? g.pre_irrec.toFixed(1) + "%" : "—"}</td>
-                      <td class="num">${g.delay}</td>
+                      <td class="num">${g.early_catch.toFixed(1)}%</td>
                       <td class="num">${g.lat_ms.toFixed(2)}</td>
                     </tr>`
                     )
@@ -374,10 +361,10 @@ export function initResultsSection(root, data, getLang, openLightbox) {
             </div>
           </div>
 
-          <!-- Table III: Real Robot (211 Blind Trials) -->
+          <!-- Table III: Real Robot (245 Fully Paired Blind Trials) -->
           <div>
             <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;">
-              ${lang === "zh" ? "表 III · 双臂 AgileX PiPER X 真机测试（211 局盲测，零人工介入）" : "Table III · Real-Robot Results on AgileX PiPER X (211 Blind Trials, Zero Human Interventions)"}
+              ${lang === "zh" ? "表 III · 双臂 AgileX PiPER X 真机评测（245 局全配对盲测，零人工介入）" : "Table III · Real-Robot Results on AgileX PiPER X (245 Fully Paired Blind Trials, Zero Human Interventions)"}
             </h3>
             <div class="table-wrap">
               <table class="pub-table">

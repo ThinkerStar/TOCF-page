@@ -237,7 +237,7 @@ def render_single_spotlight(spec: dict[str, Any]) -> tuple[str, float]:
             b2 = draw_pill(draw, b1[0] - 8, 20, f"REAL {format_mmss(elapsed_real)}", font_style="mono", font_size=16, align_right=True)
             cur_llm = min(llm_total, int(round(prog * llm_total)))
             llm_col = PALETTE["red"] if cur_llm >= 10 else (PALETTE["amber"] if cur_llm > 0 else PALETTE["green"])
-            b3 = draw_pill(draw, b2[0] - 8, 20, f"LLM: {cur_llm}", font_style="mono", font_size=16, dot_color=llm_col, align_right=True)
+            b3 = draw_pill(draw, b2[0] - 8, 20, f"VLM: {cur_llm}", font_style="mono", font_size=16, dot_color=llm_col, align_right=True)
             if guard_ms:
                 draw_pill(draw, b3[0] - 8, 20, f"GUARD {guard_ms}", font_style="mono", font_size=15, dot_color=PALETTE["amber"], align_right=True)
 
@@ -285,7 +285,7 @@ def render_single_spotlight(spec: dict[str, Any]) -> tuple[str, float]:
     end_canvas = bgr_to_rgba(end_frame)
     draw = ImageDraw.Draw(end_canvas)
     draw_pill(draw, 24, 20, badge_text, font_size=18, dot_color=badge_color, border_color=badge_color)
-    draw_pill(draw, W - 24, 20, f"REAL {format_mmss(t_end - t_start)} · LLM: {llm_total}", font_style="mono", font_size=16, align_right=True)
+    draw_pill(draw, W - 24, 20, f"REAL {format_mmss(t_end - t_start)} · VLM: {llm_total}", font_style="mono", font_size=16, align_right=True)
     draw_stamp(end_canvas, W // 2, H // 2 - 30, outcome_text, success=outcome_ok, font_size=22, center=True, max_width=W - 100)
     if subtitles:
         draw_subtitle_block(end_canvas, subtitles[-1]["title"], subtitles[-1].get("desc", ""), progress=1.0, accent=badge_color)
@@ -374,8 +374,8 @@ def render_side_by_side_race(spec: dict[str, Any]) -> tuple[str, float]:
         # Per-panel live HUD counters inside top of each frame
         l_cur_calls = l_calls if l_done else min(l_calls, int(round((l_t / max(l_dur, 1)) * l_calls)))
         r_cur_calls = r_calls if r_done else min(r_calls, int(round((r_t / max(r_dur, 1)) * r_calls)))
-        draw_pill(draw, 22, header_h + 14, f"TIME {format_mmss(l_t)}  |  LLM CALLS: {l_cur_calls}", font_style="mono", font_size=16, dot_color=PALETTE["green"])
-        draw_pill(draw, 30 + panel_w, header_h + 14, f"TIME {format_mmss(r_t)}  |  LLM CALLS: {r_cur_calls}", font_style="mono", font_size=16, dot_color=PALETTE["red"])
+        draw_pill(draw, 22, header_h + 14, f"TIME {format_mmss(l_t)}  |  VLM CALLS: {l_cur_calls}", font_style="mono", font_size=16, dot_color=PALETTE["green"])
+        draw_pill(draw, 30 + panel_w, header_h + 14, f"TIME {format_mmss(r_t)}  |  VLM CALLS: {r_cur_calls}", font_style="mono", font_size=16, dot_color=PALETTE["red"])
 
         # Outcome overlays
         if l_done:
@@ -475,7 +475,7 @@ def render_quad_paired(spec: dict[str, Any]) -> tuple[str, float]:
 
             draw_pill(draw, x + 10, y + 10, p["label"], font_size=15, dot_color=col, border_color=col, pad_x=11, pad_y=5)
             calls_now = int(p["calls"]) if done else int(round((t_cur / max(dur, 1)) * int(p["calls"])))
-            draw_pill(draw, x + pw - 10, y + 10, f"{format_mmss(t_cur)} · LLM {calls_now}", font_style="mono", font_size=14, align_right=True, pad_x=10, pad_y=5)
+            draw_pill(draw, x + pw - 10, y + 10, f"{format_mmss(t_cur)} · VLM {calls_now}", font_style="mono", font_size=14, align_right=True, pad_x=10, pad_y=5)
 
             if p.get("skill_note") and t_cur >= dur * 0.45 and not done:
                 draw_pill(draw, x + 10, y + ph - 40, p["skill_note"], font_style="mono", font_size=13, bg=(36, 95, 160, 232), dot_color=PALETTE["amber"], pad_x=10, pad_y=5)
@@ -506,7 +506,7 @@ def render_sim_recompose(spec: dict[str, Any]) -> tuple[str, float]:
     reader = FastSequentialReader(mp4)
     recs = [json.loads(l) for l in open(rp, encoding="utf-8") if l.strip()] if rp.exists() else []
     n_segs = max(1, len(recs))
-    guard_ms_lbl = spec.get("guard_ms_lbl", "1.36 ms")
+    guard_ms_lbl = spec.get("guard_ms_lbl", "1.38 ms")
 
     # Pre-classify segments for the live ribbon
     seg_info = []
@@ -685,8 +685,8 @@ def render_hero_teaser() -> tuple[str, float]:
         W, H,
         kicker="IEEE RA-L 2026  ·  TOCF (SYSTEM 2 · 1 · 0)",
         title="Teach Once, Compile Forever",
-        subtitle="Compiling LLM Supervision of VLA Policies into Guards and Skills",
-        pills=[("58.3% Sim (n=60)", "blue"), ("Real F 100/80% · C 90/67%", "green"), ("5.6x-15.9x Faster", "amber")],
+        subtitle="Compiling VLM Supervision of VLA Policies into Failure Detectors and Recovery Skills",
+        pills=[("58.3% Sim (n=60)", "blue"), ("Real F 100/80% · C 90/67%", "green"), ("6.3x-16.1x Faster", "amber")],
         accent_name="blue",
     )
     segments.append([c1] * int(2.2 * FPS))
@@ -698,10 +698,10 @@ def render_hero_teaser() -> tuple[str, float]:
 
     c_end = make_title_card(
         W, H,
-        kicker="211 BLIND PHYSICAL TRIALS  ·  ZERO SIM MANUAL EDITS",
-        title="System 0 Guards (< 1.4 ms)  ->  Local Repair",
-        subtitle="4 Rigid-Body Sim Tasks (n=60, 14.9x Less Wait)  ·  0-LLM C: 90%/67% (15.9x/7.6x)  ·  F: 100%/80%",
-        pills=[("+23.3 pp vs pi0.5", "blue"), ("0-LLM C: 28/35 (80%)", "teal"), ("F: 19-0 Real vs pi0.5", "green")],
+        kicker="245 BLIND PHYSICAL TRIALS  ·  ZERO SIM MANUAL EDITS",
+        title="System 0 Detectors (< 1.4 ms)  ->  Local Recovery",
+        subtitle="4 RoboDojo Tasks (n=60, 11.8x Less Wait)  ·  0-VLM C: 90%/67% (16.1x/8.5x)  ·  F: 100%/80%",
+        pills=[("+23.3 pp vs pi0.5", "blue"), ("0-VLM C: 28/35 (80%)", "teal"), ("F: 0 Paired Losses (4 Baselines)", "green")],
         accent_name="emerald",
     )
     segments.append([c_end] * int(2.2 * FPS))
@@ -820,7 +820,7 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 "real_dur": 80.1,
                 "llm_calls": 2,
                 "success": True,
-                "done_text": "DONE IN 1:20 · 2 LLM CALLS",
+                "done_text": "DONE IN 1:20 · 2 VLM CALLS",
             },
             "right": {
                 "source": str(EXT_CAM / "video9/L0/B.mp4"),
@@ -829,25 +829,25 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 "real_dur": 809.3,
                 "llm_calls": 52,
                 "success": True,
-                "done_text": "DONE IN 13:29 · 52 LLM CALLS",
+                "done_text": "DONE IN 13:29 · 52 VLM CALLS",
                 "waiting_text": "STILL WAITING ON PER-CHUNK VLM REVIEWS...",
             },
-            "center_badge": "10.1× REAL-TIME SPEEDUP (SAME L0)",
+            "center_badge": "10.1× ON L0 · 11.0× MEAN SPEEDUP",
             "target_s": 16.5,
             "color_grade": True,
         }),
 
-        # 1b. Zero-LLM Mode C 12.6x L0 (15.9x Mean) Speed Race vs Teacher B (Exact Same L0!)
+        # 1b. Zero-VLM Mode C 12.6x L0 (16.1x Mean) Speed Race vs Teacher B (Exact Same L0!)
         ("race", {
             "id": "real_r1_race_C_vs_B",
             "left": {
                 "source": str(EXT_CAM / "video13/task2_c/T2/L0.mp4"),
-                "label": "TOCF-Local C (0 LLM · L_r3)",
-                "short": "Mode C 0-LLM (1:04)",
+                "label": "TOCF-Local C (0 VLM · L_r3)",
+                "short": "Mode C 0-VLM (1:04)",
                 "real_dur": 64.3,
                 "llm_calls": 0,
                 "success": True,
-                "done_text": "DONE IN 1:04 · 0 LLM CALLS ($0)",
+                "done_text": "DONE IN 1:04 · 0 VLM CALLS ($0)",
             },
             "right": {
                 "source": str(EXT_CAM / "video9/L0/B.mp4"),
@@ -856,32 +856,32 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 "real_dur": 809.3,
                 "llm_calls": 52,
                 "success": True,
-                "done_text": "DONE IN 13:29 · 52 LLM CALLS",
+                "done_text": "DONE IN 13:29 · 52 VLM CALLS",
                 "waiting_text": "STILL WAITING ON PER-CHUNK VLM REVIEWS...",
             },
-            "center_badge": "12.6× ON L0 · 15.9× MEAN (0 LLM)",
+            "center_badge": "12.6× ON L0 · 16.1× MEAN (0 VLM)",
             "target_s": 16.0,
             "color_grade": True,
         }),
 
-        # 2a. Zero-LLM Real-Robot Mode C — Task R1 (T2/L1: 68.0 s, 0 LLM, 3 local skills!)
+        # 2a. Zero-VLM Real-Robot Mode C — Task R1 (T2/L1: 68.0 s, 0 VLM, 3 local skills!)
         ("single", {
             "id": "real_r1_modeC",
             "source": str(EXT_CAM / "video13/task2_c/T2/L1.mp4"),
             "trim_start": 0.8,
             "speed": 5.5,
-            "badge_text": "TOCF-Local C (Real R1 · 0 LLM · L_r3)",
+            "badge_text": "TOCF-Local C (Real R1 · 0 VLM · L_r3)",
             "badge_color": "teal",
             "guard_ms": "0.57 ms",
             "llm_calls": 0,
             "outcome_ok": True,
-            "outcome_text": "0-LLM MODE C: 90.0% (18/20) · 15.9× FASTER",
+            "outcome_text": "0-VLM MODE C: 90.0% (18/20) · 16.1× FASTER",
             "poster_on_freeze": True,
             "freeze": {
                 "at_frac": 0.72,
                 "dur_s": 1.2,
                 "box_norm": [0.38, 0.30, 0.56, 0.65],
-                "label": "0.57 ms GUARD -> sk_rim_clearance_lift_v2 (0 LLM · $0)",
+                "label": "0.57 ms GUARD -> sk_rim_clearance_lift_v2 (0 VLM · $0)",
                 "color": "teal",
             },
             "pip": {
@@ -890,31 +890,31 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 "right": str(GZH_ROOT / "piper/logs/pipeline/real_bottles_into_bin_review_then_execute_20261224_100541/evidence/permit-2cd83b70c8/before/cam_right_wrist.jpg"),
             },
             "subtitles": [
-                {"frac": [0.0, 0.38], "title": "Zero-LLM Standalone Execution of Compiled L_r3", "desc": "K=8 heartbeat disabled · Pure pi0.5 + 0.57 ms System 0 guards (0 API calls, $0.00)"},
+                {"frac": [0.0, 0.38], "title": "Zero-VLM Standalone Execution of Compiled L_r3", "desc": "K=8 heartbeat disabled · Pure pi0.5 + 0.57 ms System 0 guards (0 API calls, $0.00)"},
                 {"frac": [0.38, 0.74], "title": "3 Local Skills Fire Automatically (1 Nudge + 2 Rim Lifts)", "desc": "Coffee bottle nudged into bin; white bottle lifted cleanly over 16 cm rim"},
-                {"frac": [0.74, 1.0], "title": "90.0% (18/20) Unattended SR in 78.8 s Mean (15.9x Faster)", "desc": "Beats Pure pi0.5 9-1 (p=0.0215) · 28 local repairs editing only 0.84% of steps"},
+                {"frac": [0.74, 1.0], "title": "90.0% (18/20) Unattended SR in 78.8 s Mean (16.1x Faster)", "desc": "Beats Pure pi0.5 9-1 (p=0.0215) · 28 local repairs editing only 0.84% of steps"},
             ],
         }),
 
-        # 2b. Zero-LLM Real-Robot Mode C — Task R2 Rule C (ruleC/L1: 90.4 s, 0 LLM, 7× local reroute!)
+        # 2b. Zero-VLM Real-Robot Mode C — Task R2 Rule C (ruleC/L1: 90.4 s, 0 VLM, 7× local reroute!)
         ("single", {
             "id": "real_r2_modeC",
             "source": str(EXT_CAM / "video13/task1_c/ruleC/L1.mp4"),
             "trim_start": 0.8,
             "speed": 6.8,
-            "badge_text": "TOCF-Local C (Real R2 · Rule C · 0 LLM)",
+            "badge_text": "TOCF-Local C (Real R2 · Rule C · 0 VLM)",
             "badge_color": "teal",
-            "rule_strip": "RULE C (0 LLM): Carton->Blue  |  Bottle->Yellow  |  Block->Red",
+            "rule_strip": "RULE C (0 VLM): Carton->Blue  |  Bottle->Yellow  |  Block->Red",
             "guard_ms": "0.92 ms",
             "llm_calls": 0,
             "outcome_ok": True,
-            "outcome_text": "0-LLM MODE C: 66.7% (2× G/E/S2R) · 7.6× FASTER",
+            "outcome_text": "0-VLM MODE C: 66.7% (2× G/E/S2R) · 8.5× FASTER",
             "poster_on_freeze": True,
             "freeze": {
                 "at_frac": 0.88,
                 "dur_s": 1.25,
                 "box_norm": [0.34, 0.42, 0.50, 0.72],
-                "label": "0.92 ms SEMANTIC GUARD -> 7x Local Reroute (0 LLM · $0)",
+                "label": "0.92 ms SEMANTIC GUARD -> 7x Local Reroute (0 VLM · $0)",
                 "color": "emerald",
             },
             "pip": {
@@ -923,9 +923,9 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 "right": str(GZH_ROOT / "piper/logs/pipeline/real_classify_objects_review_then_execute_20261223_235844/evidence/permit-4cb11f0577/before/cam_right_wrist.jpg"),
             },
             "subtitles": [
-                {"frac": [0.0, 0.36], "title": "Zero-LLM Mode C on Hardest Permuted Rule C (0/5 All Baselines)", "desc": "Compiled L_c3 runs with 0 API calls at 0.92 ms guard logic latency"},
+                {"frac": [0.0, 0.36], "title": "Zero-VLM Mode C on Hardest Permuted Rule C (0/5 All Baselines)", "desc": "Compiled L_c3 runs with 0 API calls at 0.92 ms guard logic latency"},
                 {"frac": [0.36, 0.74], "title": "7x sk_r2_reroute_to_target_basket_v2 Override Rule-A Habit", "desc": "Red Block rerouted into Middle Red bin; Yakult Bottle rerouted into Left Yellow bin"},
-                {"frac": [0.74, 1.0], "title": "66.7% Overall (Rules 5/2/3) · 7.6x Faster Than Teacher B", "desc": "Doubles G, E & S2R (33.3%) at $0 · 144 local fixes editing just 1.30% of steps"},
+                {"frac": [0.74, 1.0], "title": "66.7% Overall (Rules 5/2/3) · 8.5x Faster Than Teacher B", "desc": "Doubles G, E & S2R (33.3%) at $0 · 144 local fixes editing just 1.30% of steps"},
             ],
         }),
 
@@ -1019,8 +1019,8 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
                 "right": str(ENH_DIR / "wrist_r2_carton.jpg"),
             },
             "subtitles": [
-                {"frac": [0.0, 0.45], "title": "Rule A: Nominal Semantic Basket Verification", "desc": "0.94 ms guards confirm Carton->Blue & Bottle->Red corridors with 0 LLM wait"},
-                {"frac": [0.45, 1.0], "title": "All 3 Objects Sorted + Dual-Arm Return Home", "desc": "100% (5/5) on Rule A · 5.6x faster than Always-On Teacher B"},
+                {"frac": [0.0, 0.45], "title": "Rule A: Nominal Semantic Basket Verification", "desc": "0.94 ms guards confirm Carton->Blue & Bottle->Red corridors with 0 VLM wait"},
+                {"frac": [0.45, 1.0], "title": "All 3 Objects Sorted + Dual-Arm Return Home", "desc": "100% (5/5) on Rule A · 6.3x faster than Always-On Teacher B"},
             ],
         }),
 
@@ -1145,10 +1145,10 @@ def get_base_specs() -> list[tuple[str, dict[str, Any]]]:
             "guard_ms": "0.64 ms",
             "llm_calls": 3,
             "outcome_ok": True,
-            "outcome_text": "ZERO-SHOT S2R SUCCESS (80% R1, +30 pp)",
+            "outcome_text": "ZERO-SHOT S2R SUCCESS (85% R1, +35 pp)",
             "subtitles": [
                 {"frac": [0.0, 0.5], "title": "Simulation-Compiled Library Deployed Directly on Real Hardware", "desc": "Zero real-robot compilation rounds · Identical observation, FK & safety contract"},
-                {"frac": [0.5, 1.0], "title": "Cross-Embodiment Transfer (ARX-X5 Sim -> PiPER X Real)", "desc": "Lifts Task R1 from 50% (Pure pi0.5) to 80% (8/10) with zero real tuning"},
+                {"frac": [0.5, 1.0], "title": "Cross-Embodiment Transfer (ARX-X5 Sim -> PiPER X Real)", "desc": "Lifts Task R1 from 50% (Pure pi0.5) to 85% (17/20) with zero real tuning"},
             ],
         }),
         ("single", {

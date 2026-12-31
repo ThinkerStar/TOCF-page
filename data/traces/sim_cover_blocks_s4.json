@@ -280,7 +280,7 @@
     {
       "seg": 0,
       "tier": "fast",
-      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "tier_label": "Tier-1 Nominal Path (0 VLM)",
       "guard_outcome": "ok",
       "guard_intent": "aligned",
       "guard_ms": 0.76,
@@ -318,7 +318,7 @@
     {
       "seg": 16,
       "tier": "fast",
-      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "tier_label": "Tier-1 Nominal Path (0 VLM)",
       "guard_outcome": "ok",
       "guard_intent": "aligned",
       "guard_ms": 1.82,
@@ -711,7 +711,7 @@
     {
       "seg": 40,
       "tier": "fast",
-      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "tier_label": "Tier-1 Nominal Path (0 VLM)",
       "guard_outcome": "ok",
       "guard_intent": "aligned",
       "guard_ms": 3.37,
@@ -749,7 +749,7 @@
     {
       "seg": 48,
       "tier": "fast",
-      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "tier_label": "Tier-1 Nominal Path (0 VLM)",
       "guard_outcome": "ok",
       "guard_intent": "aligned",
       "guard_ms": 1.73,
@@ -768,7 +768,7 @@
     {
       "seg": 51,
       "tier": "fast",
-      "tier_label": "Tier-1 Fast Path (0 LLM)",
+      "tier_label": "Tier-1 Nominal Path (0 VLM)",
       "guard_outcome": "ok",
       "guard_intent": "aligned",
       "guard_ms": 1.67,

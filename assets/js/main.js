@@ -322,7 +322,7 @@ function renderRealRobot() {
             <p class="video-desc">${lang === "zh" ? item.desc_zh : item.desc_en}</p>
             <div class="slot-kpi-row">
               <div class="slot-kpi"><div class="slot-kpi-lbl">SR</div><div class="slot-kpi-val" style="color:#0284c7;">${m.sr}</div></div>
-              <div class="slot-kpi"><div class="slot-kpi-lbl">LLM Calls</div><div class="slot-kpi-val" style="color:#16a34a;">${m.calls}</div></div>
+              <div class="slot-kpi"><div class="slot-kpi-lbl">VLM Calls</div><div class="slot-kpi-val" style="color:#16a34a;">${m.calls}</div></div>
               <div class="slot-kpi"><div class="slot-kpi-lbl">Time</div><div class="slot-kpi-val">${m.time_s}</div></div>
               <div class="slot-kpi"><div class="slot-kpi-lbl">${m.rules ? "Rules A/B/C" : "Local Fixes"}</div><div class="slot-kpi-val">${m.rules || m.skills}</div></div>
             </div>
@@ -394,8 +394,8 @@ function renderLimitations() {
       badge: lang === "zh" ? "感知与基座上限" : "Visibility & Base Models",
       title_en: "Bounded by What DINO-tiny & the Teacher Can See",
       title_zh: "受限于检测器与大模型本身能看到的东西",
-      desc_en: "Compiled guards cannot fix mistakes that the teacher, DINO-tiny, or our shared sensor helpers cannot see or solve. Heavy clutter, deformable cloth, and tasks beyond both models stay out of reach, and a gap remains between sparse review (58.3%) and always-on review (83.3%), especially on cluttered sorting.",
-      desc_zh: "如果大模型、DINO-tiny 或底层感知接口本身看不见也解决不了，编译出来的守卫同样没辙。重度遮挡、柔性衣物以及超出师生能力的任务目前还做不到；稀疏审核（58.3%）和逐段审核（83.3%）之间也还有差距，尤其是杂乱分拣。",
+      desc_en: "Compiled guards cannot fix mistakes beyond what the teacher, DINO-tiny, or our shared sensor helpers can perceive or solve. Heavy clutter, deformable cloth, and tasks beyond both models stay out of reach, and a gap remains between sparse review (58.3%) and always-on review (76.7%), especially on cluttered sorting.",
+      desc_zh: "如果大模型、DINO-tiny 或底层感知接口本身看不见也解决不了，编译出来的守卫同样没辙。重度遮挡、柔性衣物以及超出师生能力的任务目前还做不到；稀疏审核（58.3%）和逐段审核（76.7%）之间也还有差距，尤其是杂乱分拣。",
     },
     {
       badge: lang === "zh" ? "准静态任务" : "Quasi-Static Tasks",

@@ -1,34 +1,34 @@
-// Interactive Three-Tier Runtime Sandbox + Offline Five-Gate Compiler (aligned with main_g5.pdf / TOCF)
+// Interactive Three-Tier Runtime Sandbox + Offline Five-Gate Compiler (aligned with main_g7.pdf / TOCF)
 
 const ONLINE_SCENARIOS = [
   {
     id: "fast",
-    btn: { en: "1. Everything Looks Fine → Fast Path (0 LLM)", zh: "1. 看着没问题 → 直接放行 (0 LLM)" },
-    badge: { en: "TIER 1 PASS · 1.36 ms SIM / 0.59 ms REAL", zh: "守卫放行 · 1.36 ms 仿真 / 0.59 ms 真机" },
+    btn: { en: "1. Everything Looks Fine → Nominal Path (0 VLM)", zh: "1. 看着没问题 → 直接放行 (0 VLM)" },
+    badge: { en: "TIER 1 PASS · 1.38 ms SIM / 0.59 ms REAL", zh: "守卫放行 · 1.38 ms 仿真 / 0.59 ms 真机" },
     color: "#22c55e",
     activeNodes: ["obs", "t1", "fast", "arbiter"],
     activeEdges: ["e-obs-t1", "e-t1-fast", "e-fast-arb"],
     photo: "./media/setup/r1_setup.webp",
     title: {
-      en: "Fast Path with Parallel DINO-tiny",
+      en: "Nominal Path with Parallel DINO-tiny",
       zh: "正常动作直接走快速通道",
     },
     desc: {
-      en: "DINO-tiny runs in parallel with frozen π0.5 on a second GPU (~167 ms on hardware, under 2 ms more than π0.5 alone), and the Python guards finish in 0.59 to 1.36 ms. When both guards say OK, the robot runs the next 15 π0.5 steps right away. If a hard alarm has no matching skill, control also stays with π0.5 so noisy alarms do not spam VLM calls.",
-      zh: "DINO-tiny 在另一张卡上和 π0.5 并行跑（真机总共约 167 ms，比单跑 π0.5 只多不到 2 ms），Python 守卫本身只需 0.59 到 1.36 ms。如果结果和意图检查都正常，直接执行 15 步 π0.5；就算报了警但库里没匹配上技能，也先交回给学生策略，防止误报一直狂调大模型。",
+      en: "DINO-tiny runs in parallel with frozen π0.5 on a second GPU (~167 ms on hardware, under 2 ms more than π0.5 alone), and the Python failure detectors finish in 0.59 to 1.38 ms. When both guards say OK, the robot runs the next 15 π0.5 steps right away. If a hard alarm has no matching skill, control stays with π0.5 so noisy alarms do not spam VLM calls.",
+      zh: "DINO-tiny 在另一张卡上和 π0.5 并行跑（真机总共约 167 ms，比单跑 π0.5 只多不到 2 ms），Python 故障检测器本身只需 0.59 到 1.38 ms。如果结果和意图检查都正常，直接执行 15 步 π0.5；就算报了警但库里没匹配上技能，也先交回给学生策略，防止误报狂调 VLM。",
     },
     json: {
-      guard_logic_ms: 1.36,
+      guard_logic_ms: 1.38,
       boundary_latency_ms: "167 ms (real) / 332 ms (sim 3-cam)",
-      outcome_guard: "ok (0.29% false alarms)",
+      outcome_guard: "ok (0.61% false alarms)",
       intent_guard: "aligned",
-      decision: { mode: "student", steps: 15, llm_calls: 0 },
+      decision: { mode: "student", steps: 15, vlm_calls: 0 },
     },
   },
   {
     id: "tier2",
-    btn: { en: "2. Known Mistake → Local Tier-2 Skill (0 LLM)", zh: "2. 认出老毛病 → 本地技能微调 (0 LLM)" },
-    badge: { en: "TIER 2 SKILL · 0 LLM · ≤5 cm", zh: "本地 Tier-2 技能 · 0 LLM · ≤5 cm" },
+    btn: { en: "2. Known Fault → Local Recovery Skill (0 VLM)", zh: "2. 认出老毛病 → 本地恢复技能 (0 VLM)" },
+    badge: { en: "TIER 2 RECOVERY · 0 VLM · ≤5 cm", zh: "本地 Tier-2 恢复技能 · 0 VLM · ≤5 cm" },
     color: "#3b82f6",
     activeNodes: ["obs", "t1", "t2", "arbiter"],
     activeEdges: ["e-obs-t1", "e-t1-t2", "e-t2-arb"],
@@ -51,25 +51,25 @@ const ONLINE_SCENARIOS = [
   },
   {
     id: "tier3",
-    btn: { en: "3. Unclear / Stalled / Every 8 Chunks → VLM Teacher", zh: "3. 拿不准 / 卡住了 / 隔 8 段抽查 → 叫大模型" },
-    badge: { en: "TIER 3 FALLBACK · −85.5% TO −96% CALLS", zh: "稀疏兜底 · 省下 85.5%–96% 调用" },
+    btn: { en: "3. Unclear / Stalled / Every 8 Chunks → VLM Teacher", zh: "3. 拿不准 / 卡住了 / 隔 8 段抽查 → 叫 VLM" },
+    badge: { en: "TIER 3 FALLBACK · −87.5% TO −96% CALLS", zh: "稀疏兜底 · 省下 87.5%–96% 调用" },
     color: "#ef4444",
     activeNodes: ["obs", "t1", "t3", "arbiter"],
     activeEdges: ["e-obs-t1", "e-t1-t3", "e-t3-arb"],
     photo: "./media/setup/r1_nudge.webp",
     title: {
       en: "Save the VLM for Moments That Are Actually Unclear",
-      zh: "把昂贵的大模型留给真正拿不准的时候",
+      zh: "把昂贵的 VLM 留给真正拿不准的时候",
     },
     desc: {
       en: "The stateful VLM teacher steps in only after 3 uncertain chunks in a row, 3 stalled chunks, or 8 chunks without review. After a teacher edit, up to 2 quick follow-up checks confirm the fix worked, and short summaries of local chunks keep the teacher's memory up to date.",
-      zh: "只有在三种情况下才会叫有状态大模型：连续 3 段都拿不准、连续 3 段没进展卡住了，或者已经隔了 8 段没抽查。大模型动手修改之后，会最多跟进复查 2 次确认修好了；平时本地跑的动作也会传简短摘要过去，让大模型一直记得前情。",
+      zh: "只有在三种情况下才会叫有状态 VLM：连续 3 段都拿不准、连续 3 段没进展卡住了，或者已经隔了 8 段没抽查。大模型动手修改之后，会最多跟进复查 2 次确认修好了；平时本地跑的动作也会传简短摘要过去，让大模型一直记得前情。",
     },
     json: {
       trigger_rule: "(k_since >= 8) OR (stalled >= 3) OR (uncertain >= 3)",
       online_teacher: "Stateful GPT-6.3 Astra (sim) / GPT-6.2 Astra (real)",
       follow_up: "up to 2 checks after a teacher edit",
-      savings_vs_teacher_B: "-85.5% calls & 14.9x less wait (sim) | -93~96% (real)",
+      savings_vs_teacher_B: "-87.5% calls & 11.8x less wait (sim) | -93~96% (real)",
     },
   },
 ];
@@ -179,16 +179,16 @@ export function initMethodSandbox(root, getLang, openLightbox) {
               <text x="105" y="66" text-anchor="middle" fill="#94a3b8" font-size="10.8">∥ DINO-tiny + URDF FK</text>
 
               <rect x="224" y="18" width="194" height="74" rx="12" ${nodeStyle("t1", "#f59e0b")} />
-              <text x="321" y="46" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="800">System 0 · Tier 1 Guards</text>
-              <text x="321" y="68" text-anchor="middle" fill="#fcd34d" font-size="10.8">1.36 ms sim / 0.57–0.94 ms real</text>
+              <text x="321" y="46" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="800">System 0 · Failure Detectors</text>
+              <text x="321" y="68" text-anchor="middle" fill="#fcd34d" font-size="10.8">1.38 ms sim / 0.57–0.94 ms real</text>
 
               <rect x="20" y="148" width="172" height="72" rx="12" ${nodeStyle("fast", "#22c55e")} />
-              <text x="106" y="176" text-anchor="middle" fill="#dcfce7" font-size="13" font-weight="800">Fast Path (0 LLM)</text>
+              <text x="106" y="176" text-anchor="middle" fill="#dcfce7" font-size="13" font-weight="800">Nominal Path (0 VLM)</text>
               <text x="106" y="198" text-anchor="middle" fill="#86efac" font-size="10.8">15 raw π0.5 steps</text>
 
               <rect x="224" y="148" width="192" height="72" rx="12" ${nodeStyle("t2", "#3b82f6")} />
-              <text x="320" y="176" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="800">System 0 · Tier 2 Skill</text>
-              <text x="320" y="198" text-anchor="middle" fill="#93c5fd" font-size="10.8">≤5 cm · ≤0.35 rad · 0 LLM</text>
+              <text x="320" y="176" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="800">System 0 · Recovery Skill</text>
+              <text x="320" y="198" text-anchor="middle" fill="#93c5fd" font-size="10.8">≤5 cm · ≤0.35 rad · 0 VLM</text>
 
               <rect x="446" y="148" width="180" height="72" rx="12" ${nodeStyle("t3", "#ef4444")} />
               <text x="536" y="176" text-anchor="middle" fill="#fee2e2" font-size="13" font-weight="800">System 2 · Stateful VLM</text>

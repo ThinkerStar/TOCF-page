@@ -1,10 +1,10 @@
 # Teach Once, Compile Forever (TOCF) — Project Page
 
-Official static project website for **TOCF** (*Teach Once, Compile Forever: Compiling LLM Supervision of VLA Policies into Guards and Skills*, IEEE RA-L).
+Official static project website for **TOCF** (*Teach Once, Compile Forever: Compiling VLM Supervision of VLA Policies into Failure Detectors and Recovery Skills*, IEEE RA-L).
 
 - **Bilingual (EN / 中文)**: One-click language toggle in the top navbar (`localStorage`-persisted).
-- **Zero External CDN Dependencies**: All CSS, ES6 JS, SVG charts, pre-tokenized Python code, Nature-palette WebP figures, and H.264 `+faststart` videos with original studio-mastered AAC background music are self-contained for instant global access on GitHub Pages.
-- **Data-Driven & Paper-Synced (`main_g5.pdf`, `robodojo.L4` + 211 Real-Robot Blind Trials)**: Every headline metric, chart, table (including zero-LLM Real-Robot Mode C `90.0%` R1 / `66.7%` R2 & 7-variant 420-ep ablations), 5-gate audit ledger, and syntax-highlighted Python module is generated via `tools/sync_from_paper.py`.
+- **Zero External CDN Dependencies**: All CSS, ES6 JS, SVG charts, pre-tokenized Python code, `main_g7` Nature-palette WebP figures, and H.264 `+faststart` videos with original studio-mastered AAC audio / narrated overview are self-contained for instant global access on GitHub Pages.
+- **Data-Driven & Paper-Synced (`main_g7.pdf`, `robodojo.L4` all 8 groups `n=60` + 245 Fully Paired Real-Robot Blind Trials)**: Every headline metric, chart, table (including zero-VLM Real-Robot Mode C `90.0%` R1 / `66.7%` R2 & 7-variant 420-ep ablations), 5-gate audit ledger, and syntax-highlighted Python module is generated via `tools/sync_from_paper.py`.
 
 ## Local Preview
 

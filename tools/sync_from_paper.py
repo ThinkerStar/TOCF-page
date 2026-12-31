@@ -132,10 +132,10 @@ def optimize_figures() -> list[dict[str, Any]]:
     figures_meta = [
         {
             "id": "fig1",
-            "src_stem": "fig1_teaser_overview_nature",
+            "src_stem": "fig1_teaser_overview_g7",
             "stem": "fig1_teaser_overview",
-            "en": "Fig. 1 — Overview of TOCF. (a) Offline compilation turns teacher logs into five-gate guard and skill libraries, while online System 0 runs local guards and skills between frozen π0.5 and a sparse VLM teacher. (b) Evaluation on four RoboDojo tasks and a dual-arm AgileX PiPER X robot.",
-            "zh": "图 1 — TOCF 总览。(a) 离线编译把大模型纠错日志变成通过五道门的守卫与技能库，在线 System 0 在冻结 π0.5 和稀疏 VLM 教师之间做本地检查与微调；(b) 在四个 RoboDojo 仿真任务和双臂 AgileX PiPER X 真机上评测。",
+            "en": "Fig. 1 — Overview of TOCF. (a) Offline compilation turns teacher logs into five-gate guard and skill libraries, while online System 0 runs local failure detectors (guards) and recovery skills between frozen π0.5 and a sparse VLM teacher. (b) Evaluation on four RoboDojo tasks and a dual-arm AgileX PiPER X robot.",
+            "zh": "图 1 — TOCF 总览。(a) 离线编译把教师日志转化为通过五道门的守卫与技能库，在线 System 0 在冻结 π0.5 和稀疏 VLM 教师之间运行本地故障检测器（守卫）与恢复技能；(b) 在四个 RoboDojo 仿真任务与双臂 AgileX PiPER X 真机上评测。",
         },
         {
             "id": "fig2",
@@ -148,22 +148,22 @@ def optimize_figures() -> list[dict[str, Any]]:
             "id": "fig3",
             "src_stem": "fig7_pareto_and_regimes_nature",
             "stem": "fig7_pareto_and_regimes",
-            "en": "Fig. 3 — Four-task simulation trade-off and per-task success. (a) Success rate versus LLM calls per episode, where F achieves the highest accuracy among sparse and zero-LLM methods while cutting calls by 85.5% relative to Teacher B. (b) Per-task success rates across all four tasks.",
-            "zh": "图 3 — 四任务仿真成功率与调用开销权衡。(a) 成功率与每局大模型调用次数关系，F 在稀疏与零调用方法里准确率最高，且比 Teacher B 少调 85.5%；(b) 四个任务的逐项成功率。",
+            "en": "Fig. 3 — Four-task simulation trade-off and per-task success. (a) Success rate versus VLM calls per episode across all 60 test runs per method, where F achieves the highest accuracy among sparse and zero-VLM methods while cutting calls by 87.5% relative to Teacher B. (b) Per-task success rates across all four tasks (n=15 each).",
+            "zh": "图 3 — 四任务仿真成功率与 VLM 调用开销权衡（全部 8 组均跑满 60 局）。(a) 成功率与每局 VLM 调用次数关系，F 在稀疏与零调用方法里准确率最高，且比 Teacher B 少调 87.5%；(b) 四个任务的逐项成功率（每任务 15 局）。",
         },
         {
             "id": "fig4",
             "src_stem": "fig8_continual_and_ablation_nature",
             "stem": "fig8_continual_and_ablation",
             "en": "Fig. 4 — Continual write-back and component ablations in simulation. (a) Six rounds of gated versus ungated compilation, where gating blocks harmful round-5 updates and prevents both a 13.3 pp accuracy drop and an 82.7% jump in wait time. (b) Removing any module lowers performance, with Tier 2 correction skills having the largest impact.",
-            "zh": "图 4 — 仿真持续写回与组件消融。(a) 六轮有门控与无门控编译对比，门控在第 5 轮拦下有害更新，避免了 13.3 个百分点掉分和 82.7% 等待增加；(b) 去掉任何模块都会掉分，其中去掉 Tier 2 修复技能影响最大。",
+            "zh": "图 4 — 仿真持续写回与组件消融。(a) 六轮有门控与无门控编译对比，门控在第 5 轮拦下有害更新，避免了 13.3 个百分点掉分和 82.7% 等待增加；(b) 去掉任何模块都会掉分，其中去掉 Tier 2 恢复技能影响最大。",
         },
         {
             "id": "fig5",
             "src_stem": "fig9_real_robot_nature",
             "stem": "fig9_real_robot",
-            "en": "Fig. 5 — Real-robot evaluation on AgileX PiPER X. (a) Dual-arm setup and camera views. (b) Task R1 bin-drop recovery. (c) Task R2 three-rule semantic rerouting. (d) Success rates across 211 blind trials. (e) On-robot write-back across three rounds. (f) Success rate versus wall-clock time, where C and F run 5.6× to 15.9× faster than Teacher B.",
-            "zh": "图 5 — AgileX PiPER X 双臂真机评测。(a) 双臂工位与相机视角；(b) 任务 R1 投瓶纠偏；(c) 任务 R2 三规则语义改道；(d) 211 局盲测成功率；(e) 三轮真机写回曲线；(f) 成功率与实际耗时（模式 C 和 F 比 Teacher B 快 5.6 到 15.9 倍）。",
+            "en": "Fig. 5 — Real-robot evaluation on AgileX PiPER X. (a) Dual-arm setup and camera views. (b) Task R1 bin-drop recovery. (c) Task R2 three-rule semantic rerouting. (d) Success rates across 245 blind trials. (e) On-robot write-back across three rounds. (f) Success rate versus wall-clock time, where C and F run 6.3× to 16.1× faster than Teacher B.",
+            "zh": "图 5 — AgileX PiPER X 双臂真机评测。(a) 双臂工位与相机视角；(b) 任务 R1 投瓶纠偏；(c) 任务 R2 三规则语义改道；(d) 245 局全配对盲测成功率；(e) 三轮真机写回曲线；(f) 成功率与实际耗时（模式 C 和 F 比 Teacher B 快 6.3 到 16.1 倍）。",
         },
     ]
 
@@ -316,7 +316,7 @@ def build_code_modules() -> list[dict[str, Any]]:
             "skill_file": CAND_ROOT / "cl_v12_general_pickup_open_vocab/correction.py",
             "skill_patterns": [r"class\s+GeneralPickupPregraspCorrectionSkill", r"class\s+\w+Skill"],
             "gates": {"g1": True, "g2": True, "g3": True, "g4": True, "g5": True},
-            "metrics": {"latency_ms": 1.36, "local_rate": "93.8% task recall", "bounds": "≤4.7 cm, ≤0.30 rad, max 16 uses"},
+            "metrics": {"latency_ms": 1.38, "local_rate": "93.8% task recall", "bounds": "≤4.7 cm, ≤0.30 rad, max 16 uses"},
         },
         {
             "id": "sim_l4_cover_blocks",
@@ -335,7 +335,7 @@ def build_code_modules() -> list[dict[str, Any]]:
             "skill_file": CAND_ROOT / "cl_v8_cover_blocks_memory_uncover/correction.py",
             "skill_patterns": [r"class\s+CoverCorrectionSkill", r"class\s+\w+Skill"],
             "gates": {"g1": True, "g2": True, "g3": True, "g4": True, "g5": True},
-            "metrics": {"latency_ms": 1.36, "local_rate": "53.3% F (vs 0% D)", "bounds": "≤5.0 cm, max 16 uses"},
+            "metrics": {"latency_ms": 1.38, "local_rate": "53.3% F (vs 0% D)", "bounds": "≤5.0 cm, max 16 uses"},
         },
         {
             "id": "sim_l4_generic_rim",
@@ -354,7 +354,7 @@ def build_code_modules() -> list[dict[str, Any]]:
             "skill_file": CAND_ROOT / "cl_v6_generic_container_rim_v2/correction.py",
             "skill_patterns": [r"class\s+ContainerRimCorrectionSkill", r"class\s+\w+Skill"],
             "gates": {"g1": True, "g2": True, "g3": True, "g4": True, "g5": True},
-            "metrics": {"latency_ms": 1.36, "local_rate": "Unseen Box +77% ($0)", "bounds": "Δz ≤ 5.0 cm, <1% steps"},
+            "metrics": {"latency_ms": 1.38, "local_rate": "Unseen Box +77% ($0)", "bounds": "Δz ≤ 5.0 cm, <1% steps"},
         },
         {
             "id": "real_r1_nudge",
@@ -364,7 +364,7 @@ def build_code_modules() -> list[dict[str, Any]]:
             "status": "admitted",
             "title_en": "Real-Robot Bin-Centering Guard & Nudge Skill",
             "title_zh": "真机 R1 瓶口卡边守卫与居中轻推技能",
-            "subtitle_en": "Fixes 18/18 anomalies locally in F (0.59 ms, 0.4% steps) and 28 locally in 0-LLM C (0.57 ms, 0.84% steps)",
+            "subtitle_en": "Fixes 18/18 anomalies locally in F (0.59 ms, 0.4% steps) and 28 locally in 0-VLM C (0.57 ms, 0.84% steps)",
             "subtitle_zh": "F 组本地修掉 18/18 次异常（0.59 ms，改 0.4% 步）；零调用 C 组本地修了 28 次（0.57 ms，改 0.84% 步）",
             "human_policy_en": "Same offline compiler + read-only human G5 safety sign-off (no code edits)",
             "human_policy_zh": "同款离线编译器 + 真机人工只读安全复核（不改代码与参数）",
@@ -383,7 +383,7 @@ def build_code_modules() -> list[dict[str, Any]]:
             "status": "admitted",
             "title_en": "Real-Robot Three-Rule Basket Routing & Handoff Skill",
             "title_zh": "真机 R2 三规则语义改道与高位跨篮交接技能",
-            "subtitle_en": "Fixes 130/132 anomalies locally in F (0.94 ms, 1.4% steps) and 144 in 0-LLM C (0.92 ms, 1.3% steps)",
+            "subtitle_en": "Fixes 130/132 anomalies locally in F (0.94 ms, 1.4% steps) and 144 in 0-VLM C (0.92 ms, 1.3% steps)",
             "subtitle_zh": "F 组本地修掉 130/132 次异常（0.94 ms，改 1.4% 步）；零调用 C 组本地修了 144 次（0.92 ms，改 1.3% 步）",
             "human_policy_en": "Same offline compiler + read-only human G5 safety sign-off (no code edits)",
             "human_policy_zh": "同款离线编译器 + 真机人工只读安全复核（不改代码与参数）",
@@ -411,7 +411,7 @@ def build_code_modules() -> list[dict[str, Any]]:
             "skill_file": CAND_ROOT / "cl_v6_generic_container_rim_clearance/rim_clearance.py",
             "skill_patterns": [r"class\s+\w+Lift", r"class\s+\w+Skill"],
             "gates": {"g1": True, "g2": False, "g3": True, "g4": False, "g5": False},
-            "metrics": {"latency_ms": 1.36, "local_rate": "Blocked pre-merge", "bounds": "Replaced by v2 (15/15 OK)"},
+            "metrics": {"latency_ms": 1.38, "local_rate": "Blocked pre-merge", "bounds": "Replaced by v2 (15/15 OK)"},
         },
     ]
 
@@ -450,57 +450,56 @@ def main() -> None:
     l4_audit = build_l4_audit()
     code_modules = build_code_modules()
 
-    # Real-Robot Table (Synced to Table III / Fig. 5 + CLEAN RESERVED PLACEHOLDER ROW FOR REAL MODE C!)
+    # Real-Robot Table (Synced to Table III / Fig. 5 in main_g7.pdf — 245 fully paired blind trials!)
     real_r1 = [
         {"grp": "A", "name_en": "Pure π0.5 (real LoRA)", "name_zh": "纯 π0.5 策略", "sr": 50.0, "ci": [29.9, 70.1], "count": "10/20", "score": 76.2, "calls": 0.00, "time_s": 70.8, "p_vs_f": "0.0020", "color": "#64748B"},
-        {"grp": "G", "name_en": "VLA-Corrector (LVM, 0 LLM)", "name_zh": "VLA-Corrector (视觉监控)", "sr": 80.0, "ci": [58.4, 91.9], "count": "16/20", "score": 87.5, "calls": 0.00, "time_s": 68.8, "p_vs_f": "0.1250", "color": "#8B5CF6"},
+        {"grp": "G", "name_en": "VLA-Corrector (LVM, 0 VLM)", "name_zh": "VLA-Corrector (视觉监控)", "sr": 80.0, "ci": [58.4, 91.9], "count": "16/20", "score": 87.5, "calls": 0.00, "time_s": 68.8, "p_vs_f": "0.1250", "color": "#8B5CF6"},
         {"grp": "E", "name_en": "Equal-Budget Periodic (K=8)", "name_zh": "等预算定期审核 (K=8)", "sr": 75.0, "ci": [53.1, 88.8], "count": "15/20", "score": 83.8, "calls": 2.70, "time_s": 114.5, "p_vs_f": "0.0625", "color": "#F59E0B"},
-        {"grp": "S2R", "name_en": "Sim-to-Real (L_sim)", "name_zh": "零样本 Sim-to-Real", "sr": 80.0, "ci": [49.0, 94.3], "count": "8/10", "score": 90.0, "calls": 3.30, "time_s": 136.4, "p_vs_f": "—", "color": "#14B8A6"},
+        {"grp": "S2R", "name_en": "Sim-to-Real (L_sim)", "name_zh": "零样本 Sim-to-Real", "sr": 85.0, "ci": [64.0, 94.8], "count": "17/20", "score": 92.5, "calls": 3.25, "time_s": 133.9, "p_vs_f": "0.2500", "color": "#14B8A6"},
         {
             "grp": "C",
-            "name_en": "TOCF-Local (L_r3, 0 LLM)",
-            "name_zh": "TOCF-Local（L_r3，0 LLM 独立）",
+            "name_en": "TOCF-Local (L_r3, 0 VLM)",
+            "name_zh": "TOCF-Local（L_r3，0 VLM 独立）",
             "mode_c": True,
             "sr": 90.0, "ci": [69.9, 97.2], "count": "18/20", "score": 93.8,
-            "calls": 0.00, "time_s": 78.8, "speedup_vs_b": 15.9,
+            "calls": 0.00, "time_s": 78.8, "speedup_vs_b": 16.1,
             "skills_total": 28, "override_pct": 0.84, "guard_ms": 0.57,
             "p_vs_f": "0.5000", "p_vs_a": "0.0215", "color": "#0EA5E9",
         },
-        {"grp": "F", "name_en": "TOCF 3-Tier (L_r3, Ours)", "name_zh": "TOCF 三层 (L_r3，本文)", "sr": 100.0, "ci": [83.9, 100.0], "count": "20/20", "score": 100.0, "calls": 2.75, "time_s": 115.6, "p_vs_f": "—", "color": "#245FA0", "ours": True},
-        {"grp": "B", "name_en": "Teacher B (Always-On, n=5)", "name_zh": "逐段教师 B（每段都审，n=5）", "sr": 100.0, "ci": [56.6, 100.0], "count": "5/5", "score": 100.0, "calls": 75.20, "time_s": 1254.6, "p_vs_f": "—", "color": "#BC3434", "teacher_b": True},
+        {"grp": "F", "name_en": "TOCF 3-Tier (L_r3, Ours)", "name_zh": "TOCF 三层 (L_r3，本文)", "sr": 100.0, "ci": [83.9, 100.0], "count": "20/20", "score": 100.0, "calls": 2.75, "time_s": 115.6, "speedup_vs_b": 11.0, "p_vs_f": "—", "color": "#245FA0", "ours": True},
+        {"grp": "B", "name_en": "Teacher B (always-on)", "name_zh": "逐段教师 B（每段都审）", "sr": 100.0, "ci": [83.9, 100.0], "count": "20/20", "score": 100.0, "calls": 74.30, "time_s": 1267.4, "p_vs_f": "1.0000", "color": "#BC3434", "teacher_b": True},
     ]
 
     real_r2 = [
         {"grp": "A", "name_en": "Pure π0.5 (real LoRA)", "name_zh": "纯 π0.5 策略", "sr": 20.0, "ci": [7.0, 45.2], "count": "3/15", "rules": "3 / 0 / 0", "score": 46.0, "calls": 0.00, "time_s": 88.6, "p_vs_f": "0.0039", "color": "#64748B"},
-        {"grp": "G", "name_en": "VLA-Corrector (LVM, 0 LLM)", "name_zh": "VLA-Corrector (视觉监控)", "sr": 33.3, "ci": [15.2, 58.3], "count": "5/15", "rules": "4 / 1 / 0", "score": 55.3, "calls": 0.00, "time_s": 88.9, "p_vs_f": "0.0156", "color": "#8B5CF6"},
+        {"grp": "G", "name_en": "VLA-Corrector (LVM, 0 VLM)", "name_zh": "VLA-Corrector (视觉监控)", "sr": 33.3, "ci": [15.2, 58.3], "count": "5/15", "rules": "4 / 1 / 0", "score": 55.3, "calls": 0.00, "time_s": 88.9, "p_vs_f": "0.0156", "color": "#8B5CF6"},
         {"grp": "E", "name_en": "Equal-Budget Periodic (K=8)", "name_zh": "等预算定期审核 (K=8)", "sr": 33.3, "ci": [15.2, 58.3], "count": "5/15", "rules": "4 / 1 / 0", "score": 53.3, "calls": 4.27, "time_s": 140.6, "p_vs_f": "0.0156", "color": "#F59E0B"},
         {"grp": "S2R", "name_en": "Sim-to-Real (L_sim)", "name_zh": "零样本 Sim-to-Real", "sr": 33.3, "ci": [15.2, 58.3], "count": "5/15", "rules": "4 / 1 / 0", "score": 55.3, "calls": 4.60, "time_s": 148.5, "p_vs_f": "0.0156", "color": "#14B8A6"},
         {
             "grp": "C",
-            "name_en": "TOCF-Local (L_c3, 0 LLM)",
-            "name_zh": "TOCF-Local（L_c3，0 LLM 独立）",
+            "name_en": "TOCF-Local (L_c3, 0 VLM)",
+            "name_zh": "TOCF-Local（L_c3，0 VLM 独立）",
             "mode_c": True,
             "sr": 66.7, "ci": [41.7, 84.8], "count": "10/15", "rules": "5 / 2 / 3", "score": 76.7,
-            "calls": 0.00, "time_s": 111.3, "speedup_vs_b": 7.6,
+            "calls": 0.00, "time_s": 111.3, "speedup_vs_b": 8.5,
             "skills_total": 144, "override_pct": 1.30, "guard_ms": 0.92,
             "p_vs_f": "0.6250", "p_vs_a": "0.0156", "color": "#0EA5E9",
         },
-        {"grp": "F", "name_en": "TOCF 3-Tier (L_c3, Ours)", "name_zh": "TOCF 三层 (L_c3，本文)", "sr": 80.0, "ci": [54.8, 93.0], "count": "12/15", "rules": "5 / 3 / 4", "score": 90.0, "calls": 4.67, "time_s": 151.2, "p_vs_f": "—", "color": "#245FA0", "ours": True},
-        {"grp": "B", "name_en": "Teacher B (Always-On, n=6)", "name_zh": "逐段教师 B（每段都审，n=6）", "sr": 100.0, "ci": [61.0, 100.0], "count": "6/6", "rules": "2 / 2 / 2", "score": 100.0, "calls": 66.83, "time_s": 841.4, "p_vs_f": "—", "color": "#BC3434", "teacher_b": True},
+        {"grp": "F", "name_en": "TOCF 3-Tier (L_c3, Ours)", "name_zh": "TOCF 三层 (L_c3，本文)", "sr": 80.0, "ci": [54.8, 93.0], "count": "12/15", "rules": "5 / 3 / 4", "score": 90.0, "calls": 4.67, "time_s": 151.2, "speedup_vs_b": 6.3, "p_vs_f": "—", "color": "#245FA0", "ours": True},
+        {"grp": "B", "name_en": "Teacher B (always-on)", "name_zh": "逐段教师 B（每段都审）", "sr": 93.3, "ci": [70.2, 98.8], "count": "14/15", "rules": "5 / 4 / 5", "score": 95.3, "calls": 66.20, "time_s": 947.7, "p_vs_f": "0.5000", "color": "#BC3434", "teacher_b": True},
     ]
 
-    # Build 4-Task Simulation Table directly from paper_truth_final_4task_L4.json (n=60 + n=24 Oracle B)
+    # Build unified 8-group n=60 4-Task Simulation Table (synced to Table I in main_g7.pdf)
     t2 = truth["table2_n60_main"]
-    t2_24 = truth["table2_n24_paired_with_oracle_B"]
     ptests = truth["paired_tests_F_vs_baselines_n60"]
     task_order = ["put_bottles_into_dustbin", "classify_objects", "cover_blocks", "general_pickup"]
 
     row_meta = [
         ("A", "A", "Pure π0.5 (student only)", "纯 π0.5 策略（无监督）", False),
         ("Gplus", "G+", "VLA-Corrector + Teacher (stateful)", "VLA-Corrector + 有状态教师", False),
-        ("G", "G", "VLA-Corrector (LVM, 0 LLM)", "VLA-Corrector（纯视觉监控）", False),
+        ("G", "G", "VLA-Corrector (LVM, 0 VLM)", "VLA-Corrector（纯视觉监控）", False),
         ("E", "E", "Periodic Review (K=8, stateful)", "定期审核（K=8，同款有状态教师）", False),
-        ("C", "C", "TOCF-Local (L4, w/o Tier 3)", "TOCF-Local（L4，零 LLM 消融）", False),
+        ("C", "C", "TOCF-Local (L4, w/o Tier 3)", "TOCF-Local（L4，零 VLM 消融）", False),
         ("D", "D", "Uncertainty Trigger (N=5, stateful)", "不确定性触发（N=5，同款有状态教师）", False),
         ("F", "F", "TOCF 3-Tier (L4, Ours)", "TOCF 三层协同（L4，本文）", True),
     ]
@@ -533,45 +532,31 @@ def main() -> None:
             "ours": is_ours,
         })
 
-    # Paired Teacher B subset (24 runs per method)
-    vb = t2_24["B"]
-    vf24 = t2_24["F"]
-    sim_teacher_b_subset = {
-        "n": 24,
-        "B": {
-            "grp": "B", "name_en": "GPT-as-Policy (Teacher B*, n=24)", "name_zh": "GPT-as-Policy（逐段教师 B*，n=24）",
-            "sr": round(vb["sr_pct"], 1), "wins": vb["wins"], "n": vb["n"],
-            "ci": [round(vb["wilson_ci95_pct"][0], 1), round(vb["wilson_ci95_pct"][1], 1)],
-            "score": round(vb["mean_score_pct"], 1), "calls": round(vb["mean_calls_per_ep"], 2),
-            "override": round(vb["mean_override_steps_pct"], 1), "wait_s": round(vb["mean_llm_wait_s"], 1),
-            "cost": round(vb["mean_cost_usd"], 3),
-            "tasks": [round(vb["per_task"][tk]["sr_pct"]) for tk in task_order],
-            "tasks_counts": [f"{vb['per_task'][tk]['wins']}/{vb['per_task'][tk]['n']}" for tk in task_order],
-            "teacher_b": True,
-        },
-        "F": {
-            "sr": round(vf24["sr_pct"], 1), "wins": vf24["wins"], "n": vf24["n"],
-            "score": round(vf24["mean_score_pct"], 1), "calls": round(vf24["mean_calls_per_ep"], 2),
-            "skills": round(vf24["mean_skill_uses_per_ep"], 2),
-            "override": round(vf24["mean_override_steps_pct"], 1),
-            "wait_s": round(vf24["mean_llm_wait_s"], 1), "cost": round(vf24["mean_cost_usd"], 3),
-            "calls_saved_pct": round((1 - vf24["mean_calls_per_ep"] / vb["mean_calls_per_ep"]) * 100, 1),
-            "wait_speedup_x": round(vb["mean_llm_wait_s"] / vf24["mean_llm_wait_s"], 1),
-            "cost_saved_pct": round((1 - vf24["mean_cost_usd"] / vb["mean_cost_usd"]) * 100, 1),
-        },
+    # Full n=60 Teacher B row (unified in Table I & Fig. 3 in main_g7.pdf)
+    sim_teacher_b_n60 = {
+        "grp": "B",
+        "name_en": "GPT-as-Policy (Teacher B, always-on)",
+        "name_zh": "GPT-as-Policy（逐段教师 B，每段都审）",
+        "sr": 76.7, "wins": 46, "n": 60,
+        "ci": [64.6, 85.6], "score": 81.4,
+        "calls": 48.30, "skills": 0.00, "override": 14.4, "wait_s": 733.8, "cost": 0.884,
+        "wl_p": "6–17 (p=0.0347)",
+        "tasks": [87, 60, 73, 87],
+        "tasks_counts": ["13/15", "9/15", "11/15", "13/15"],
+        "teacher_b": True,
+        "f_calls_saved_pct": 87.5,
+        "f_wait_speedup_x": 11.8,
+        "f_cost_saved_pct": 82.6,
     }
 
-    # Table II Guard Fidelity L0 -> L4 (1,076 unseen Oracle B segments)
-    tv = truth["table1_l0_to_l4_readonly_eval0to5"]["versions"]
+    # Table II Guard Accuracy & Runtime L0 -> L4 (simplified 6-row table on all 2,898 unseen Teacher B chunks across 60 eps)
     guard_fidelity = [
-        {"label_en": "L0 (0+1 g / 1 s) Comb. Hard", "label_zh": "L0 (0+1 守卫 / 1 技能) 硬报警", "rec": 0.0, "prec": 100.0, "far": 0.00, "pre_irrec": 0.0, "delay": "0.0/0.0", "lat_ms": 0.04},
-        {"label_en": "L1 (3+5 g / 5 s) Comb. Hard", "label_zh": "L1 (3+5 守卫 / 5 技能) 硬报警", "rec": 11.2, "prec": 69.8, "far": 1.61, "pre_irrec": 40.0, "delay": "9.8/0.0", "lat_ms": 0.42},
-        {"label_en": "L2 (8+10 g / 9 s) Comb. Hard", "label_zh": "L2 (8+10 守卫 / 9 技能) 硬报警", "rec": 17.6, "prec": 66.2, "far": 2.97, "pre_irrec": 50.0, "delay": "0.4/0.0", "lat_ms": 1.24},
-        {"label_en": "L3 (9+11 g / 10 s) Comb. Hard", "label_zh": "L3 (9+11 守卫 / 10 技能) 硬报警", "rec": 24.0, "prec": 71.1, "far": 3.21, "pre_irrec": 65.0, "delay": "0.3/0.0", "lat_ms": 1.33},
-        {"label_en": "L4 Outcome Hard (10 guards)", "label_zh": "L4 结果守卫硬报警 (10 个)", "rec": 29.6, "prec": 72.7, "far": 0.29, "pre_irrec": None, "delay": "—", "lat_ms": 1.36},
-        {"label_en": "L4 Intent Hard (12 guards)", "label_zh": "L4 意图守卫硬报警 (12 个)", "rec": 26.4, "prec": 67.3, "far": 4.03, "pre_irrec": None, "delay": "—", "lat_ms": 1.36},
-        {"label_en": "L4 Comb. Hard (22 g / 11 s)", "label_zh": "L4 组合守卫硬报警 (22 守卫 / 11 技能)", "rec": 29.6, "prec": 71.2, "far": 3.96, "pre_irrec": 90.0, "delay": "0.2/0.0", "lat_ms": 1.36, "ours": True},
-        {"label_en": "L4 Comb. Esc.-Incl. (w/ uncertain)", "label_zh": "L4 组合守卫含不确定升级", "rec": 49.8, "prec": 58.9, "far": 11.50, "pre_irrec": 90.0, "delay": "0.2/0.0", "lat_ms": 1.36},
+        {"label_en": "L0 (Initial)", "label_zh": "L0（初始）", "n_guards": 1, "rec": 0.0, "prec": None, "far": 0.00, "early_catch": 0.0, "lat_ms": 0.05},
+        {"label_en": "L1 (Round 1)", "label_zh": "L1（第 1 轮）", "n_guards": 8, "rec": 11.6, "prec": 84.0, "far": 1.01, "early_catch": 40.4, "lat_ms": 0.47},
+        {"label_en": "L2 (Round 2)", "label_zh": "L2（第 2 轮）", "n_guards": 18, "rec": 18.9, "prec": 79.3, "far": 2.26, "early_catch": 51.9, "lat_ms": 1.35},
+        {"label_en": "L3 (Round 3)", "label_zh": "L3（第 3 轮）", "n_guards": 20, "rec": 30.5, "prec": 81.0, "far": 3.27, "early_catch": 73.1, "lat_ms": 1.35},
+        {"label_en": "L4 (Final, Ours)", "label_zh": "L4（最终库，本文）", "n_guards": 22, "rec": 34.2, "prec": 78.7, "far": 4.22, "early_catch": 96.2, "lat_ms": 1.38, "ours": True},
+        {"label_en": "L4 (+ uncertain)", "label_zh": "L4（含不确定升级）", "n_guards": 22, "rec": 50.4, "prec": 65.1, "far": 12.30, "early_catch": 96.2, "lat_ms": 1.38},
     ]
 
     # Aligned 4-Task GPT-6.3 Component Ablations (Experiment B, 7 variants × n=60 = 420 episodes!)
@@ -596,7 +581,7 @@ def main() -> None:
             "wl_p": "12–4 (Score p=0.044)", "note_en": "45.0% SR · +82.7% wait (113.2 s)", "note_zh": "45.0% 成功率 · 等待多了 82.7% (113.2 s)",
         },
         {
-            "label_en": "− Tier 3 (Local C, 0 LLM)", "label_zh": "去掉 Tier-3（纯本地 C，0 LLM）",
+            "label_en": "− Tier 3 (Local C, 0 VLM)", "label_zh": "去掉 Tier-3（纯本地 C，0 VLM）",
             "sr": 43.3, "delta_sr": -15.0, "delta_score": -13.8, "calls": 0.00, "wait_s": 0.0, "cost": 0.000,
             "wl_p": "11–2 (p=0.0225)", "note_en": "43.3% SR · $0.000 · Score −13.8", "note_zh": "43.3% SR · $0.000 · 分数 −13.8",
         },
@@ -617,15 +602,15 @@ def main() -> None:
 
     site_data = {
         "meta": {
-            "dataset_version": "ral-final-4task-L4-g5",
+            "dataset_version": "ral-final-4task-L4-g7",
             "anonymous_mode": True,
             "venue": {"en": "TOCF · Project Page", "zh": "TOCF · 项目主页"},
             "title": {
                 "short": "Teach Once, Compile Forever",
                 "main_en": "Teach Once, Compile Forever",
-                "sub_en": "Compiling LLM Supervision of VLA Policies into Guards and Skills",
+                "sub_en": "Compiling VLM Supervision of VLA Policies into Failure Detectors and Recovery Skills",
                 "main_zh": "一次教导，永久编译",
-                "sub_zh": "把大模型对 VLA 策略的重复纠错编译成本地守卫与技能",
+                "sub_zh": "把大模型对 VLA 策略的监督编译成本地故障检测器与恢复技能",
             },
             "keywords": [
                 "Dual Arm Manipulation",
@@ -646,39 +631,39 @@ def main() -> None:
             {
                 "value": "58.3%",
                 "label_en": "4-Task Sim Success (60 runs)",
-                "label_zh": "四任务仿真成功率（每组 60 局）",
-                "sub_en": "+23.3 pp over π0.5 · +13.3 to 16.7 pp over five active baselines",
-                "sub_zh": "比纯 π0.5 高 23.3 个百分点 · 比五种活跃基线高 13.3–16.7 个百分点",
+                "label_zh": "四任务仿真成功率（全 8 组 60 局）",
+                "sub_en": "+23.3 pp over π0.5 · −87.5% VLM calls & 11.8× less wait vs. B",
+                "sub_zh": "比纯 π0.5 高 23.3 个百分点 · 比 B 少调 87.5%、等待少 11.8 倍",
                 "accent": "blue",
             },
             {
                 "value": "100% / 80%",
-                "label_en": "Real Robot · F (0-LLM C: 90% / 67%)",
+                "label_en": "Real Robot · F (0-VLM C: 90% / 67%)",
                 "label_zh": "真机成功率 · F（零调用 C: 90% / 67%）",
-                "sub_en": "211 blind trials · 0 paired losses vs A/E/G · C doubles G/E/S2R on R2",
-                "sub_zh": "211 局盲测 · 对 A/E/G 零配对败场 · 零调用 C 在 R2 翻倍领先 G/E/S2R",
+                "sub_en": "245 paired blind trials · 0 paired losses vs A/G/E/S2R · C doubles R2",
+                "sub_zh": "245 局全配对盲测 · 对 A/G/E/S2R 零配对败场 · 零调用 C 在 R2 翻倍领先",
                 "accent": "green",
             },
             {
-                "value": "5.6× ~ 15.9×",
+                "value": "6.3× ~ 16.1×",
                 "label_en": "Faster Than Always-On Teacher B",
                 "label_zh": "相对逐段教师 B 的提速",
-                "sub_en": "C: 7.6–15.9× (0 calls) · F: 5.6–10.9× (−93–96% calls) · Sim: 14.9× less wait",
-                "sub_zh": "模式 C 零调用快 7.6–15.9 倍 · F 快 5.6–10.9 倍 · 仿真等待少 14.9 倍",
+                "sub_en": "C: 8.5–16.1× (0 VLM) · F: 6.3–11.0× (−93–96% calls) · Sim: 11.8× less wait",
+                "sub_zh": "模式 C 零调用快 8.5–16.1 倍 · F 快 6.3–11.0 倍 · 仿真等待少 11.8 倍",
                 "accent": "amber",
             },
             {
                 "value": "< 1.4 ms",
                 "label_en": "Local Python Guard Time",
                 "label_zh": "本地 Python 守卫耗时",
-                "sub_en": "0.57–0.94 ms real / 1.36 ms sim · 90% early sim catch · 0 sim manual edits",
-                "sub_zh": "真机 0.57–0.94 ms / 仿真 1.36 ms · 仿真 90% 提前拦住 · 仿真 0 人工改码",
+                "sub_en": "0.57–0.94 ms real / 1.38 ms sim · 96.2% early sim catch · 0 sim manual edits",
+                "sub_zh": "真机 0.57–0.94 ms / 仿真 1.38 ms · 仿真 96.2% 提前拦住 · 仿真 0 人工改码",
                 "accent": "violet",
             },
         ],
         "real_robot": {
-            "total_rollouts": 266,
-            "eval_trials": 211,
+            "total_rollouts": 300,
+            "eval_trials": 245,
             "explore_trials": 55,
             "real_c_status": {
                 "pending": False,
@@ -686,8 +671,8 @@ def main() -> None:
                 "pooled_count": "28/35",
                 "vs_a": "16–1 (p=0.00028)",
                 "faster_than_f_s": 38.1,
-                "note_en": "Standalone zero-LLM Mode C (28/35 = 80.0% pooled; 90.0% R1, 66.7% R2) delivers 7.6–15.9× speedup at $0 API cost, running 38.1 s faster per trial than F (p=1.0×10⁻⁶).",
-                "note_zh": "真机零 LLM 模式 C（合并 28/35 = 80.0%；R1 90.0%、R2 66.7%）零调用提速 7.6–15.9×，单局比 F 快 38.1 秒（p=1.0×10⁻⁶）。",
+                "note_en": "Standalone zero-VLM Mode C (28/35 = 80.0% pooled; 90.0% R1, 66.7% R2) delivers 8.5–16.1× speedup at $0 API cost, running 38.1 s faster per trial than F (p=1.0×10⁻⁶).",
+                "note_zh": "真机零 VLM 模式 C（合并 28/35 = 80.0%；R1 90.0%、R2 66.7%）零调用提速 8.5–16.1×，单局比 F 快 38.1 秒（p=1.0×10⁻⁶）。",
             },
             "calibration": {
                 "head_rms_mm": 0.29,
@@ -701,7 +686,8 @@ def main() -> None:
                 {"vs": "Pure π0.5 (A)", "record": "19–0", "p": "3.8×10⁻⁶"},
                 {"vs": "Periodic (E)", "record": "12–0", "p": "0.00049"},
                 {"vs": "VLA-Corrector (G)", "record": "11–0", "p": "0.00098"},
-                {"vs": "C (0-LLM) vs A", "record": "16–1", "p": "0.00028", "mode_c": True},
+                {"vs": "Sim-to-Real (S2R)", "record": "10–0", "p": "0.00195"},
+                {"vs": "C (0-VLM) vs A", "record": "16–1", "p": "0.00028", "mode_c": True},
             ],
             "r1": real_r1,
             "r2": real_r2,
@@ -719,7 +705,7 @@ def main() -> None:
             ],
         },
         "simulation": {
-            "total_eval_episodes": 444,
+            "total_eval_episodes": 480,
             "total_ablation_episodes": 420,
             "n_per_group": 60,
             "teacher_model": "GPT-6.3 Astra (medium, stateful across B/D/E/G+/F)",
@@ -727,7 +713,7 @@ def main() -> None:
             "task_names_en": ["Bottles (n=15)", "Classify (n=15)", "Cover Blocks (n=15)", "General Pickup (n=15)"],
             "task_names_zh": ["高筒投瓶 (15)", "三篮分类 (15)", "工作记忆揭盖 (15)", "开放词表抓取 (15)"],
             "main_table": sim_main,
-            "teacher_b_subset": sim_teacher_b_subset,
+            "teacher_b_n60": sim_teacher_b_n60,
             "guard_fidelity": guard_fidelity,
             "ood_transfer": {
                 "task_en": "Pack Objects into Box (Random Layouts · 0 Task-Specific Packages)",
@@ -743,7 +729,14 @@ def main() -> None:
                 "skills_per_ep": 2.22,
                 "override_pct": 0.9,
             },
-            "amortization": amort,
+            "amortization": {
+                **amort,
+                "sim_synth_breakeven_eps": 14,
+                "sim_wait_breakeven_eps": 84,
+                "sim_calls_breakeven_eps": 70,
+                "sim_calls_saved_per_ep": 42.3,
+                "sim_wait_saved_min": 11.2,
+            },
             "writeback_sim": {
                 "rounds": ["r=0 (L0)", "r=1 (L1)", "r=2 (L2)", "r=3 (L3)", "r=4 (L4)", "r=5 (L5)"],
                 "gated_sr": [43.3, 38.3, 43.3, 53.3, 58.3, 58.3],
@@ -758,7 +751,7 @@ def main() -> None:
         "latency_breakdown": {
             "real_guard_r1_ms": 0.59,
             "real_guard_r2_ms": 0.94,
-            "sim_guard_l4_ms": 1.36,
+            "sim_guard_l4_ms": 1.38,
             "real_pi05_ms": 166.0,
             "real_dino_ms": 148.0,
             "real_parallel_ms": 167.0,
@@ -775,15 +768,15 @@ def main() -> None:
             "r1_races": [
                 {
                     "id": "race_F_vs_B",
-                    "label_en": "3-Tier F vs. Teacher B · 10.1× on L0 (10.9× Mean · 2 Calls)",
-                    "label_zh": "三层 F 对比逐段教师 B · 同布局 10.1×（均值 10.9× · 2 次调用）",
+                    "label_en": "3-Tier F vs. Teacher B · 10.1× on L0 (11.0× Mean · 2 Calls)",
+                    "label_zh": "三层 F 对比逐段教师 B · 同布局 10.1×（均值 11.0× · 2 次调用）",
                     "src": "./media/videos/real_r1_race_F_vs_B.mp4",
                     "poster": "./media/posters/real_r1_race_F_vs_B.jpg",
                 },
                 {
                     "id": "race_C_vs_B",
-                    "label_en": "0-LLM Mode C vs. Teacher B · 12.6× on L0 (15.9× Mean · 0 Calls)",
-                    "label_zh": "零调用模式 C 对比逐段教师 B · 同布局 12.6×（均值 15.9× · 0 调用）",
+                    "label_en": "0-VLM Mode C vs. Teacher B · 12.6× on L0 (16.1× Mean · 0 Calls)",
+                    "label_zh": "零调用模式 C 对比逐段教师 B · 同布局 12.6×（均值 16.1× · 0 调用）",
                     "src": "./media/videos/real_r1_race_C_vs_B.mp4",
                     "poster": "./media/posters/real_r1_race_C_vs_B.jpg",
                 },
@@ -843,8 +836,8 @@ def main() -> None:
             "s2r": [
                 {
                     "id": "s2r_L0", "title_en": "Zero-Shot Sim-to-Real · Layout L0", "title_zh": "仿真库直上真机 · 布局 L0",
-                    "desc_en": "Simulation library L_sim deployed straight onto PiPER X with zero hardware compilation (+30 points over pure π0.5).",
-                    "desc_zh": "仿真里编好的库直接搬到 PiPER X 上跑，一次真机编译没做就把 R1 拉高 30 个百分点到 80%。",
+                    "desc_en": "Simulation library L_sim deployed straight onto PiPER X with zero hardware compilation (+35 points over pure π0.5, 17/20 = 85.0%).",
+                    "desc_zh": "仿真里编好的库直接搬到 PiPER X 上跑，一次真机编译没做就把 R1 拉高 35 个百分点到 85%（17/20）。",
                     "src": "./media/videos/real_s2r_L0.mp4", "poster": "./media/posters/real_s2r_L0.jpg",
                 },
                 {
@@ -857,25 +850,25 @@ def main() -> None:
             "real_c_videos": [
                 {
                     "id": "real_c_r1",
-                    "badge_en": "0 LLM · 0.57 ms · 15.9× Faster than Teacher B",
-                    "badge_zh": "0 LLM 调用 · 0.57 ms · 比 Teacher B 快 15.9 倍",
-                    "task_en": "Task R1 · Bin-Drop — Zero-LLM Mode C (L_r3)",
+                    "badge_en": "0 VLM · 0.57 ms · 16.1× Faster than Teacher B",
+                    "badge_zh": "0 VLM 调用 · 0.57 ms · 比 Teacher B 快 16.1 倍",
+                    "task_en": "Task R1 · Bin-Drop — Zero-VLM Mode C (L_r3)",
                     "task_zh": "任务 R1 · 高筒投瓶 — 零调用模式 C（L_r3）",
-                    "desc_en": "Wins 18 of 20 trials (90.0%, 9 to 1 over π0.5) at zero API cost and 78.8 s per run (15.9× faster than Teacher B, 36.8 s faster than F). Applies 28 local fixes across 20 runs, editing 0.84% of steps.",
-                    "desc_zh": "零大模型调用赢下 18/20 局（90.0%，对 π0.5 是 9 胜 1 负），均耗时 78.8 秒（比 Teacher B 快 15.9 倍、比 F 快 36.8 秒）；20 局里本地微调 28 次，只改了 0.84% 的步数。",
-                    "metrics": {"sr": "90.0% (18/20)", "calls": "0.00 ($0)", "time_s": "78.8 s (15.9×)", "skills": "28 (0.84%)"},
+                    "desc_en": "Wins 18 of 20 trials (90.0%, 9 to 1 over π0.5) at zero API cost and 78.8 s per run (16.1× faster than Teacher B, 36.8 s faster than F). Applies 28 local fixes across 20 runs, editing 0.84% of steps.",
+                    "desc_zh": "零大模型调用赢下 18/20 局（90.0%，对 π0.5 是 9 胜 1 负），均耗时 78.8 秒（比 Teacher B 快 16.1 倍、比 F 快 36.8 秒）；20 局里本地微调 28 次，只改了 0.84% 的步数。",
+                    "metrics": {"sr": "90.0% (18/20)", "calls": "0.00 ($0)", "time_s": "78.8 s (16.1×)", "skills": "28 (0.84%)"},
                     "src": "./media/videos/real_r1_modeC.mp4",
                     "poster": "./media/posters/real_r1_modeC.jpg",
                 },
                 {
                     "id": "real_c_r2",
-                    "badge_en": "0 LLM · 0.92 ms · Doubles G / E / S2R",
-                    "badge_zh": "0 LLM 调用 · 0.92 ms · 翻倍领先 G / E / S2R",
-                    "task_en": "Task R2 · 3-Rule Sort — Zero-LLM Mode C (Rule C · L_c3)",
+                    "badge_en": "0 VLM · 0.92 ms · Doubles G / E / S2R",
+                    "badge_zh": "0 VLM 调用 · 0.92 ms · 翻倍领先 G / E / S2R",
+                    "task_en": "Task R2 · 3-Rule Sort — Zero-VLM Mode C (Rule C · L_c3)",
                     "task_zh": "任务 R2 · 三规则分拣 — 零调用模式 C（规则 C · L_c3）",
-                    "desc_en": "Wins 10 of 15 trials (66.7%, Rules 5/2/3, 7 to 0 over π0.5) at zero API cost and 111.3 s per run (7.6× faster than Teacher B), doubling G, E, and S2R (33.3%). Applies 144 local fixes (1.30% of steps).",
-                    "desc_zh": "零大模型调用赢下 10/15 局（66.7%，规则 A/B/C 为 5/2/3，对 π0.5 是 7 胜 0 负），均耗时 111.3 秒（快 7.6 倍），直接翻倍领先 G、E 和 S2R（33.3%）；本地改道 144 次（只改 1.30% 步数）。",
-                    "metrics": {"sr": "66.7% (10/15)", "calls": "0.00 ($0)", "time_s": "111.3 s (7.6×)", "rules": "5 / 2 / 3"},
+                    "desc_en": "Wins 10 of 15 trials (66.7%, Rules 5/2/3, 7 to 0 over π0.5) at zero API cost and 111.3 s per run (8.5× faster than Teacher B), doubling G, E, and S2R (33.3%). Applies 144 local fixes (1.30% of steps).",
+                    "desc_zh": "零大模型调用赢下 10/15 局（66.7%，规则 A/B/C 为 5/2/3，对 π0.5 是 7 胜 0 负），均耗时 111.3 秒（快 8.5 倍），直接翻倍领先 G、E 和 S2R（33.3%）；本地改道 144 次（只改 1.30% 步数）。",
+                    "metrics": {"sr": "66.7% (10/15)", "calls": "0.00 ($0)", "time_s": "111.3 s (8.5×)", "rules": "5 / 2 / 3"},
                     "src": "./media/videos/real_r2_modeC.mp4",
                     "poster": "./media/posters/real_r2_modeC.jpg",
                 },
@@ -910,7 +903,7 @@ def main() -> None:
                     "src": "./media/videos/sim_general_pickup.mp4", "poster": "./media/posters/sim_general_pickup.jpg",
                 },
                 {
-                    "id": "sim_ood_pack", "phase": "ood", "sr": "Unseen 2/9 (+77%)", "calls": "0 LLM · $0.000",
+                    "id": "sim_ood_pack", "phase": "ood", "sr": "Unseen 2/9 (+77%)", "calls": "0 VLM · $0.000",
                     "title_en": "Unseen Task: Pack Objects into Box", "title_zh": "未见过的任务：随机布局装箱",
                     "desc_en": "Never seen during compilation. The generic rim package alone edits under 1% of steps at $0, winning 2/9 vs. 0/9 for π0.5 (+77% score).",
                     "desc_zh": "编译阶段完全没见过这个任务。只靠通用桶沿包，改不到 1% 的步数、零 API 花费，把纯 π0.5 从 0/9 拉到 2/9（分数涨 77%）。",
@@ -935,7 +928,7 @@ def main() -> None:
         "traces_index": [
             {"id": "sim_cover_blocks_s4", "domain": "sim", "title_en": "Sim Cover Blocks (seed 4) · 16 Local Uncover Fixes", "title_zh": "仿真盖碗揭块 (s4) · 16 次本地揭盖", "file": "./data/traces/sim_cover_blocks_s4.json"},
             {"id": "sim_general_pickup_s4", "domain": "sim", "title_en": "Sim General Pickup (seed 4) · 10 Pre-Grasp & Lift Fixes", "title_zh": "仿真开放抓取 (s4) · 10 次本地抓抬", "file": "./data/traces/sim_general_pickup_s4.json"},
-            {"id": "real_r1_modeC_L1", "domain": "real", "title_en": "Real R1 Mode C (0 LLM · L1) · 3 Local Fixes in 68 s", "title_zh": "真机 R1 模式 C（0 调用 · L1）· 68 秒 3 次本地修", "file": "./data/traces/real_r1_modeC_L1.json"},
+            {"id": "real_r1_modeC_L1", "domain": "real", "title_en": "Real R1 Mode C (0 VLM · L1) · 3 Local Fixes in 68 s", "title_zh": "真机 R1 模式 C（0 调用 · L1）· 68 秒 3 次本地修", "file": "./data/traces/real_r1_modeC_L1.json"},
             {"id": "real_r1_L3_nudge", "domain": "real", "title_en": "Real R1 Mode F (L3) · 2 Local Bin Nudges", "title_zh": "真机 R1 模式 F (L3) · 2 次本地推入", "file": "./data/traces/real_r1_L3_nudge.json"},
             {"id": "real_r2_ruleC_reroute", "domain": "real", "title_en": "Real R2 Mode F (Rule C) · Local Reroute + Handoff", "title_zh": "真机 R2 模式 F (规则 C) · 本地改道与交接", "file": "./data/traces/real_r2_ruleC_reroute.json"},
             {"id": "real_r2_ruleB_reroute", "domain": "real", "title_en": "Real R2 Mode F (Rule B) · 5 Local Reroutes", "title_zh": "真机 R2 模式 F (规则 B) · 5 次本地改道", "file": "./data/traces/real_r2_ruleB_reroute.json"},

@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teach Once, Compile Forever (TOCF)</title>
-  <meta name="description" content="TOCF (Teach Once, Compile Forever) compiles repeated VLM supervision of a frozen VLA policy into sub-2 ms local Python guards and bounded skills. 58.3% sim success (60 runs/method), 211 PiPER X blind trials: 0-LLM mode C 90%/67% (7.6x–15.9x faster) and 3-tier F 100%/80%." />
+  <meta name="description" content="TOCF (Teach Once, Compile Forever) compiles VLM supervision of a frozen VLA policy into sub-2 ms local failure detectors and recovery skills. 58.3% sim success (60 runs/method), 245 paired PiPER X blind trials: 0-VLM mode C 90%/67% (8.5x–16.1x faster) and 3-tier F 100%/80%." />
   <meta property="og:title" content="Teach Once, Compile Forever · TOCF" />
-  <meta property="og:description" content="Compiling LLM supervision of frozen VLA policies into guards and skills." />
+  <meta property="og:description" content="Compiling VLM supervision of frozen VLA policies into failure detectors and recovery skills." />
   <meta property="og:image" content="./media/figures/fig1_teaser_overview.webp" />
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/layout.css" />
@@ -51,7 +51,7 @@
           Teach Once, <span class="hero-title-accent">Compile Forever</span>
         </h1>
         <p id="hero-subtitle" class="hero-subtitle">
-          Compiling LLM Supervision of VLA Policies into Guards and Skills
+          Compiling VLM Supervision of VLA Policies into Failure Detectors and Recovery Skills
         </p>
         <div id="hero-authors" class="hero-authors"></div>
         <div id="hero-affils" class="hero-affils"></div>
@@ -109,7 +109,7 @@
       <div class="grid-3" style="margin-bottom:32px;">
         <div class="card">
           <span class="badge badge-red" style="margin-bottom:10px;" data-i18n="paradigm_1_sub">e.g., GPT-as-Policy</span>
-          <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;" data-i18n="paradigm_1_title">Per-Chunk LLM Supervision</h3>
+          <h3 style="margin:0 0 8px;font-size:17px;font-weight:800;" data-i18n="paradigm_1_title">Always-On VLM Review</h3>
           <p style="margin:0;font-size:14px;color:var(--ink-secondary);" data-i18n="paradigm_1_desc"></p>
         </div>
         <div class="card">
@@ -147,7 +147,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker" data-i18n="race_kicker">Wall-Clock Speedup</div>
-        <h2 class="section-title" data-i18n="race_title">Up to 15.9× Faster on Hardware</h2>
+        <h2 class="section-title" data-i18n="race_title">Up to 16.1× Faster on Hardware</h2>
         <p class="section-desc" data-i18n="race_desc"></p>
       </div>
 
@@ -176,7 +176,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker" data-i18n="real_kicker">Physical Dual-Arm AgileX PiPER X</div>
-        <h2 class="section-title" data-i18n="real_title">211 Paired Blind Trials · Zero Human Interventions</h2>
+        <h2 class="section-title" data-i18n="real_title">245 Paired Blind Trials · Zero Human Interventions</h2>
         <p class="section-desc" data-i18n="real_desc"></p>
       </div>
 
@@ -202,7 +202,7 @@
         <div id="s2r-grid" class="grid-2"></div>
       </div>
 
-      <!-- Zero-LLM Real-Robot Mode C (TOCF-Local) -->
+      <!-- Zero-VLM Real-Robot Mode C (TOCF-Local) -->
       <div>
         <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;color:#0284c7;" data-i18n="real_c_block_title"></h3>
         <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;" data-i18n="real_c_block_desc"></p>
